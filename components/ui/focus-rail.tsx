@@ -64,20 +64,32 @@ function FocusRailCardModal({
   onClose: () => void;
 }) {
   const closeRef = React.useRef<HTMLButtonElement>(null);
+  const lastControl = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     const previous = document.body.style.overflow;
+    const opener = document.activeElement;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const first = closeRef.current;
+      const last = lastControl.current;
+      if (first && last && document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKeyDown);
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
     };
   }, [onClose]);
 
@@ -93,6 +105,7 @@ function FocusRailCardModal({
       <button
         type="button"
         aria-label="Close details"
+        tabIndex={-1}
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       />
@@ -166,6 +179,7 @@ function FocusRailCardModal({
               </Link>
             ) : null}
             <button
+              ref={lastControl}
               type="button"
               onClick={onClose}
               className="rounded-full px-4 py-3 text-sm text-neutral-400 transition hover:bg-white/10 hover:text-white"
@@ -421,8 +435,9 @@ export function FocusRail({
               type="button"
               onClick={openModal}
               className="flex min-h-16 flex-1 flex-col items-center justify-center rounded-xl text-center transition hover:bg-white/5 md:items-start md:px-2 md:text-left"
-              aria-label={`Open details for ${activeItem.title}`}
+              aria-haspopup="dialog"
             >
+              <span className="sr-only">Open details for </span>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeItem.id}
@@ -453,7 +468,7 @@ export function FocusRail({
               >
                 <FontAwesomeIcon icon={faChevronLeft} className="h-5 w-5" />
               </button>
-              <span className="min-w-[40px] text-center font-mono text-xs text-neutral-500">
+              <span className="min-w-[40px] text-center font-mono text-xs text-neutral-400">
                 {activeIndex + 1} / {count}
               </span>
               <button

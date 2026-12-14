@@ -59,6 +59,7 @@ const partnerProjection = /* groq */ `{
 }`;
 
 const portfolioProjection = /* groq */ `{
+  _id,
   _type,
   title,
   slug,
@@ -151,7 +152,7 @@ export const homePageQuery = defineQuery(/* groq */ `
     _type,
     title,
     partners[]-> ${partnerProjection},
-    portfolioItems[]-> ${portfolioProjection},
+    portfolioItems[!defined(@->publishedAt) || dateTime(@->publishedAt) <= dateTime(now())]-> ${portfolioProjection},
     awards[]-> ${awardProjection},
     testimonials[]-> ${testimonialProjection},
     services[]-> ${serviceProjection},
@@ -283,11 +284,11 @@ export const productBySlugQuery = defineQuery(/* groq */ `
 `);
 
 export const portfolioItemsQuery = defineQuery(/* groq */ `
-  *[_type == "portfolio"] | order(coalesce(publishedAt, _createdAt) desc) ${portfolioProjection}
+  *[_type == "portfolio" && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))] | order(coalesce(publishedAt, _createdAt) desc) ${portfolioProjection}
 `);
 
 export const portfolioItemBySlugQuery = defineQuery(/* groq */ `
-  *[_type == "portfolio" && slug.current == $slug][0] ${portfolioProjection}
+  *[_type == "portfolio" && slug.current == $slug && (!defined(publishedAt) || dateTime(publishedAt) <= dateTime(now()))][0] ${portfolioProjection}
 `);
 
 export const communityItemsQuery = defineQuery(/* groq */ `
@@ -323,8 +324,9 @@ export const awardsQuery = defineQuery(/* groq */ `
   *[_type == "award"] | order(order asc) ${awardProjection}
 `);
 
-export const postsQuery = defineQuery(/* groq */ `
-  *[_type == "post" && defined(publishedAt) && publishedAt <= now()] | order(publishedAt desc) {
+const postProjection = /* groq */ `{
+    _id,
+    isPlaceholder,
     _type,
     title,
     slug,
@@ -334,19 +336,20 @@ export const postsQuery = defineQuery(/* groq */ `
     seo ${seoProjection},
     publishedAt,
     updatedAt
-  }
+  }`;
+
+export const postsQuery = defineQuery(/* groq */ `
+  *[_type == "post" && dateTime(publishedAt) <= dateTime(now())] | order(publishedAt desc) ${postProjection}
 `);
 
 export const postBySlugQuery = defineQuery(/* groq */ `
-  *[_type == "post" && slug.current == $slug && defined(publishedAt) && publishedAt <= now()][0]{
-    _type,
-    title,
-    slug,
-    authors[]-> ${teamMemberProjection},
-    featuredImage ${r2AssetProjection},
-    body,
-    seo ${seoProjection},
-    publishedAt,
-    updatedAt
-  }
+  *[_type == "post" && slug.current == $slug && dateTime(publishedAt) <= dateTime(now())][0] ${postProjection}
+`);
+
+export const announcementQuery = defineQuery(/* groq */ `
+  *[_id == $id && _type in ["post", "portfolio"] && shareOnSocial == true
+    && dateTime(publishedAt) <= dateTime(now())][0]{
+      _id, _type, title, slug, publishedAt, isPlaceholder, shareOnSocial, socialCaption,
+      seo { description, noIndex }, "body": body[0..0]
+    }
 `);

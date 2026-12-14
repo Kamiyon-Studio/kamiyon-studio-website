@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import {
   FACEBOOK_PAGE_URL,
+  ITCH_URL,
   LINKEDIN_COMPANY_URL,
   PUBLIC_EMAIL,
+  X_URL,
+  YOUTUBE_URL,
 } from "@/lib/contact/channels";
 import { getOrganizationJsonLd } from "./organization-jsonld";
 
@@ -21,7 +24,7 @@ describe("getOrganizationJsonLd", () => {
       description: expect.stringContaining("Kamiyon Studio"),
       foundingDate: "2024",
       email: PUBLIC_EMAIL,
-      sameAs: [FACEBOOK_PAGE_URL, LINKEDIN_COMPANY_URL],
+      sameAs: [FACEBOOK_PAGE_URL, LINKEDIN_COMPANY_URL, ITCH_URL, YOUTUBE_URL, X_URL],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Biñan City",

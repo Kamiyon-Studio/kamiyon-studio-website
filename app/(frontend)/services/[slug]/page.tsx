@@ -8,8 +8,9 @@ import {
   resolveWithFallback,
   servicesFallback,
 } from "@/lib/cms/fallbacks";
-import { getServiceBySlug, getServices } from "@/lib/cms/queries";
+import { getPortfolioItems, getServiceBySlug, getServices } from "@/lib/cms/queries";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { getContentJsonLd } from "@/lib/seo/content-jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 type ServiceDetailPageProps = {
@@ -46,8 +47,8 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: service.seo.title,
-    description: service.seo.description,
+    title: service.seo.title || service.title,
+    description: service.seo.description || service.summary,
     path: `/services/${service.slug.current}`,
     ogImage: service.seo.ogImage,
     noIndex: service.seo.noIndex,
@@ -58,7 +59,7 @@ export default async function ServiceDetailPage({
   params,
 }: ServiceDetailPageProps) {
   const { slug } = await params;
-  const service = await getServiceContent(slug);
+  const [service, projects] = await Promise.all([getServiceContent(slug), getPortfolioItems()]);
 
   if (!service) {
     notFound();
@@ -76,7 +77,14 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
       />
-      <ServiceDetail service={service} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(getContentJsonLd(service)) }}
+      />
+      <ServiceDetail
+        service={service}
+        project={projects?.find((item) => item.serviceType === slug && !item.isPlaceholder && !item.seo.noIndex)}
+      />
     </>
   );
 }

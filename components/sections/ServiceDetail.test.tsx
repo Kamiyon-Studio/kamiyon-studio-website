@@ -29,6 +29,14 @@ const baseService: Service = {
 };
 
 describe("ServiceDetail", () => {
+  it("links to a published relevant project and falls back to the portfolio", () => {
+    const project = { title: "Latest", slug: { current: "latest" } };
+    const { rerender } = render(<ServiceDetail service={baseService} project={project} />);
+    expect(screen.getByRole("link", { name: /Read the Latest case study/ })).toHaveAttribute("href", "/portfolio/latest");
+    rerender(<ServiceDetail service={baseService} />);
+    expect(screen.getByRole("link", { name: "Browse the portfolio" })).toHaveAttribute("href", "/portfolio");
+  });
+
   it("renders Gate 0 title, tagline, summary, body, and capabilities", () => {
     render(<ServiceDetail service={baseService} />);
 

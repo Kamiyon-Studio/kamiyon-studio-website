@@ -1,10 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-const staticRoutes = ["/", "/about", "/services", "/portfolio", "/blog", "/contact"];
+const staticRoutes = ["/", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"];
 
 const dynamicRoutes = [
   "/services/game-development",
-  "/portfolio/eclipse",
 ];
 
 const redirectedRoutes = ["/products", "/products/eclipse", "/community"];

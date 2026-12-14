@@ -15,10 +15,11 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
     <Link
       href={`/services/${service.slug.current}`}
       className={cn("service-banner group", className)}
-      aria-label={`${service.title} — view service`}
     >
       <div>
-        {service.isPlaceholder ? <Badge variant="placeholder" className="mb-3">Placeholder</Badge> : null}
+        {service.isPlaceholder && process.env.NODE_ENV !== "production" ? (
+          <Badge variant="placeholder" className="mb-3">Placeholder</Badge>
+        ) : null}
         <h2 className="service-banner__title">{service.title}</h2>
       </div>
       <div className="service-banner__copy">
@@ -28,7 +29,7 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
             {service.capabilities.slice(0, 3).map((capability) => <li key={capability}>{capability}</li>)}
           </ul>
         ) : null}
-        <span className="service-banner__cta" aria-hidden="true">
+        <span className="service-banner__cta">
           View service
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
             <path d="M5 19 19 5M5 5h14v14" />

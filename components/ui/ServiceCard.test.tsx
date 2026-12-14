@@ -61,7 +61,7 @@ describe("ServiceCard", () => {
     render(<ServiceCard service={baseService} />);
 
     expect(
-      screen.getByRole("link", { name: "Game Development — view service" }),
+      screen.getByRole("link", { name: /Game Development.*View service/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/view service/i)).toBeInTheDocument();
   });

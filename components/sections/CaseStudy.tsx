@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PortableText } from "@/components/ui/PortableText";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { getCmsImageUrl } from "@/lib/cms/image";
 import type {
@@ -43,10 +44,11 @@ function GameplaySection({ gameplay }: { gameplay: PortfolioGameplay }) {
       ) : null}
       {table && table.rows.length > 0 ? (
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[20rem] border-collapse text-left text-sm text-[var(--text-secondary)]">
+          <table className="w-full table-fixed border-collapse text-left text-sm wrap-anywhere text-[var(--text-secondary)]">
+            <caption className="sr-only">Gameplay comparison</caption>
             <thead>
               <tr className="border-b border-[var(--border-default)]">
-                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]"> </th>
+                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]">Aspect</th>
                 <th className="py-2 pr-4 font-medium text-[var(--text-primary)]">
                   {table.leftLabel}
                 </th>
@@ -144,7 +146,8 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
   const showCredits = caseStudy.credits.length > 0;
   const showRecognition = caseStudy.recognition.length > 0;
   const showVideos = caseStudy.videos.length > 0;
-  const showLinks = caseStudy.externalLinks.length > 0;
+  const store = caseStudy.externalLinks.find((link) => link.kind === "store");
+  const otherLinks = caseStudy.externalLinks.filter((link) => link !== store);
 
   return (
     <>
@@ -166,7 +169,9 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               {description}
             </p>
           ) : null}
-
+          {store ? (
+            <Button href={store.url} className="mt-6">{store.label}</Button>
+          ) : null}
         </header>
         {coverImageUrl ? (
           <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-accent)] md:aspect-[16/7]">
@@ -174,14 +179,14 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               src={coverImageUrl}
               alt={caseStudy.coverImage?.alt ?? caseStudy.title}
               fill
-              priority
+              preload
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover"
             />
           </div>
         ) : null}
         <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div className="space-y-10">
+          <div className="min-w-0 space-y-10 wrap-anywhere">
             <ProseSection heading="Challenge" body={caseStudy.challenge} />
             <ProseSection heading="Solution" body={caseStudy.solution} />
             {showCreative ? (
@@ -290,13 +295,13 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                 </ul>
               </div>
             ) : null}
-            {showLinks ? (
+            {otherLinks.length > 0 ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                   Links
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm">
-                  {caseStudy.externalLinks.map((link, index) => (
+                  {otherLinks.map((link, index) => (
                     <li key={link._key ?? `${link.url}-${index}`}>
                       <a
                         href={link.url}

@@ -31,6 +31,17 @@ const baseCaseStudy: CaseStudyType = {
 };
 
 describe("CaseStudy", () => {
+  it("offers the first store as a single action before the case study", () => {
+    render(<CaseStudy caseStudy={{ ...baseCaseStudy, externalLinks: [
+      { label: "Play on itch.io", url: "https://kamiyon-studio.itch.io/eclipse", kind: "store" },
+      { label: "More info", url: "https://example.org/details", kind: "website" },
+    ] }} />);
+    const action = screen.getByRole("link", { name: "Play on itch.io" });
+    expect(action.closest("header")).not.toBeNull();
+    expect(action).toHaveAttribute("href", "https://kamiyon-studio.itch.io/eclipse");
+    expect(screen.getByRole("link", { name: "More info" })).toHaveAttribute("href", "https://example.org/details");
+  });
+
   it("renders challenge, solution, and impact sections", () => {
     render(<CaseStudy caseStudy={baseCaseStudy} />);
 

@@ -1,6 +1,5 @@
 import {
-  FACEBOOK_PAGE_URL,
-  LINKEDIN_COMPANY_URL,
+  socialLinks,
   PUBLIC_EMAIL,
 } from "@/lib/contact/channels";
 
@@ -19,7 +18,9 @@ export function getOrganizationJsonLd() {
     description: DEFAULT_DESCRIPTION,
     foundingDate: "2024",
     email: PUBLIC_EMAIL,
-    sameAs: [FACEBOOK_PAGE_URL, LINKEDIN_COMPANY_URL],
+    sameAs: socialLinks
+      .filter((link) => !link.isPlaceholder && link.url.startsWith("https://"))
+      .map((link) => link.url),
     address: {
       "@type": "PostalAddress",
       addressLocality: "Biñan City",

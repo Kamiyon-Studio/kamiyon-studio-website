@@ -1,7 +1,7 @@
 import type { ContactChannel, SocialLink } from "@/lib/cms/types";
 
-/** Operator-provided 2026-07-10 — not yet mirrored in canon docs. */
-export const PUBLIC_EMAIL = "kamiyonstudio@gmail.com";
+/** Public Cloudflare Email Routing alias confirmed by the studio. */
+export const PUBLIC_EMAIL = "contact@kamiyonstudio.com";
 
 /**
  * Chrome / “Get in touch” primary CTA (ADR-010).

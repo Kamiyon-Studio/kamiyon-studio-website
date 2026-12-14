@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("project details fit a narrow phone including gameplay tables", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/portfolio");
+  const links = await page.locator('main a[href^="/portfolio/"]').evaluateAll(
+    (anchors) => anchors.map((a) => a.getAttribute("href")!),
+  );
+  expect(links.length).toBeGreaterThan(0);
+  for (const path of new Set(links)) {
+    await page.goto(path);
+    await expect(page.locator("main h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+  }
+});
+
 test("mobile contact cards receive their server-safe marketing settings", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/contact");
@@ -33,6 +48,38 @@ test("navigation contains keyboard focus and restores the trigger", async ({
   await expect(trigger).toBeFocused();
 });
 
+test("team details keep focus inside and restore it on Escape", async ({ page }) => {
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+  await page.locator("#team").scrollIntoViewIfNeeded();
+  const opener = page.locator('#team button[aria-haspopup="dialog"]');
+  await opener.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  for (const key of ["Shift+Tab", "Tab", "Tab", "Tab"]) {
+    await page.keyboard.press(key);
+    await expect.poll(() => dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+});
+
+test("contact questions open and close and the footer returns to main content", async ({ page }) => {
+  await page.goto("/contact", { waitUntil: "domcontentloaded" });
+  const questions = page.locator("#faq button[aria-expanded]");
+  await expect(questions.first()).toBeVisible();
+  for (const question of await questions.all()) {
+    if (await question.getAttribute("aria-expanded") === "true") await question.click();
+    await question.click();
+    await expect(question).toHaveAttribute("aria-expanded", "true");
+    await question.click();
+    await expect(question).toHaveAttribute("aria-expanded", "false");
+  }
+  await page.getByRole("button", { name: "Back to top" }).click();
+  await expect(page.locator("main")).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("reduced motion does not request hero video and keeps inquiry links usable", async ({
   page,
 }) => {
@@ -52,6 +99,14 @@ test("reduced motion does not request hero video and keeps inquiry links usable"
     page.getByRole("link", { name: "Discuss a project" }),
   ).toBeVisible();
   expect(videoRequests).toEqual([]);
+  const slides = page.locator("#home-projects button").filter({ has: page.locator("h3") });
+  await expect(slides.first()).toBeVisible();
+  for (const slide of await slides.all()) {
+    await slide.click();
+    await expect(slide).toHaveAttribute("aria-pressed", "true");
+    const title = await slide.locator("h3").innerText();
+    await expect(page.locator('#home-projects a[href^="/portfolio/"]')).toHaveAccessibleName(title);
+  }
   const logos = page.getByTestId("logo-marquee");
   await logos.scrollIntoViewIfNeeded();
   await expect(logos).toHaveClass(/flex-wrap/);

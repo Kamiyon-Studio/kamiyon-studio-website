@@ -62,7 +62,7 @@ export function TimelineEntryCard({
                 : "md:float-left md:mr-4",
             )}
           >
-            <p className="timeline-date-vertical font-display text-xs font-semibold uppercase text-[var(--color-ivory)]/45">
+            <p aria-hidden="true" className="timeline-date-vertical font-display text-xs font-semibold uppercase text-[var(--color-ivory)]/65">
               {entry.dateLabel}
             </p>
           </div>

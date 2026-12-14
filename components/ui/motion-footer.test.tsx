@@ -180,7 +180,7 @@ describe("CinematicFooter", () => {
       { name: "itch.io", href: "https://kamiyon-studio.itch.io/" },
       { name: "YouTube", href: "https://youtube.com/@kamiyonstudio" },
       { name: "X", href: "https://x.com/kamiyonstudio" },
-      { name: "Email", href: "mailto:kamiyonstudio@gmail.com" },
+      { name: "Email", href: "mailto:contact@kamiyonstudio.com" },
     ] as const;
 
     for (const { name, href } of expected) {

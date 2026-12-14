@@ -39,7 +39,9 @@ Staging and production never use demo fallbacks.
 
 The chrome Get in touch CTA retains the external Google Form.
 The Contact page sends through Resend when its server-side configuration is present.
-See context/deploy-runbook.md for environment and deployment setup.
+Use the [editor guide](context/publishing.md) to publish projects and news and send selected releases to Buffer.
+See the [launch audit and checklist](context/production-launch.md) for evidence, owner actions and deployment checks.
+The [deployment runbook](context/deploy-runbook.md) covers the Worker environments.
 
 ## Agent reading order
 
