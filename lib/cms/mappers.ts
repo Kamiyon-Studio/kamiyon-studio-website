@@ -1,5 +1,6 @@
 import { canUseDemoContent } from "./fallbacks/resolve";
 import { isSamplePost } from "./fallbacks/posts";
+import { originalStoreLinks } from "./fallbacks/project-links";
 import { PUBLIC_EMAIL } from "@/lib/contact/channels";
 import { getCmsImageUrl } from "./image";
 import { isPublicSlug } from "./public-slug";
@@ -809,7 +810,9 @@ export function mapPortfolio(doc: unknown): Portfolio | null {
     credits: mapPortfolioCredits(row.credits),
     recognition: mapPortfolioRecognition(row.recognition),
     videos: mapPortfolioVideos(row.videos),
-    externalLinks: mapPortfolioExternalLinks(row.externalLinks),
+    externalLinks: row.externalLinks == null
+      ? originalStoreLinks(asString(row._id))
+      : mapPortfolioExternalLinks(row.externalLinks),
     coverImage: mapR2AssetToCmsImage(row.coverImage as R2AssetRef | null | undefined),
     gallery: (Array.isArray(row.gallery) ? row.gallery : [])
       .map((item, index) =>

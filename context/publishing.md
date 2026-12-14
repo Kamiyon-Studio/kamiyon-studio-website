@@ -10,7 +10,11 @@ Keep unreleased work in drafts and confidential files out of public media storag
 1. Choose **Portfolio** for games, products and client work, or **Blog & news** for articles, events and devlogs.
    Generate a page address from the title once and keep it stable after publishing.
 2. For a project, select the service, project type, status and client.
-   Describe your contribution and check store or play links while signed out.
+   Describe your contribution and use **Media** → **External links** → **Store** for a play or download button.
+   The first Store link appears under the project introduction.
+   Check all destinations signed out.
+   The four original game records have [verified itch.io destinations](https://kamiyon-studio.itch.io/) until their links are supplied in Studio.
+   Include the game link when adding a press kit or other links to those records.
    For a story, add a byline and body.
    Add a cover, useful image descriptions, a factual search title and a short summary.
    Check rights to the artwork and client names.
@@ -18,6 +22,7 @@ Keep unreleased work in drafts and confidential files out of public media storag
    Dates display in Manila time.
    Search exclusion still allows direct visits and listing links.
    Publish at launch, then check the listing, detail page and [RSS feed](https://kamiyonstudio.com/feed.xml).
+   Leave `coming-soon` and `studio-notes-july-update` reserved for the retired samples.
    To feature a project, add its reference to **Home Page** and publish that document too.
 4. After connecting Buffer, check **Share on social channels** for an approved launch.
    For projects this is under **SEO**.

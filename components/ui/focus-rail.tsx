@@ -64,20 +64,32 @@ function FocusRailCardModal({
   onClose: () => void;
 }) {
   const closeRef = React.useRef<HTMLButtonElement>(null);
+  const lastControl = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     const previous = document.body.style.overflow;
+    const opener = document.activeElement;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+      const first = closeRef.current;
+      const last = lastControl.current;
+      if (first && last && document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKeyDown);
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
     };
   }, [onClose]);
 
@@ -93,6 +105,7 @@ function FocusRailCardModal({
       <button
         type="button"
         aria-label="Close details"
+        tabIndex={-1}
         className="absolute inset-0 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       />
@@ -166,6 +179,7 @@ function FocusRailCardModal({
               </Link>
             ) : null}
             <button
+              ref={lastControl}
               type="button"
               onClick={onClose}
               className="rounded-full px-4 py-3 text-sm text-neutral-400 transition hover:bg-white/10 hover:text-white"

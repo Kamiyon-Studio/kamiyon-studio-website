@@ -259,6 +259,7 @@ export function CinematicFooter({
   );
 
   const scrollToTop = () => {
+    document.getElementById("main-content")?.focus({ preventScroll: true });
     window.scrollTo({
       top: 0,
       behavior: prefersReducedMotion() ? "auto" : "smooth",

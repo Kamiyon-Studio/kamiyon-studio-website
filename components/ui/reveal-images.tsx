@@ -62,6 +62,8 @@ export function RevealImageListItem({
           <img
             alt=""
             src={backImage.src}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="h-full w-full object-cover"
           />
@@ -78,6 +80,8 @@ export function RevealImageListItem({
           <img
             alt=""
             src={frontImage.src}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             className="h-full w-full object-cover"
           />

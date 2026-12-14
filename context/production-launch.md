@@ -17,6 +17,44 @@ The checks below distinguish code verification from external delivery and legal 
 | Medium | The Eclipse table widened a 320 px viewport to 336 px. The earlier footer obscured links, and About and Services had contrast or accessible-name failures. | Let the table wrap, keep footer controls in document flow, match labels to visible text and exercise phone and keyboard paths. |
 | Medium | Shared Sanity documents included sample awards and services with a legacy preview flag. | Exclude sample awards, partners, projects and posts. Keep the five established service offerings and show their editorial badge only during development. Review copy and rights in Studio before launch. |
 | Medium | Cross-posting required separate manual entries. | One opt-in webhook per published item sends to Buffer. Test with mocked providers and start with drafts. External delivery requires account connection. |
+| Medium | All four game records lacked outbound links despite working pages in the [studio catalog](https://kamiyon-studio.itch.io/). | Provide a play or download action. A Studio links array controls the destinations when present. |
+
+## Standards
+
+The independent standards review identified four standards findings and two maintenance concerns against the staging baseline.
+
+- A malformed first text block could stop the blog listing, sitemap and feeds.
+  Validate the spans at the CMS boundary and test malformed input through the query layer.
+- Legacy sample matching duplicated two fixtures and missed eight.
+  Match the complete seed collection by stable ID and first paragraph, with coverage for edited records.
+- The retention period needed a documented operating process.
+  The procedure below still requires an owner.
+- The announcement query lacked mocked integration coverage.
+  Tests now exercise projects, posts, missing records and cache settings.
+- The blog listing and article duplicated date formatting.
+  Both now share the same Manila date formatter.
+- RSS and Buffer duplicated URL selection and captions.
+  They now share publication URLs and only the social workflow reads captions.
+
+## Spec
+
+The independent requirements review identified seven concerns.
+
+- Release checks now exercise the two retired article URLs and exclude the samples from listings, RSS and sitemap.
+- Explicit social rejections allow a retry on just that channel.
+  An uncertain delivery remains pending.
+- The malformed article issue above affected availability.
+  The query regression test covers the failure.
+- The deployment check now respects intentionally excluded detail pages while requiring consistency with the sitemap.
+- The five active services were checked against the studio taxonomy.
+  Partner records were all unflagged when checked.
+  Review the remaining service copy in Studio.
+- The proposed 12-month policy needs real inbox and Forms cleanup.
+- A second social feed exposed captions and duplicated distribution.
+  It was removed in favor of a single public RSS feed and a separate authenticated webhook.
+
+Of six standards findings, the highest risk was the CMS crash.
+Of seven requirements findings, the highest risks were content availability and uncertain delivery.
 
 ## Release gates
 
@@ -30,7 +68,10 @@ The checks below distinguish code verification from external delivery and legal 
    Do not seed test records in the shared dataset.
 3. Confirm the studio’s data practices below, analytics configuration, image rights and sender configuration.
    Inspect actual canonical media URLs and confirm the underlying production R2 objects exist.
-   The old live site referenced some staging media.
+   The candidate references 14 existing staging media objects on Home and About.
+   All 14 returned HTTP 200 on the staging host and 404 at the corresponding production paths on 14 December.
+   Keep the originals available until a Studio editor has uploaded the approved assets to the production origin, updated the five partner and nine About images, and verified the replacements.
+   Recheck Home and About before retiring any staging objects.
    Check signed-out public pages, including social previews, before changing storage or disabling an alternate hostname.
 4. Promote the reviewed staging commit by pull request to `main`.
    The current rules require an up-to-date successful **Deploy (staging)** check, a staging deployment and an approval.
