@@ -9,9 +9,9 @@ const eclipse = portfolioItemsFallback[0];
 describe("HeroOpening", () => {
   it("explains the studio and keeps both direct actions without inventing work", () => {
     const { container } = render(<HeroOpening />);
-    expect(screen.getByRole("heading", { level: 1, name: "Games, digital products, and design." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "We build games and design digital experiences." })).toBeInTheDocument();
     expect(screen.getByText("Kamiyon Studio")).toBeInTheDocument();
-    expect(screen.getByText(/independent Philippine studio/)).toBeInTheDocument();
+    expect(screen.getByText(/creative technology studio based in the Philippines/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View our work" })).toHaveAttribute("href", "/portfolio");
     expect(screen.getByRole("link", { name: "Discuss a project" })).toHaveAttribute("href", "/contact");
     expect(container.querySelector("article")).toBeNull();

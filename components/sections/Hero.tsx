@@ -7,7 +7,8 @@ export function selectHeroProject(projects: Portfolio[]): Portfolio | undefined 
   const projectsWithImages = realProjects.filter((project) =>
     [project.coverImage, ...project.gallery].some((image) => getCmsImageUrl(image)),
   );
-  return projectsWithImages.find((project) => project.featured)
+  return projectsWithImages.find((project) => project.slug.current === "vocabu-wildlife-edition")
+    ?? projectsWithImages.find((project) => project.featured)
     ?? projectsWithImages[0]
     ?? realProjects.find((project) => project.featured)
     ?? realProjects[0];

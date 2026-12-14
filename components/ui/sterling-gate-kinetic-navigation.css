@@ -386,6 +386,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sterling-gate [data-nav="open"] .backdrop-layer {
+    transform: none;
+  }
+  .sterling-gate [data-nav="open"] .overlay {
+    opacity: 1;
+  }
   .sterling-gate,
   .sterling-gate .nav-link-hover-bg,
   .sterling-gate .nav-close-btn,

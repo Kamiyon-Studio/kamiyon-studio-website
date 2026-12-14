@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ITCH_URL } from "@/lib/contact/channels";
 import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ServiceFilter } from "@/components/ui/ServiceFilter";
@@ -36,9 +37,9 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
             Portfolio
           </h1>
           <p className="studio-lead mt-6">
-            A look at client work and original IP — the challenge each project
-            presented, the solution we built, and the impact it had.
+            Explore original games and client projects, from educational word puzzles to branded arcade games.
           </p>
+          <a href={ITCH_URL} className="studio-link mt-4">Browse all games on itch.io</a>
         </header>
 
         {availableServices.length > 1 ? (
@@ -52,7 +53,7 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
         ) : null}
 
         {filteredCaseStudies.length > 0 ? (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-x-9 gap-y-14 sm:grid-cols-2">
             {filteredCaseStudies.map((caseStudy) => (
               <ProjectCard key={caseStudy.slug.current} caseStudy={caseStudy} />
             ))}

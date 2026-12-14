@@ -13,11 +13,10 @@ export function ContactMethods({ channels, ctaNote }: ContactMethodsProps) {
         Ways to reach us
       </h2>
       <p className="mt-3 max-w-[560px] text-sm text-[var(--text-secondary)] md:text-base">
-        Prefer a channel you already use? Reach us directly through any of the
-        options below — or use the message form on this page.
+        Send us an email, find the studio on social media or use the message form on this page.
       </p>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+      <div className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
         {channels.map((channel) => (
           <ContactCard key={channel.type} channel={channel} />
         ))}

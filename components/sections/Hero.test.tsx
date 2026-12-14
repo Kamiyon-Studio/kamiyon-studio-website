@@ -12,7 +12,7 @@ describe("Hero", () => {
     (baseUrl) => {
       vi.stubEnv("NEXT_PUBLIC_R2_PUBLIC_BASE_URL", baseUrl);
       const { container } = render(<Hero project={project} />);
-      expect(screen.getByRole("heading", { level: 1, name: "Games, digital products, and design." })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 1, name: "We build games and design digital experiences." })).toBeInTheDocument();
       expect(container.querySelector('img[src*="background.avif"]')).toBeNull();
       expect(container.querySelector("video")).toBeNull();
       expect(container.querySelector('[data-testid="hero-parallax-stage"]')).toBeNull();

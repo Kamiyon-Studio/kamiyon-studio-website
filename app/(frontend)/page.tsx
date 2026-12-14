@@ -1,15 +1,12 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ProjectCard } from "@/components/ui/ProjectCard";
+import { ITCH_URL } from "@/lib/contact/channels";
 import type { Metadata } from "next";
 
 import { Hero, selectHeroProject } from "@/components/sections/Hero";
-import { HomeContact } from "@/components/sections/HomeContact";
-import { HomeScrollMarker } from "@/components/sections/HomeScrollMarker";
 import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
-import { ProjectsBento } from "@/components/sections/ProjectsBento";
 import { RecognitionAwards } from "@/components/sections/RecognitionAwards";
-import {
-  ServicesStack,
-  type ServiceStackSlide,
-} from "@/components/sections/ServicesStack";
 import {
   awardsFallback,
   homePageFallback,
@@ -26,23 +23,19 @@ import {
   getServices,
 } from "@/lib/cms/queries";
 import { PARTNER_PLACEHOLDERS } from "@/lib/home/partner-placeholders";
-import { HOME_SECTION_NAV } from "@/lib/home/section-nav";
-import { pickServiceHoverImages } from "@/lib/portfolio/service-hover-images";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import type { HomePage, Portfolio, Service } from "@/lib/cms/types";
+import type { HomePage } from "@/lib/cms/types";
 
 async function getHomePageContent() {
-  const [homeCms, allPortfolioItems] = await Promise.all([
-    getHomePage(),
-    getPortfolioItems(),
-  ]);
+  const homeCms = await getHomePage();
 
   if (homeCms === null) {
     // Missing singleton follows the explicit demo/production fallback policy.
-    const [services, partners, awards] = await Promise.all([
+    const [services, partners, awards, allPortfolioItems] = await Promise.all([
       getServices(),
       getPartners(),
       getAwards(),
+      getPortfolioItems(),
     ]);
 
     const portfolioItems = resolveWithFallback(
@@ -53,7 +46,6 @@ async function getHomePageContent() {
     return {
       home: resolveWithFallback(homeCms, homePageFallback) as HomePage,
       portfolioItems,
-      serviceHoverItems: portfolioItems,
       services: resolveWithFallback(services, servicesFallback),
       awards: resolveWithFallback(awards, awardsFallback),
       partners: resolveWithFallback(
@@ -67,27 +59,10 @@ async function getHomePageContent() {
   return {
     home: homeCms,
     portfolioItems: homeCms.portfolioItems,
-    serviceHoverItems: allPortfolioItems ?? homeCms.portfolioItems,
     services: homeCms.services,
     awards: homeCms.awards.filter((award) => !award.isPlaceholder),
     partners: homeCms.partners.filter((partner) => !partner.isPlaceholder).map(mapPartnerToMarqueeItem),
   };
-}
-
-function toServiceStackSlides(
-  services: Service[],
-  portfolioItems: Portfolio[],
-): ServiceStackSlide[] {
-  return [...services]
-    .sort((a, b) => a.order - b.order)
-    .map((service) => ({
-      id: service.slug.current,
-      eyebrow: "Services",
-      title: service.title,
-      summary: service.tagline || service.summary,
-      exploreHref: `/services/${service.slug.current}`,
-      images: pickServiceHoverImages(portfolioItems, service.slug.current),
-    }));
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -103,44 +78,56 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const { home, portfolioItems, serviceHoverItems, services, partners, awards } =
-    await getHomePageContent();
-
+  const { portfolioItems, services, partners, awards } = await getHomePageContent();
   const heroProject = selectHeroProject(portfolioItems);
-
-  const contact = home.contactCta ?? homePageFallback.contactCta;
-  const serviceSlides = toServiceStackSlides(services, serviceHoverItems);
-  const sections = HOME_SECTION_NAV.filter(({ id }) => {
-    if (id === "home-projects") return portfolioItems.length > 0;
-    if (id === "home-partners") return partners.length > 0;
-    if (id === "home-recognition") return awards.length > 0;
-    if (id === "home-services") return serviceSlides.length > 0;
-    return true;
-  });
-
+  const work = portfolioItems.filter(item => item !== heroProject)
+    .sort((a,b) => Number(b.slug.current === "flappy-awie") - Number(a.slug.current === "flappy-awie"));
+  // The organizer's 2025/26 result supersedes two inconsistent legacy entries.
+  const verifiedAwards = awards.filter(item =>
+    !(/game\s*jam\s*plus/i.test(item.organization ?? "") && /2025.*26/.test(item.organization ?? "")));
+  if (heroProject?.slug.current === "vocabu-wildlife-edition") {
+    verifiedAwards.unshift({ _type: "award", id: "vocabu-gjp-26", title: "Best Game Philippines",
+      label: "VOCABU", organization: "GameJamPlus", year: "2025/26", order: 0, isPlaceholder: false });
+  }
   return (
     <>
-      <HomeScrollMarker sections={sections} />
       <Hero project={heroProject} />
-      {portfolioItems.length > 0 ? (
-        <ProjectsBento
-          caseStudies={portfolioItems}
-        />
-      ) : null}
-      {partners.length > 0 ? (
-        <PartnersMarquee eyebrow="Trusted by" partners={partners} />
-      ) : null}
-      {awards.length > 0 ? <RecognitionAwards awards={awards} /> : null}
-      {/* TestimonialsMarquee kept in-repo; hidden on Home (ADR-035). */}
-      {serviceSlides.length > 0 ? (
-        <ServicesStack slides={serviceSlides} />
-      ) : null}
-      <HomeContact
-        heading={contact.title}
-        body={contact.body}
-        ctaLabel={contact.ctaLabel}
-        ctaHref={contact.ctaHref}
-      />
+      <section id="home-projects" className="studio-band">
+        <div className="studio-wrap">
+          <div className="studio-split">
+            <h2>Selected work</h2>
+            <Link href="/portfolio" className="studio-link">Full portfolio <ArrowUpRight aria-hidden /></Link>
+          </div>
+          <div className="studio-work">
+            {work.map(item => <ProjectCard key={item.slug.current} caseStudy={item} />)}
+          </div>
+          <a className="studio-link mt-6" href={ITCH_URL}>All games on itch.io <ArrowUpRight aria-hidden /></a>
+        </div>
+      </section>
+      {services.length > 0 && (
+        <section className="studio-wrap studio-services" id="home-services">
+          <div>
+            <h2>What we do</h2>
+            <p className="studio-intro mt-5">From classroom games to brand identities, we work with your team from the first prototype through launch.</p>
+            <Link className="studio-link mt-4" href="/about">Meet the studio <ArrowUpRight aria-hidden /></Link>
+          </div>
+          <div>
+            {[...services].sort((a,b) => a.order - b.order).map(service => (
+              <Link key={service.slug.current} href={`/services/${service.slug.current}`}>
+                {service.title}<ArrowUpRight aria-hidden />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      {partners.length > 0 && <PartnersMarquee eyebrow="Studio partners" partners={partners} />}
+      {verifiedAwards.length > 0 && <RecognitionAwards awards={verifiedAwards} />}
+      <section id="home-contact" className="studio-band">
+        <div className="studio-wrap studio-split">
+          <h2>What are you making?</h2>
+          <Link className="studio-button studio-button--primary" href="/contact">Start a project <ArrowUpRight aria-hidden /></Link>
+        </div>
+      </section>
     </>
   );
 }

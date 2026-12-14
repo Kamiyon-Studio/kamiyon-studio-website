@@ -19,14 +19,15 @@ export function ProjectCard({ caseStudy }: ProjectCardProps) {
   return (
       <Link
         href={`/portfolio/${caseStudy.slug.current}`}
-        className="group flex h-full min-h-min flex-col overflow-hidden rounded-[var(--radius-card-lg)] border border-[var(--border-default)] bg-[var(--bg-surface)] transition-colors hover:border-sakura focus-visible:outline-offset-2"
+        className="studio-project group flex h-full min-h-min flex-col focus-visible:outline-offset-2"
       >
-        <div className="relative aspect-[16/9] bg-[var(--bg-accent)]">
+        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-[var(--bg-accent)]">
           {coverImageUrl ? (
             <Image
               src={coverImageUrl}
               alt={caseStudy.coverImage?.alt ?? caseStudy.title}
               fill
+              sizes="(min-width: 960px) 45vw, 90vw"
               className="object-cover"
             />
           ) : (
@@ -44,7 +45,7 @@ export function ProjectCard({ caseStudy }: ProjectCardProps) {
           ) : null}
         </div>
 
-        <div className="flex shrink-0 flex-1 flex-col p-6">
+        <div className="flex shrink-0 flex-1 flex-col pt-5">
           {serviceLabel ? (
             <p className="text-sm font-medium text-sakura-ink">
               {isOriginalIp ? `${serviceLabel} · Original IP` : serviceLabel}

@@ -40,7 +40,7 @@ export function TimelineEntryCard({
 
       <p
         data-testid={`timeline-year-inline-${entry.key}`}
-        className="mb-3 font-display text-sm font-semibold tracking-[0.18em] text-[var(--color-ivory)]/55 uppercase xl:hidden"
+        className="mb-3 font-display text-sm font-semibold tracking-[0.18em] text-[var(--color-ivory)]/80 uppercase xl:hidden"
       >
         {entry.year}
       </p>
@@ -67,7 +67,7 @@ export function TimelineEntryCard({
             </p>
           </div>
 
-          <p className="text-sm font-medium tracking-wide text-[var(--color-ivory)]/60">
+          <p className="text-sm font-medium tracking-wide text-[var(--color-ivory)]/80">
             {entry.date ? (
               <time dateTime={entry.date}>{entry.dateLabel}</time>
             ) : (
