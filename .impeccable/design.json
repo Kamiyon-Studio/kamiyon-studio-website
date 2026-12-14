@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T04:36:36.159Z",
+  "generatedAt": "2026-12-14T04:41:44.031Z",
   "title": "Design System: Kamiyon Studio",
   "extensions": {
     "colorMeta": {
@@ -213,6 +213,36 @@
           "oklch(from #ff9aaf 84% calc(c * 0.32) h)",
           "oklch(from #ff9aaf 95% calc(c * 0.10) h)"
         ]
+      },
+      "partner-background": {
+        "canonical": "#271f22",
+        "displayName": "Partner background",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(from #271f22 15% calc(c * 0.30) h)",
+          "oklch(from #271f22 26% calc(c * 0.52) h)",
+          "oklch(from #271f22 38% calc(c * 0.76) h)",
+          "oklch(from #271f22 49% calc(c * 0.98) h)",
+          "oklch(from #271f22 61% calc(c * 0.78) h)",
+          "oklch(from #271f22 72% calc(c * 0.56) h)",
+          "oklch(from #271f22 84% calc(c * 0.32) h)",
+          "oklch(from #271f22 95% calc(c * 0.10) h)"
+        ]
+      },
+      "partner-sakura": {
+        "canonical": "#ffadc0",
+        "displayName": "Partner sakura",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(from #ffadc0 15% calc(c * 0.30) h)",
+          "oklch(from #ffadc0 26% calc(c * 0.52) h)",
+          "oklch(from #ffadc0 38% calc(c * 0.76) h)",
+          "oklch(from #ffadc0 49% calc(c * 0.98) h)",
+          "oklch(from #ffadc0 61% calc(c * 0.78) h)",
+          "oklch(from #ffadc0 72% calc(c * 0.56) h)",
+          "oklch(from #ffadc0 84% calc(c * 0.32) h)",
+          "oklch(from #ffadc0 95% calc(c * 0.10) h)"
+        ]
       }
     },
     "typographyMeta": {
@@ -264,6 +294,14 @@
       }
     ],
     "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      },
       {
         "name": "opening-max",
         "value": "920px"
@@ -358,7 +396,9 @@
     "dos": [
       "Do keep a 3px sakura ink focus outline with a 4px offset on light content and header controls.",
       "Do keep the screenshot, project name and credit together at narrow widths.",
-      "Do preserve the burger menu panel, golden laurels and footer."
+      "Do preserve the burger menu panel, golden laurels and footer.",
+      "Do show four awards in editorial order, starting in one column, moving to two at 40rem and four at 80rem.",
+      "Do keep partner logos unfiltered on the dark strip so their light lettering stays visible."
     ],
     "donts": [
       "Don't apply the light content overrides to the dark menu or footer.",

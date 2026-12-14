@@ -54,6 +54,18 @@
 .studio-links {display:flex;align-items:center;gap:clamp(1.6rem,3vw,3rem);margin-right:1.8rem;font-weight:500}
 .studio-links a {padding-block:12px;color:var(--sg-ink)}
 .studio-band {background:var(--bg-accent);padding-block:clamp(3rem,6vw,6rem)}
+#main-content #home-partners {
+  --color-sakura-ink: #ffadc0;
+  --text-primary: #fffbf3;
+  --text-muted: #e5d8dc;
+  --border-default: #9e878e;
+  background: #271f22;
+  color: var(--text-primary);
+  padding-block: clamp(2.25rem,4vw,4rem);
+}
+#home-partners img {opacity:1;filter:none}
+#main-content #home-partners button {color:var(--text-primary);min-height:44px}
+#main-content #home-partners :focus-visible {outline-color:var(--color-sakura-ink)}
 .studio-split {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 .studio-split h2, .studio-services h2 {font:620 clamp(2.3rem,4.7vw,4.5rem)/1.08 var(--font-display)}
 .studio-work {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.5rem 2rem;margin-top:2.75rem}

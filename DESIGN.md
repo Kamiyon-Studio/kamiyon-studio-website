@@ -16,6 +16,8 @@ colors:
   charcoal: "#201013"
   gold: "#e9c080"
   light-sakura-ink: "#ff9aaf"
+  partner-background: "#271f22"
+  partner-sakura: "#ffadc0"
 typography:
   display:
     fontFamily: "Geologica, sans-serif"
@@ -63,6 +65,10 @@ spacing:
   work-column: "2rem"
   work-row: "2.5rem"
 components:
+  partner-strip:
+    backgroundColor: "{colors.partner-background}"
+    textColor: "{colors.ivory}"
+    padding: "clamp(2.25rem, 4vw, 4rem) 0"
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.ivory}"
@@ -183,7 +189,8 @@ Reserve the round pink case link for the compact arrow beside a project caption.
 - **Gameplay preview** shows named buttons only for multiple frames. Give each at least 44px of height and mark the pressed choice with a 3px sakura line. Announce changes politely and keep the project link accessible without switching frames.
 - **Project cards** link the entire cover and caption. The title turns sakura ink on hover. When the cover is missing, show the title on a dark field and retain the visible caption.
 - **Contact fields** use visible labels above a pale inset surface with a fine border. Keep submission errors in text and preserve the form’s feedback region.
-- **Recognition** pairs the golden laurels with the credited event and award. Keep the original vector artwork intact.
+- **Partner strip** sets full-color logos against a dark background with a pale pink heading and matching focus outlines. Keep the ivory pause or resume control at least 44px tall.
+- **Recognition** returns to warm paper below the partner strip. Pair the golden laurels with the credited event and award. Keep the original vector artwork intact.
 
 ## Do's and Don'ts
 
@@ -192,6 +199,8 @@ Reserve the round pink case link for the compact arrow beside a project caption.
 - **Do** keep a 3px sakura ink focus outline with a 4px offset on light content and header controls.
 - **Do** keep the screenshot, project name and credit together at narrow widths.
 - **Do** preserve the burger menu panel, golden laurels and footer.
+- **Do** show four awards in editorial order, starting in one column, moving to two at 40rem and four at 80rem.
+- **Do** keep partner logos unfiltered on the dark strip so their light lettering stays visible.
 
 ### Don't:
 
