@@ -480,7 +480,7 @@ WS-G redirects for the three live service slugs: `/services/<old>` → correspon
 
 - Tickets T4/T5/T6/T14 marked done in essential context (ops gaps called out below).
 - **Remaining operator (WS4b):** attach `kamiyonstudio.com` + `www` to prod Worker; create prod revalidate webhook; bake Studio `SANITY_STUDIO_API_ORIGIN` for apex; set analytics build tokens; pause Vercel after 24–48 h green. See [`dns-cutover-guide.md`](./dns-cutover-guide.md) + [`deploy-runbook.md`](./deploy-runbook.md).
-- Archive: [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](./completed/2026-07-30-phase-e-cloudflare-opennext.md).
+- Archive: [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](https://github.com/Kamiyon-Studio/kamiyon-studio-website/blob/997e0d9735d7b0774658930fb000131502165ef8/context/completed/2026-07-30-phase-e-cloudflare-opennext.md).
 
 ---
 

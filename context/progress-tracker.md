@@ -166,7 +166,7 @@ v2 remains on R2 under `site/hero/parallax/v2/` until caches drain.
 
 ### Phase F — Production surfaces + apex cutover (2026-07-30)
 
-**Prior:** Phase E archived — [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](./completed/2026-07-30-phase-e-cloudflare-opennext.md) · **ADR-022**
+**Prior:** Phase E archived — [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](https://github.com/Kamiyon-Studio/kamiyon-studio-website/blob/997e0d9735d7b0774658930fb000131502165ef8/context/completed/2026-07-30-phase-e-cloudflare-opennext.md) · **ADR-022**
 
 | Surface | URL | Status |
 | --- | --- | --- |
@@ -270,7 +270,7 @@ v2 remains on R2 under `site/hero/parallax/v2/` until caches drain.
 
 ---
 
-**Phase E** — Done / archived 2026-07-30 → [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](./completed/2026-07-30-phase-e-cloudflare-opennext.md) (ADR-022). Apex DNS cutover remains under WS4b below.
+**Phase E** — Done / archived 2026-07-30 → [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](https://github.com/Kamiyon-Studio/kamiyon-studio-website/blob/997e0d9735d7b0774658930fb000131502165ef8/context/completed/2026-07-30-phase-e-cloudflare-opennext.md) (ADR-022). Apex DNS cutover remains under WS4b below.
 
 ---
 

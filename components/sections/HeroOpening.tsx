@@ -21,10 +21,10 @@ export function HeroOpening({ project }: { project?: Portfolio }) {
   const comparison = project?.gameplay?.dualStateTable;
 
   return (
-    <section id="home-hero" data-nav-theme="light" aria-label="Studio opening" className="studio-wrap studio-opening">
+    <section id="studio" aria-label="About the studio" className="studio-wrap studio-opening">
       <div>
         <p className="studio-kicker">Kamiyon Studio</p>
-        <h1>We build <em>games</em> and design digital experiences.</h1>
+        <h2>We build <em>games</em> and design digital experiences.</h2>
         <p className="studio-intro">We’re a creative technology studio based in the Philippines. We make original games and help clients build learning experiences, interfaces and brand identities.</p>
         <div className="studio-actions">
           <Button href="/contact">Discuss a project</Button>

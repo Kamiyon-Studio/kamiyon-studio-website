@@ -1,409 +1,177 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T04:41:44.031Z",
+  "generatedAt": "2026-11-12T01:23:42+08:00",
   "title": "Design System: Kamiyon Studio",
   "extensions": {
     "colorMeta": {
-      "ivory": {
-        "canonical": "#fffbf3",
-        "displayName": "Ivory",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #fffbf3 15% calc(c * 0.30) h)",
-          "oklch(from #fffbf3 26% calc(c * 0.52) h)",
-          "oklch(from #fffbf3 38% calc(c * 0.76) h)",
-          "oklch(from #fffbf3 49% calc(c * 0.98) h)",
-          "oklch(from #fffbf3 61% calc(c * 0.78) h)",
-          "oklch(from #fffbf3 72% calc(c * 0.56) h)",
-          "oklch(from #fffbf3 84% calc(c * 0.32) h)",
-          "oklch(from #fffbf3 95% calc(c * 0.10) h)"
-        ]
-      },
-      "paper": {
-        "canonical": "#f6f0e6",
-        "displayName": "Paper",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #f6f0e6 15% calc(c * 0.30) h)",
-          "oklch(from #f6f0e6 26% calc(c * 0.52) h)",
-          "oklch(from #f6f0e6 38% calc(c * 0.76) h)",
-          "oklch(from #f6f0e6 49% calc(c * 0.98) h)",
-          "oklch(from #f6f0e6 61% calc(c * 0.78) h)",
-          "oklch(from #f6f0e6 72% calc(c * 0.56) h)",
-          "oklch(from #f6f0e6 84% calc(c * 0.32) h)",
-          "oklch(from #f6f0e6 95% calc(c * 0.10) h)"
-        ]
-      },
-      "surface": {
-        "canonical": "#fffefa",
-        "displayName": "Surface",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #fffefa 15% calc(c * 0.30) h)",
-          "oklch(from #fffefa 26% calc(c * 0.52) h)",
-          "oklch(from #fffefa 38% calc(c * 0.76) h)",
-          "oklch(from #fffefa 49% calc(c * 0.98) h)",
-          "oklch(from #fffefa 61% calc(c * 0.78) h)",
-          "oklch(from #fffefa 72% calc(c * 0.56) h)",
-          "oklch(from #fffefa 84% calc(c * 0.32) h)",
-          "oklch(from #fffefa 95% calc(c * 0.10) h)"
-        ]
-      },
-      "ink": {
-        "canonical": "#201b1c",
-        "displayName": "Ink",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #201b1c 15% calc(c * 0.30) h)",
-          "oklch(from #201b1c 26% calc(c * 0.52) h)",
-          "oklch(from #201b1c 38% calc(c * 0.76) h)",
-          "oklch(from #201b1c 49% calc(c * 0.98) h)",
-          "oklch(from #201b1c 61% calc(c * 0.78) h)",
-          "oklch(from #201b1c 72% calc(c * 0.56) h)",
-          "oklch(from #201b1c 84% calc(c * 0.32) h)",
-          "oklch(from #201b1c 95% calc(c * 0.10) h)"
-        ]
-      },
-      "copy": {
-        "canonical": "#574d4f",
-        "displayName": "Copy",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #574d4f 15% calc(c * 0.30) h)",
-          "oklch(from #574d4f 26% calc(c * 0.52) h)",
-          "oklch(from #574d4f 38% calc(c * 0.76) h)",
-          "oklch(from #574d4f 49% calc(c * 0.98) h)",
-          "oklch(from #574d4f 61% calc(c * 0.78) h)",
-          "oklch(from #574d4f 72% calc(c * 0.56) h)",
-          "oklch(from #574d4f 84% calc(c * 0.32) h)",
-          "oklch(from #574d4f 95% calc(c * 0.10) h)"
-        ]
-      },
-      "muted": {
-        "canonical": "#6d5d62",
-        "displayName": "Muted",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #6d5d62 15% calc(c * 0.30) h)",
-          "oklch(from #6d5d62 26% calc(c * 0.52) h)",
-          "oklch(from #6d5d62 38% calc(c * 0.76) h)",
-          "oklch(from #6d5d62 49% calc(c * 0.98) h)",
-          "oklch(from #6d5d62 61% calc(c * 0.78) h)",
-          "oklch(from #6d5d62 72% calc(c * 0.56) h)",
-          "oklch(from #6d5d62 84% calc(c * 0.32) h)",
-          "oklch(from #6d5d62 95% calc(c * 0.10) h)"
-        ]
-      },
-      "rule": {
-        "canonical": "#d6cbc3",
-        "displayName": "Rule",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #d6cbc3 15% calc(c * 0.30) h)",
-          "oklch(from #d6cbc3 26% calc(c * 0.52) h)",
-          "oklch(from #d6cbc3 38% calc(c * 0.76) h)",
-          "oklch(from #d6cbc3 49% calc(c * 0.98) h)",
-          "oklch(from #d6cbc3 61% calc(c * 0.78) h)",
-          "oklch(from #d6cbc3 72% calc(c * 0.56) h)",
-          "oklch(from #d6cbc3 84% calc(c * 0.32) h)",
-          "oklch(from #d6cbc3 95% calc(c * 0.10) h)"
-        ]
-      },
       "sakura": {
-        "canonical": "#ff7998",
-        "displayName": "Sakura",
         "role": "primary",
+        "displayName": "Sakura Pink",
         "tonalRamp": [
-          "oklch(from #ff7998 15% calc(c * 0.30) h)",
-          "oklch(from #ff7998 26% calc(c * 0.52) h)",
-          "oklch(from #ff7998 38% calc(c * 0.76) h)",
-          "oklch(from #ff7998 49% calc(c * 0.98) h)",
-          "oklch(from #ff7998 61% calc(c * 0.78) h)",
-          "oklch(from #ff7998 72% calc(c * 0.56) h)",
-          "oklch(from #ff7998 84% calc(c * 0.32) h)",
-          "oklch(from #ff7998 95% calc(c * 0.10) h)"
-        ]
-      },
-      "sakura-ink": {
-        "canonical": "#a32450",
-        "displayName": "Sakura ink",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(from #a32450 15% calc(c * 0.30) h)",
-          "oklch(from #a32450 26% calc(c * 0.52) h)",
-          "oklch(from #a32450 38% calc(c * 0.76) h)",
-          "oklch(from #a32450 49% calc(c * 0.98) h)",
-          "oklch(from #a32450 61% calc(c * 0.78) h)",
-          "oklch(from #a32450 72% calc(c * 0.56) h)",
-          "oklch(from #a32450 84% calc(c * 0.32) h)",
-          "oklch(from #a32450 95% calc(c * 0.10) h)"
-        ]
-      },
-      "blush": {
-        "canonical": "#ffdee5",
-        "displayName": "Blush",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(from #ffdee5 15% calc(c * 0.30) h)",
-          "oklch(from #ffdee5 26% calc(c * 0.52) h)",
-          "oklch(from #ffdee5 38% calc(c * 0.76) h)",
-          "oklch(from #ffdee5 49% calc(c * 0.98) h)",
-          "oklch(from #ffdee5 61% calc(c * 0.78) h)",
-          "oklch(from #ffdee5 72% calc(c * 0.56) h)",
-          "oklch(from #ffdee5 84% calc(c * 0.32) h)",
-          "oklch(from #ffdee5 95% calc(c * 0.10) h)"
-        ]
-      },
-      "gold-ink": {
-        "canonical": "#865d0a",
-        "displayName": "Gold ink",
-        "role": "secondary",
-        "tonalRamp": [
-          "oklch(from #865d0a 15% calc(c * 0.30) h)",
-          "oklch(from #865d0a 26% calc(c * 0.52) h)",
-          "oklch(from #865d0a 38% calc(c * 0.76) h)",
-          "oklch(from #865d0a 49% calc(c * 0.98) h)",
-          "oklch(from #865d0a 61% calc(c * 0.78) h)",
-          "oklch(from #865d0a 72% calc(c * 0.56) h)",
-          "oklch(from #865d0a 84% calc(c * 0.32) h)",
-          "oklch(from #865d0a 95% calc(c * 0.10) h)"
-        ]
-      },
-      "charcoal": {
-        "canonical": "#201013",
-        "displayName": "Charcoal",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #201013 15% calc(c * 0.30) h)",
-          "oklch(from #201013 26% calc(c * 0.52) h)",
-          "oklch(from #201013 38% calc(c * 0.76) h)",
-          "oklch(from #201013 49% calc(c * 0.98) h)",
-          "oklch(from #201013 61% calc(c * 0.78) h)",
-          "oklch(from #201013 72% calc(c * 0.56) h)",
-          "oklch(from #201013 84% calc(c * 0.32) h)",
-          "oklch(from #201013 95% calc(c * 0.10) h)"
+          "#4a1c28",
+          "#722a3c",
+          "#9a3a52",
+          "#c24a66",
+          "#ff7998",
+          "#ffa3b9",
+          "#ffe0e8",
+          "#fff1f4"
         ]
       },
       "gold": {
-        "canonical": "#e9c080",
-        "displayName": "Gold",
         "role": "secondary",
+        "displayName": "Soft Gold",
         "tonalRamp": [
-          "oklch(from #e9c080 15% calc(c * 0.30) h)",
-          "oklch(from #e9c080 26% calc(c * 0.52) h)",
-          "oklch(from #e9c080 38% calc(c * 0.76) h)",
-          "oklch(from #e9c080 49% calc(c * 0.98) h)",
-          "oklch(from #e9c080 61% calc(c * 0.78) h)",
-          "oklch(from #e9c080 72% calc(c * 0.56) h)",
-          "oklch(from #e9c080 84% calc(c * 0.32) h)",
-          "oklch(from #e9c080 95% calc(c * 0.10) h)"
-        ]
-      },
-      "light-sakura-ink": {
-        "canonical": "#ff9aaf",
-        "displayName": "Light sakura ink",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(from #ff9aaf 15% calc(c * 0.30) h)",
-          "oklch(from #ff9aaf 26% calc(c * 0.52) h)",
-          "oklch(from #ff9aaf 38% calc(c * 0.76) h)",
-          "oklch(from #ff9aaf 49% calc(c * 0.98) h)",
-          "oklch(from #ff9aaf 61% calc(c * 0.78) h)",
-          "oklch(from #ff9aaf 72% calc(c * 0.56) h)",
-          "oklch(from #ff9aaf 84% calc(c * 0.32) h)",
-          "oklch(from #ff9aaf 95% calc(c * 0.10) h)"
-        ]
-      },
-      "partner-background": {
-        "canonical": "#271f22",
-        "displayName": "Partner background",
-        "role": "neutral",
-        "tonalRamp": [
-          "oklch(from #271f22 15% calc(c * 0.30) h)",
-          "oklch(from #271f22 26% calc(c * 0.52) h)",
-          "oklch(from #271f22 38% calc(c * 0.76) h)",
-          "oklch(from #271f22 49% calc(c * 0.98) h)",
-          "oklch(from #271f22 61% calc(c * 0.78) h)",
-          "oklch(from #271f22 72% calc(c * 0.56) h)",
-          "oklch(from #271f22 84% calc(c * 0.32) h)",
-          "oklch(from #271f22 95% calc(c * 0.10) h)"
-        ]
-      },
-      "partner-sakura": {
-        "canonical": "#ffadc0",
-        "displayName": "Partner sakura",
-        "role": "primary",
-        "tonalRamp": [
-          "oklch(from #ffadc0 15% calc(c * 0.30) h)",
-          "oklch(from #ffadc0 26% calc(c * 0.52) h)",
-          "oklch(from #ffadc0 38% calc(c * 0.76) h)",
-          "oklch(from #ffadc0 49% calc(c * 0.98) h)",
-          "oklch(from #ffadc0 61% calc(c * 0.78) h)",
-          "oklch(from #ffadc0 72% calc(c * 0.56) h)",
-          "oklch(from #ffadc0 84% calc(c * 0.32) h)",
-          "oklch(from #ffadc0 95% calc(c * 0.10) h)"
+          "#3d2e14",
+          "#664c22",
+          "#8f6a30",
+          "#b8893f",
+          "#e9c080",
+          "#e9c080",
+          "#f7ecd6",
+          "#fbf6ec"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "display",
-        "purpose": "Opening headline"
-      },
-      "emphasis": {
-        "displayName": "emphasis",
-        "purpose": "Italic emphasis in the opening"
+        "displayName": "Home Display",
+        "purpose": "Homepage brand headline."
       },
       "page-title": {
-        "displayName": "page title",
-        "purpose": "Interior page title"
+        "displayName": "Page Title",
+        "purpose": "Shared interior-page heading."
       },
-      "section": {
-        "displayName": "section",
-        "purpose": "Work and services headings"
-      },
-      "intro": {
-        "displayName": "intro",
-        "purpose": "Opening paragraph"
-      },
-      "action": {
-        "displayName": "action",
-        "purpose": "Standard button"
-      },
-      "preview-label": {
-        "displayName": "preview label",
-        "purpose": "Gameplay selection"
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Shared content section hierarchy."
       }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "sm",
+        "value": "0 1px 4px rgba(0, 0, 0, 0.35)",
+        "purpose": "Existing ambient elevation token; updated project cards use a border instead."
+      },
+      {
+        "name": "md",
+        "value": "0 4px 16px rgba(0, 0, 0, 0.45)",
+        "purpose": "Existing ambient elevation token; updated project cards use a border instead."
+      },
+      {
+        "name": "lg",
+        "value": "0 12px 40px rgba(0, 0, 0, 0.55)",
+        "purpose": "Existing ambient elevation token; updated project cards use a border instead."
+      }
+    ],
     "motion": [
       {
-        "name": "studio-reveal",
-        "value": ".36s ease-out",
-        "purpose": "Gameplay frame change"
-      },
-      {
-        "name": "work-link",
-        "value": ".2s ease",
-        "purpose": "Arrow translation"
-      },
-      {
-        "name": "button",
-        "value": "160ms ease",
-        "purpose": "Button background and border"
+        "name": "button-color-transition",
+        "value": "background-color 160ms ease, border-color 160ms ease",
+        "purpose": "Shared button state transition; disabled under reduced motion."
       }
     ],
     "breakpoints": [
       {
         "name": "sm",
-        "value": "40rem"
+        "value": "640px"
       },
       {
-        "name": "xl",
-        "value": "80rem"
+        "name": "md",
+        "value": "768px"
       },
       {
-        "name": "opening-max",
-        "value": "920px"
-      },
-      {
-        "name": "compact-max",
-        "value": "767px"
+        "name": "lg",
+        "value": "1024px"
       }
     ]
   },
   "components": [
     {
-      "name": "primary button",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Standard primary action.",
-      "html": "<button type=\"button\" class=\"ds-button-primary\">Discuss a project</button>",
-      "css": ".ds-button-primary{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;font-size:1rem;font-weight:550;line-height:1.4;min-height:3rem;padding:.75rem 1.5rem;border-radius:3rem;cursor:pointer;border:1px solid transparent;background:#201b1c;color:#fffbf3}.ds-button-primary:hover,.ds-button-primary:active{background:#ff7998;color:#201b1c}.ds-button-primary:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "description": "Shared primary action treatment.",
+      "html": "<button class=\"ds-button-primary\">Discuss a project</button>",
+      "css": ".ds-button-primary {display: inline-flex;\n  min-height: 3rem;\n  align-items: center;\n  justify-content: center;\n  gap: 0.5rem;\n  border: 1px solid transparent;\n  border-radius: var(--radius-button);\n  padding: 0.75rem 1.5rem;\n  font-family: var(--font-display), sans-serif;\n  font-size: 1rem;\n  font-weight: 500;\n  line-height: 1.4;\n  text-align: center;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color 160ms ease, border-color 160ms ease;background: var(--color-sakura);\n  color: var(--text-on-accent);} .ds-button-primary:hover {background: var(--color-sakura-ink);} .ds-button-primary:focus-visible {outline:2px solid var(--color-sakura-ink);outline-offset:2px;} .ds-button-primary:disabled {opacity:0.55;cursor:not-allowed;} @media(prefers-reduced-motion:reduce) {.ds-button-primary {transition:none;}}"
     },
     {
-      "name": "secondary button",
+      "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Standard secondary action.",
-      "html": "<button type=\"button\" class=\"ds-button-secondary\">View our work</button>",
-      "css": ".ds-button-secondary{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;font-size:1rem;font-weight:550;line-height:1.4;min-height:3rem;padding:.75rem 1.5rem;border-radius:3rem;cursor:pointer;border:1px solid currentColor;background:transparent;color:#201b1c}.ds-button-secondary:hover,.ds-button-secondary:active{background:#ffdee5;}.ds-button-secondary:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "description": "Shared secondary action treatment.",
+      "html": "<button class=\"ds-button-secondary\">Discuss a project</button>",
+      "css": ".ds-button-secondary {display: inline-flex;\n  min-height: 3rem;\n  align-items: center;\n  justify-content: center;\n  gap: 0.5rem;\n  border: 1px solid transparent;\n  border-radius: var(--radius-button);\n  padding: 0.75rem 1.5rem;\n  font-family: var(--font-display), sans-serif;\n  font-size: 1rem;\n  font-weight: 500;\n  line-height: 1.4;\n  text-align: center;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color 160ms ease, border-color 160ms ease;border-color: var(--border-default);\n  background: transparent;\n  color: var(--text-primary);} .ds-button-secondary:hover {border-color:var(--color-sakura);background:var(--bg-accent);} .ds-button-secondary:focus-visible {outline:2px solid var(--color-sakura-ink);outline-offset:2px;} .ds-button-secondary:disabled {opacity:0.55;cursor:not-allowed;} @media(prefers-reduced-motion:reduce) {.ds-button-secondary {transition:none;}}"
     },
     {
-      "name": "ghost button",
+      "name": "Ghost Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Standard ghost action.",
-      "html": "<button type=\"button\" class=\"ds-button-ghost\">Contact</button>",
-      "css": ".ds-button-ghost{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;font-size:1rem;font-weight:550;line-height:1.4;min-height:3rem;padding:.75rem 1.5rem;border-radius:3rem;cursor:pointer;border:1px solid transparent;background:transparent;color:#a32450}.ds-button-ghost:hover,.ds-button-ghost:active{background:#ffdee5;border-color:#ff7998}.ds-button-ghost:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "description": "Shared ghost action treatment.",
+      "html": "<button class=\"ds-button-ghost\">Discuss a project</button>",
+      "css": ".ds-button-ghost {display: inline-flex;\n  min-height: 3rem;\n  align-items: center;\n  justify-content: center;\n  gap: 0.5rem;\n  border: 1px solid transparent;\n  border-radius: var(--radius-button);\n  padding: 0.75rem 1.5rem;\n  font-family: var(--font-display), sans-serif;\n  font-size: 1rem;\n  font-weight: 500;\n  line-height: 1.4;\n  text-align: center;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color 160ms ease, border-color 160ms ease;color: var(--color-sakura-ink);} .ds-button-ghost:hover {border-color:var(--color-sakura);background:var(--bg-accent);} .ds-button-ghost:focus-visible {outline:2px solid var(--color-sakura-ink);outline-offset:2px;} .ds-button-ghost:disabled {opacity:0.55;cursor:not-allowed;} @media(prefers-reduced-motion:reduce) {.ds-button-ghost {transition:none;}}"
     },
     {
-      "name": "Navigation",
-      "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Direct header links.",
-      "html": "<nav style=\"display:flex;gap:2rem;background:#fffbf3\"><a class=\"ds-navigation\" href=\"/portfolio\">Work</a><a class=\"ds-navigation\" href=\"/services\">Services</a><a class=\"ds-navigation\" href=\"/contact\">Contact</a></nav>",
-      "css": ".ds-navigation{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;padding:12px 0;text-decoration:none;font-weight:500}.ds-navigation:hover,.ds-navigation:active{text-decoration:underline 3px #ff7998;text-underline-offset:7px}.ds-navigation:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "name": "Contact Field",
+      "kind": "input",
+      "refersTo": "contact-input",
+      "description": "Labeled message field with the existing input surface.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-message\">Message</label><textarea class=\"ds-field\" id=\"ds-message\" placeholder=\"Your message\"></textarea>",
+      "css": ".ds-field-label {display:block;color:var(--text-primary);font:500 0.875rem var(--font-montserrat),sans-serif;} .ds-field {margin-top:0.375rem;width:100%;padding:0.625rem 0.75rem;border:1px solid var(--border-default);border-radius:var(--radius-button);background:var(--bg-surface);color:var(--text-primary);font:400 0.875rem var(--font-montserrat),sans-serif;caret-color:var(--color-sakura);} .ds-field::placeholder {color:var(--text-muted);} .ds-field:focus-visible {outline:2px solid var(--color-sakura-ink);outline-offset:2px;}"
     },
     {
-      "name": "Gameplay choice",
-      "kind": "custom",
-      "refersTo": "preview-control",
-      "description": "Selected and available frames.",
-      "html": "<div role=\"group\" aria-label=\"Gameplay preview\" style=\"display:flex;gap:1.25rem;background:#fffbf3\"><button class=\"ds-preview-control\" aria-pressed=\"true\" style=\"border-color:#ff7998;color:#201b1c\">Word puzzle</button><button class=\"ds-preview-control\" aria-pressed=\"false\">Animal sorting</button></div>",
-      "css": ".ds-preview-control{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;padding:0;min-height:44px;border:0;border-bottom:3px solid transparent;background:transparent;color:#574d4f;font-size:.92rem;font-weight:500}.ds-preview-control:hover,.ds-preview-control:active{cursor:pointer}.ds-preview-control:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "name": "Info Badge",
+      "kind": "chip",
+      "refersTo": "info-badge",
+      "description": "Compact informational label using the existing Badge variant.",
+      "html": "<span class=\"ds-badge\">Original IP</span>",
+      "css": ".ds-badge {display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,var(--color-sakura) 30%,transparent);border-radius:var(--radius-pill);padding:0.25rem 0.75rem;background:var(--bg-accent);color:var(--color-sakura-ink);font:500 0.75rem var(--font-montserrat),sans-serif;}"
     },
     {
-      "name": "Case link",
-      "kind": "custom",
-      "refersTo": "case-link",
-      "description": "Project caption shortcut.",
-      "html": "<a class=\"ds-case-link\" href=\"/portfolio/vocabu-wildlife-edition\" aria-label=\"Read the VOCABU case study\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
-      "css": ".ds-case-link{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ff7998}.ds-case-link:hover,.ds-case-link:active{cursor:pointer}.ds-case-link:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
-    },
-    {
-      "name": "Project card",
+      "name": "Project Card",
       "kind": "card",
       "refersTo": "project-card",
-      "description": "Title fallback for a missing cover.",
-      "html": "<a class=\"ds-project-card\" href=\"/portfolio/flappy-awie\"><span style=\"display:grid;place-items:center;aspect-ratio:16/9;background:#271f32;color:#ffccd9;border-radius:16px;font:italic 2.6rem Georgia,serif;margin-bottom:1.25rem\">Flappy Awie</span>Flappy Awie</a>",
-      "css": ".ds-project-card{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;display:block;text-decoration:none;font-size:1.45rem;font-weight:600;background:#fffbf3}.ds-project-card:hover,.ds-project-card:active{color:#a32450}.ds-project-card:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "description": "Text-only preview of the existing card surface and link treatment; production cards retain their project imagery.",
+      "html": "<a class=\"ds-project\" href=\"#\"><h3>Eclipse</h3><span>View case study</span></a>",
+      "css": ".ds-project {display:block;overflow:hidden;padding:1.5rem;border:1px solid var(--border-default);border-radius:var(--radius-card-lg);background:var(--bg-surface);color:var(--text-primary);text-decoration:none;transition:border-color 150ms ease;} .ds-project h3 {margin:0;font:600 1.125rem var(--font-geologica),sans-serif;} .ds-project span {display:block;margin-top:1rem;font:500 0.875rem var(--font-montserrat),sans-serif;color:var(--color-sakura-ink);} .ds-project:hover {border-color:var(--color-sakura);} .ds-project:focus-visible {outline:2px solid var(--color-sakura-ink);outline-offset:2px;}"
     },
     {
-      "name": "Contact field",
-      "kind": "input",
-      "refersTo": "contact-field",
-      "description": "Labeled email field.",
-      "html": "<label style=\"display:block;background:#fffbf3;color:#201b1c;font-family:Montserrat,sans-serif\">Email<input type=\"email\" class=\"ds-contact-field\"></label>",
-      "css": ".ds-contact-field{box-sizing:border-box;font-family:Geologica,sans-serif;color:#201b1c;display:block;margin-top:.375rem;width:100%;font: .875rem Montserrat,sans-serif;border-radius:16px;border:1px solid #d6cbc3;background:#fffefa;padding:.625rem .75rem}.ds-contact-field:hover,.ds-contact-field:active{cursor:text}.ds-contact-field:focus-visible{outline:3px solid #a32450;outline-offset:4px}"
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "Route-link typography from the full-screen menu, not an interactive replacement for its dialog.",
+      "html": "<nav aria-label=\"Preview\"><a class=\"ds-nav\" href=\"#\">Portfolio</a></nav>",
+      "css": ".ds-nav {display:block;width:fit-content;padding:0.35rem 0.5rem;border-radius:var(--radius-button);font:700 clamp(2rem,6vw,3.4rem)/1.05 var(--font-geologica),sans-serif;letter-spacing:-0.03em;color:var(--text-primary);text-decoration:none;} .ds-nav:hover {background:var(--bg-accent);} .ds-nav:focus-visible {outline:2px solid var(--color-sakura-ink);outline-offset:2px;}"
     }
   ],
   "narrative": {
-    "northStar": "The Studio Portfolio",
-    "overview": "Large black type and warm ivory margins give each game screen room to stand out.\nA single italic word in sakura ink brings playfulness to the opening line.\n\nThe visitor can read a short pitch, inspect the work and choose a next step without waiting for an animation.\nCaptions sit outside the artwork so even a busy game interface stays legible.",
+    "overview": "The current public website uses sakura pink against warm charcoal, with ivory text and restrained rose-tinted surfaces.\nThis document records the existing identity and the approved frontend consistency work; it does not introduce new company claims or a replacement brand.",
     "keyCharacteristics": [
-      "Warm reading surfaces with strong, closely spaced headings",
-      "Real gameplay framed like a portfolio plate",
-      "Rounded actions, fine dividers and generous space between projects"
+      "Sakura pink actions and emphasis, with charcoal text on pink fills.",
+      "Geologica headings and controls paired with Montserrat supporting copy.",
+      "Compact interior openings, readable text measures, and consistent container gutters.",
+      "Real project content and imagery, with explicit empty or placeholder states where applicable."
     ],
     "rules": [
       {
-        "section": "colors",
-        "name": "The Sakura Rule",
-        "body": "Keep small pink text dark on light pages and use light sakura ink on charcoal."
+        "name": "The Accent Contrast Rule",
+        "body": "Pink action fills use charcoal text; dark surfaces use ivory or the lighter sakura ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shared Scale Rule",
+        "body": "Reuse the page and section heading treatments before introducing a route-specific size.",
+        "section": "typography"
       }
     ],
     "dos": [
-      "Do keep a 3px sakura ink focus outline with a 4px offset on light content and header controls.",
-      "Do keep the screenshot, project name and credit together at narrow widths.",
-      "Do preserve the burger menu panel, golden laurels and footer.",
-      "Do show four awards in editorial order, starting in one column, moving to two at 40rem and four at 80rem.",
-      "Do keep partner logos unfiltered on the dark strip so their light lettering stays visible."
+      "Do reuse semantic color tokens, the shared container, and shared heading scales.",
+      "Do keep controls readable and keyboard-operable in loading, disabled, and error states.",
+      "Do preserve actual CMS content, link destinations, and truthful empty states."
     ],
     "donts": [
-      "Don't apply the light content overrides to the dark menu or footer.",
-      "Don't require hover or motion to find a project, switch previews or start an inquiry.",
-      "Don't substitute unrelated artwork for a missing project cover."
+      "Don't reintroduce parallax or autoplay video into the opening heroes.",
+      "Don't use white text on the primary pink action fill.",
+      "Don't treat legacy light-only documentation as evidence that the current site has a theme switcher."
     ]
   }
 }

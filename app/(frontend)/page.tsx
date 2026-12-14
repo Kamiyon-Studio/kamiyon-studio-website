@@ -1,3 +1,4 @@
+import { HeroBrand } from "@/components/sections/HeroBrand";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -91,6 +92,7 @@ export default async function Home() {
   }
   return (
     <>
+      <HeroBrand />
       <Hero project={heroProject} />
       <section id="home-projects" className="studio-band">
         <div className="studio-wrap">

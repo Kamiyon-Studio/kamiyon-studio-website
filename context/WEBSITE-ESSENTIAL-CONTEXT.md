@@ -406,7 +406,7 @@ Decisions in §3 locked.
 - R2 media + cache buckets; CDN domains Active; Studio upload API.
 - Sanity webhook → revalidate (staging live; prod webhook after apex cutover).
 - Cloudflare Web Analytics beacon (ADR-012; token build var still operator).
-- Kinetic overlay nav site-wide (ADR-008). Closeout: ADR-022 + [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](./completed/2026-07-30-phase-e-cloudflare-opennext.md).
+- Kinetic overlay nav site-wide (ADR-008). Closeout: ADR-022 + [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](https://github.com/Kamiyon-Studio/kamiyon-studio-website/blob/997e0d9735d7b0774658930fb000131502165ef8/context/completed/2026-07-30-phase-e-cloudflare-opennext.md).
 - **Remaining:** WS4b apex DNS → Worker (operator) — see [`dns-cutover-guide.md`](./dns-cutover-guide.md).
 
 ### Phase F — Production surfaces

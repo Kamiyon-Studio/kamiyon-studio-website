@@ -136,21 +136,30 @@ test("reduced motion does not request hero video and keeps inquiry links usable"
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test("hero artwork stays static when scrolling", async ({ page }) => {
+test("the film scrolls with the page and respects pause", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const hero = page.locator("#home-hero");
-  const artwork = hero.getByTestId("hero-artwork");
-  await expect(artwork).toBeVisible();
-  await expect(hero.locator("video")).toHaveCount(0);
-  await expect(artwork).toHaveCSS("transform", "none");
-  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect(hero.getByRole("heading", { name: /Kamiyon Studio/i })).toBeVisible();
+  const video = hero.locator("video");
+  await expect(video).toHaveJSProperty("muted", true);
+  await hero.getByRole("button", { name: "Pause background video" }).click();
+  await expect(video).toHaveJSProperty("paused", true);
+  await page.mouse.wheel(0, 300);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await expect(artwork).toHaveCSS("transform", "none");
-  await expect(artwork.getByRole("heading", { level: 2 })).toBeVisible();
-  for (const image of await artwork.locator("img").all()) {
-    await expect(image).toHaveCSS("transform", "none");
-  }
-  await expect(hero.getByRole("button", { name: /background animation/ })).toHaveCount(0);
+  await expect.poll(() => video.evaluate(el => Math.abs(el.getBoundingClientRect().top + window.scrollY))).toBeLessThan(2);
+  await page.locator("#home-projects").scrollIntoViewIfNeeded();
+  await hero.scrollIntoViewIfNeeded();
+  await expect(hero.getByRole("button", { name: "Resume background video" })).toBeVisible();
+  await expect(video).toHaveJSProperty("paused", true);
+});
+
+test("unavailable film leaves the title and studio link usable", async ({ page }) => {
+  await page.route("**/homepage.mp4", route => route.abort());
+  await Promise.all([page.waitForRequest("**/homepage.mp4"), page.goto("/")]);
+  await expect(page.locator("#home-hero video")).toHaveCount(0);
+  await page.getByRole("link", { name: "Explore the studio" }).click();
+  await expect(page.locator("#studio")).toBeInViewport();
 });
 
 test("services are directly accessible and partner animation can stay paused", async ({ page }) => {

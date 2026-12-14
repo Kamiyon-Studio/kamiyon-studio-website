@@ -1,0 +1,15 @@
+{
+  "files.exclude": {
+    ".cache": true,
+    ".next": true,
+    ".open-next": true,
+    ".wrangler": true,
+    ".sanity": true,
+    "node_modules": true,
+    "test-results": true,
+    "dist": true,
+    "next-env.d.ts": true,
+    "*.tsbuildinfo": true,
+    "playwright-report": true
+  }
+}
