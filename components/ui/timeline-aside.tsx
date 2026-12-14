@@ -40,7 +40,7 @@ export function TimelineAside({
                   "flex min-h-11 w-full items-center justify-end gap-2 px-1 text-right font-display text-2xl font-bold tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]",
                   isActive
                     ? "text-[var(--color-ivory)]"
-                    : "text-[var(--color-ivory)]/35 hover:text-[var(--color-ivory)]/70",
+                    : "text-[var(--color-ivory)]/60 hover:text-[var(--color-ivory)]/80",
                 )}
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => onYearSelect(item)}
@@ -59,12 +59,12 @@ export function TimelineAside({
         </nav>
 
         <div data-testid="timeline-roster">
-          <p className="font-display text-xs font-semibold tracking-[0.2em] text-[var(--color-ivory)]/50 uppercase">
+          <p className="font-display text-xs font-semibold tracking-[0.2em] text-[var(--color-ivory)]/65 uppercase">
             Roster
           </p>
 
           {roster.length === 0 ? (
-            <p className="mt-3 text-sm text-[var(--color-ivory)]/40">
+            <p className="mt-3 text-sm text-[var(--text-muted)]">
               The team grows as the story unfolds.
             </p>
           ) : (

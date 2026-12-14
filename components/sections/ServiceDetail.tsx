@@ -2,19 +2,20 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { PortableText } from "@/components/ui/PortableText";
-import type { Service } from "@/lib/cms/types";
+import type { Portfolio, Service } from "@/lib/cms/types";
 import { ServiceSidebar } from "./ServiceSidebar";
 
 type ServiceDetailProps = {
   service: Service;
+  project?: Pick<Portfolio, "title" | "slug">;
 };
 
-export function ServiceDetail({ service }: ServiceDetailProps) {
+export function ServiceDetail({ service, project }: ServiceDetailProps) {
   return (
     <section className="bg-[var(--bg-primary)] pb-16 md:pb-24">
       <Container>
         <header className="studio-page-intro">
-          {service.isPlaceholder ? (
+          {service.isPlaceholder && process.env.NODE_ENV !== "production" ? (
             <Badge variant="placeholder" className="mt-4">
               Placeholder service
             </Badge>
@@ -48,16 +49,10 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
                 See the projects behind our studio&apos;s capabilities.
               </p>
               <Link
-                href={
-                  service.slug.current === "game-development"
-                    ? "/portfolio/eclipse"
-                    : "/portfolio"
-                }
+                href={project ? `/portfolio/${project.slug.current}` : "/portfolio"}
                 className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
               >
-                {service.slug.current === "game-development"
-                  ? "Read the Eclipse case study"
-                  : "Browse the portfolio"}
+                {project ? `Read the ${project.title} case study` : "Browse the portfolio"}
               </Link>
             </section>
           </div>

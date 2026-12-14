@@ -68,6 +68,7 @@ describe("ContactForm", () => {
       "fetch",
       vi.fn().mockResolvedValue({
         ok: false,
+        status: 503,
         json: async () => ({
           success: false,
           data: null,
@@ -88,7 +89,7 @@ describe("ContactForm", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText(/contact form is not configured/i),
+        screen.getByText(/confirm delivery/i),
       ).toBeInTheDocument();
     });
   });
@@ -114,6 +115,9 @@ it("disables submission while the request is pending", async () => {
   const fetchMock = vi.fn().mockReturnValue(new Promise(() => {}));
   vi.stubGlobal("fetch", fetchMock);
   render(<ContactForm />);
+  await user.type(screen.getByLabelText(/^name$/i), "Ada");
+  await user.type(screen.getByLabelText(/^email$/i), "ada@example.com");
+  await user.type(screen.getByLabelText(/^message/i), "A valid inquiry message.");
   await user.click(screen.getByRole("button", { name: /send message/i }));
   expect(screen.getByRole("button", { name: /sending/i })).toBeDisabled();
   await user.click(screen.getByRole("button", { name: /sending/i }));

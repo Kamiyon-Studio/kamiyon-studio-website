@@ -3,6 +3,16 @@ import { describe, expect, it } from "vitest";
 import { buildPageMetadata } from "./metadata";
 
 describe("buildPageMetadata", () => {
+  it.each([
+    "About Kamiyon Studio",
+    "How We Made Eclipse at GGJ 2026 — Kamiyon Studio",
+    "Kamiyon Studio | Game development in the Philippines",
+  ])("keeps the existing studio name in '%s' without repeating it", (title) => {
+    const metadata = buildPageMetadata({ title, description: "About us", path: "/about" });
+    expect(metadata.title).toEqual({ absolute: title });
+    expect(metadata.openGraph?.title).toBe(title);
+  });
+
   it("builds title/description/canonical/OpenGraph/Twitter fields from route data", () => {
     const metadata = buildPageMetadata({
       title: "Services | Kamiyon Studio",
@@ -12,7 +22,10 @@ describe("buildPageMetadata", () => {
 
     expect(metadata.title).toEqual({ absolute: "Services | Kamiyon Studio" });
     expect(metadata.description).toBe("Our service categories.");
-    expect(metadata.alternates).toEqual({ canonical: "/services" });
+    expect(metadata.alternates).toEqual({
+      canonical: "/services",
+      types: { "application/rss+xml": "/feed.xml" },
+    });
     expect(metadata.robots).toBeUndefined();
     expect(metadata.openGraph).toMatchObject({
       title: "Services | Kamiyon Studio",

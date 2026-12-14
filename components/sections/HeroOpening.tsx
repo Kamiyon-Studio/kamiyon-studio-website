@@ -46,7 +46,7 @@ export function HeroOpening({ project }: { project?: Portfolio }) {
                     src={previewSrc}
                     alt={preview?.alt || `${project.title} project preview`}
                     fill
-                    priority
+                    preload
                     sizes="(min-width: 1024px) 45vw, 100vw"
                     className="object-contain"
                   />

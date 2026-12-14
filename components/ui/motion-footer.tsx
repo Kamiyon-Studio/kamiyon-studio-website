@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 
 import { SameRouteLink } from "@/components/ui/SameRouteLink";
 import {
@@ -203,24 +203,6 @@ export function CinematicFooter({
   const giantTextRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
-  const [isInteractive, setIsInteractive] = useState(false);
-
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    if (!wrapper) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInteractive(Boolean(entry?.isIntersecting));
-      },
-      { threshold: 0.2 },
-    );
-
-    observer.observe(wrapper);
-    return () => observer.disconnect();
-  }, []);
 
   useGsapContext(
     wrapperRef,
@@ -284,14 +266,9 @@ export function CinematicFooter({
   };
 
   return (
-    <div
-      ref={wrapperRef}
-      className="relative h-screen w-full"
-      style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
-    >
+    <div ref={wrapperRef} className="relative w-full">
       <footer
-        className="cinematic-footer-wrapper fixed bottom-0 left-0 flex h-screen w-full flex-col justify-between overflow-hidden bg-background text-foreground"
-        inert={isInteractive ? undefined : true}
+        className="cinematic-footer-wrapper relative flex min-h-svh w-full flex-col justify-between gap-14 overflow-hidden bg-background text-foreground"
       >
         <div
           className="footer-aurora pointer-events-none absolute top-1/2 left-1/2 z-0 h-[60vh] w-[80vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px]"
@@ -446,6 +423,14 @@ export function CinematicFooter({
               {footerLocationPrefix}
               {footerLocation}
             </p>
+            <div className="flex justify-center gap-5 md:justify-start">
+              <SameRouteLink href="/privacy" className="inline-flex min-h-9 items-center underline underline-offset-4">
+                Privacy
+              </SameRouteLink>
+              <SameRouteLink href="/terms" className="inline-flex min-h-9 items-center underline underline-offset-4">
+                Website terms
+              </SameRouteLink>
+            </div>
           </div>
 
           <MagneticButton

@@ -43,10 +43,11 @@ function GameplaySection({ gameplay }: { gameplay: PortfolioGameplay }) {
       ) : null}
       {table && table.rows.length > 0 ? (
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[20rem] border-collapse text-left text-sm text-[var(--text-secondary)]">
+          <table className="w-full table-fixed border-collapse text-left text-sm wrap-anywhere text-[var(--text-secondary)]">
+            <caption className="sr-only">Gameplay comparison</caption>
             <thead>
               <tr className="border-b border-[var(--border-default)]">
-                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]"> </th>
+                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]">Aspect</th>
                 <th className="py-2 pr-4 font-medium text-[var(--text-primary)]">
                   {table.leftLabel}
                 </th>
@@ -174,14 +175,14 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               src={coverImageUrl}
               alt={caseStudy.coverImage?.alt ?? caseStudy.title}
               fill
-              priority
+              preload
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover"
             />
           </div>
         ) : null}
         <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div className="space-y-10">
+          <div className="min-w-0 space-y-10 wrap-anywhere">
             <ProseSection heading="Challenge" body={caseStudy.challenge} />
             <ProseSection heading="Solution" body={caseStudy.solution} />
             {showCreative ? (

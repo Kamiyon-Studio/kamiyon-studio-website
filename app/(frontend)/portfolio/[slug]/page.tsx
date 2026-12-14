@@ -10,6 +10,7 @@ import {
 } from "@/lib/cms/fallbacks";
 import { getPortfolioItemBySlug, getPortfolioItems } from "@/lib/cms/queries";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { getContentJsonLd } from "@/lib/seo/content-jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 
 type PortfolioItemPageProps = {
@@ -49,8 +50,8 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: item.seo.title,
-    description: item.seo.description,
+    title: item.seo.title || item.title,
+    description: item.seo.description || item.shortDescription,
     path: `/portfolio/${item.slug.current}`,
     ogImage: item.seo.ogImage ?? item.coverImage,
     noIndex: item.seo.noIndex,
@@ -78,6 +79,10 @@ export default async function PortfolioItemPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(getContentJsonLd(item)) }}
       />
       <CaseStudy caseStudy={item} />
     </>

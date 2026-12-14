@@ -26,6 +26,7 @@ import {
   getServices,
 } from "@/lib/cms/queries";
 import { PARTNER_PLACEHOLDERS } from "@/lib/home/partner-placeholders";
+import { HOME_SECTION_NAV } from "@/lib/home/section-nav";
 import { pickServiceHoverImages } from "@/lib/portfolio/service-hover-images";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import type { HomePage, Portfolio, Service } from "@/lib/cms/types";
@@ -68,8 +69,8 @@ async function getHomePageContent() {
     portfolioItems: homeCms.portfolioItems,
     serviceHoverItems: allPortfolioItems ?? homeCms.portfolioItems,
     services: homeCms.services,
-    awards: homeCms.awards,
-    partners: homeCms.partners.map(mapPartnerToMarqueeItem),
+    awards: homeCms.awards.filter((award) => !award.isPlaceholder),
+    partners: homeCms.partners.filter((partner) => !partner.isPlaceholder).map(mapPartnerToMarqueeItem),
   };
 }
 
@@ -109,10 +110,17 @@ export default async function Home() {
 
   const contact = home.contactCta ?? homePageFallback.contactCta;
   const serviceSlides = toServiceStackSlides(services, serviceHoverItems);
+  const sections = HOME_SECTION_NAV.filter(({ id }) => {
+    if (id === "home-projects") return portfolioItems.length > 0;
+    if (id === "home-partners") return partners.length > 0;
+    if (id === "home-recognition") return awards.length > 0;
+    if (id === "home-services") return serviceSlides.length > 0;
+    return true;
+  });
 
   return (
     <>
-      <HomeScrollMarker />
+      <HomeScrollMarker sections={sections} />
       <Hero project={heroProject} />
       {portfolioItems.length > 0 ? (
         <ProjectsBento

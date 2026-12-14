@@ -1,24 +1,24 @@
 "use client";
 
-import { useCallback } from "react";
+import { useMemo } from "react";
 
 import { ScrollMarker } from "@/components/ui/ScrollMarker";
 import { useSectionSpy } from "@/hooks/useSectionSpy";
 import { HOME_SECTION_NAV } from "@/lib/home/section-nav";
 import { scrollToNavTarget } from "@/lib/navigation/same-route-scroll";
 
-const SECTION_IDS = HOME_SECTION_NAV.map((item) => item.id);
-const SECTION_ITEMS = HOME_SECTION_NAV.map((item) => ({ label: item.label }));
+export function HomeScrollMarker({ sections = HOME_SECTION_NAV }: {
+  sections?: typeof HOME_SECTION_NAV;
+}) {
+  const ids = useMemo(() => sections.map(({ id }) => id), [sections]);
+  const activeIndex = useSectionSpy(ids);
 
-export function HomeScrollMarker() {
-  const activeIndex = useSectionSpy(SECTION_IDS);
-
-  const scrollToSection = useCallback((index: number) => {
-    const targetId = HOME_SECTION_NAV[index]?.id;
+  function scrollToSection(index: number) {
+    const targetId = ids[index];
     if (!targetId) return;
 
     scrollToNavTarget({ pathname: null, hash: `#${targetId}` });
-  }, []);
+  }
 
   return (
     <aside
@@ -27,9 +27,9 @@ export function HomeScrollMarker() {
     >
       <div className="pointer-events-auto">
         <ScrollMarker
-          items={SECTION_ITEMS}
+          items={sections}
           activeIndex={activeIndex}
-          onItemClick={(index) => scrollToSection(index)}
+          onItemClick={scrollToSection}
         />
       </div>
     </aside>

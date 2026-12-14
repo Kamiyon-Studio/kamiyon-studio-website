@@ -1,5 +1,6 @@
 import { serializeJsonLd } from "@/lib/seo/serialize-jsonld";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
@@ -10,6 +11,7 @@ import {
   resolveWithFallback,
 } from "@/lib/cms/fallbacks";
 import { getPostBySlug, getPosts } from "@/lib/cms/queries";
+import { formatPublishedAt } from "@/lib/cms/publication";
 import type { Post } from "@/lib/cms/types";
 import { getBlogPostingJsonLd } from "@/lib/seo/blog-posting-jsonld";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -27,19 +29,6 @@ function resolvePost(slug: string, cmsPost: Post | null): Post | null {
   return canUseDemoContent()
     ? (postsFallback.find((post) => post.slug.current === slug) ?? null)
     : null;
-}
-
-function formatPublishedAt(publishedAt: string): string | null {
-  const parsed = new Date(publishedAt);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-
-  return parsed.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 export async function generateStaticParams() {
@@ -111,15 +100,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </time>
               ) : null}
 
-              {post.authors[0]?.name ? (
+              {post.authors.length > 0 ? (
                 <p className="mt-3 text-sm text-[var(--text-secondary)]">
-                  {post.authors[0].name}
+                  {post.authors.map((author) => author.name).filter(Boolean).join(", ")}
                 </p>
               ) : null}
             </header>
             <div className="mt-10">
               <PortableText blocks={post.body} />
             </div>
+            <nav aria-label="More from the studio" className="mt-12 flex flex-wrap gap-x-8 border-t border-[var(--border-default)] pt-4 text-sakura-ink">
+              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/blog">All studio news</Link>
+              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/portfolio">Explore our projects</Link>
+            </nav>
           </div>
         </Container>
       </article>

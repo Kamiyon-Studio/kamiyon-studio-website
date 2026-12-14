@@ -3,7 +3,7 @@
  * Authors reference teamMember. Categories/tags/readingTime/relatedPosts omitted (RFC §1.5).
  */
 
-import { postsFallback } from "@/lib/cms/fallbacks/posts";
+import { isSamplePost, postsFallback } from "@/lib/cms/fallbacks/posts";
 import type { BlogBodyBlock, PortableTextBlock, Post } from "@/lib/cms/types";
 
 import { arrayKey, toPortableBody, toReference, toSeo, toSlug } from "../helpers";
@@ -49,6 +49,7 @@ export function buildBlogPostDocument(
   return {
     _id: postId(post.slug.current),
     _type: "post",
+    isPlaceholder: isSamplePost(postId(post.slug.current), post.body),
     title: post.title,
     slug: toSlug(post.slug.current),
     authors: [toReference(teamMemberId(authorName), "author-team-member")],

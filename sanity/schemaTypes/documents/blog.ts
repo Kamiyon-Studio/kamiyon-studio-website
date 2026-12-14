@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { publicationSlug, socialFields } from "../objects/publication";
 
 export const author = defineType({
   name: "author",
@@ -64,17 +65,11 @@ export const tag = defineType({
 
 export const post = defineType({
   name: "post",
-  title: "Post",
+  title: "Blog & news",
   type: "document",
   fields: [
     defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
-    defineField({
-      name: "slug",
-      title: "Slug",
-      type: "slug",
-      options: { source: "title", maxLength: 96 },
-      validation: (r) => r.required(),
-    }),
+    publicationSlug(),
     defineField({
       name: "authors",
       title: "Authors",
@@ -91,7 +86,7 @@ export const post = defineType({
       name: "body",
       title: "Body",
       type: "blogBody",
-      validation: (r) => r.required(),
+      validation: (r) => r.required().min(1),
     }),
     defineField({
       name: "seo",
@@ -103,9 +98,19 @@ export const post = defineType({
       name: "publishedAt",
       title: "Published at",
       type: "datetime",
+      initialValue: () => new Date().toISOString(),
+      description: "The website shows the published post from this time. Keep embargoed content in drafts.",
       validation: (r) => r.required(),
     }),
     defineField({ name: "updatedAt", title: "Updated at", type: "datetime" }),
+    defineField({
+      name: "isPlaceholder",
+      title: "Sample post",
+      type: "boolean",
+      initialValue: false,
+      description: "Keep test content off the public website and feeds.",
+    }),
+    ...socialFields(),
   ],
   preview: {
     select: { title: "title", subtitle: "publishedAt" },

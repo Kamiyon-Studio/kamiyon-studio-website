@@ -421,8 +421,9 @@ export function FocusRail({
               type="button"
               onClick={openModal}
               className="flex min-h-16 flex-1 flex-col items-center justify-center rounded-xl text-center transition hover:bg-white/5 md:items-start md:px-2 md:text-left"
-              aria-label={`Open details for ${activeItem.title}`}
+              aria-haspopup="dialog"
             >
+              <span className="sr-only">Open details for </span>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeItem.id}
@@ -453,7 +454,7 @@ export function FocusRail({
               >
                 <FontAwesomeIcon icon={faChevronLeft} className="h-5 w-5" />
               </button>
-              <span className="min-w-[40px] text-center font-mono text-xs text-neutral-500">
+              <span className="min-w-[40px] text-center font-mono text-xs text-neutral-400">
                 {activeIndex + 1} / {count}
               </span>
               <button

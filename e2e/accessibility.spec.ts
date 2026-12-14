@@ -1,5 +1,20 @@
 import { expect, test } from "@playwright/test";
 
+test("project details fit a narrow phone including gameplay tables", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/portfolio");
+  const links = await page.locator('main a[href^="/portfolio/"]').evaluateAll(
+    (anchors) => anchors.map((a) => a.getAttribute("href")!),
+  );
+  expect(links.length).toBeGreaterThan(0);
+  for (const path of new Set(links)) {
+    await page.goto(path);
+    await expect(page.locator("main h1")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBe(320);
+  }
+});
+
 test("mobile contact cards receive their server-safe marketing settings", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/contact");

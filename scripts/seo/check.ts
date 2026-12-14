@@ -77,10 +77,10 @@ function runOfflineChecks() {
     pass("Robots sitemap declaration", robots.sitemap);
   }
 
-  if (!disallow.includes("/api/") || !disallow.includes("/motion-lab")) {
+  if (!["/api/", "/studio", "/admin"].every((path) => disallow.includes(path)) || disallow.includes("/motion-lab")) {
     fail("Robots disallow list", JSON.stringify(disallow));
   } else {
-    pass("Robots disallow list", "admin/api/studio/motion-lab blocked");
+    pass("Robots disallow list", "admin/api/studio blocked, motion lab can expose noindex");
   }
 
   const sitemap = buildPublicSitemapEntries({

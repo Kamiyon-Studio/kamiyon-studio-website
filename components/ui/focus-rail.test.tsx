@@ -57,7 +57,7 @@ describe("FocusRail", () => {
     render(<FocusRail items={ITEMS} />);
 
     await user.click(
-      screen.getByRole("button", { name: /open details for neon tokyo/i }),
+      screen.getByRole("button", { name: /open details for .*neon tokyo/i }),
     );
 
     const modal = await screen.findByTestId("focus-rail-modal");
@@ -78,7 +78,7 @@ describe("FocusRail", () => {
 
     await user.click(screen.getByRole("button", { name: "Next" }));
     await user.click(
-      screen.getByRole("button", { name: /open details for nordic silence/i }),
+      await screen.findByRole("button", { name: /open details for .*nordic silence/i }),
     );
 
     const modal = await screen.findByTestId("focus-rail-modal");
