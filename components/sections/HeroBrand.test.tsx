@@ -4,45 +4,15 @@ import { describe, expect, it, vi } from "vitest";
 import { SITE_MOTTO } from "@/lib/seo/constants";
 import { HeroBrand } from "./HeroBrand";
 
-vi.mock("@/components/ui/SplitText", () => ({
-  SplitText: ({
-    text,
-    tag: Tag = "p",
-    className,
-  }: {
-    text: string;
-    tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
-    className?: string;
-  }) => <Tag className={className}>{text}</Tag>,
-}));
+vi.mock("@/hooks/useGsapContext", () => ({ useGsapContext: () => {} }));
+vi.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => true }));
 
 describe("HeroBrand", () => {
-  it("renders the wordmark and motto", () => {
-    render(<HeroBrand />);
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: "KAMIYON STUDIO" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(SITE_MOTTO)).toBeInTheDocument();
+  it("keeps the wordmark, motto and navigation without requesting motion", () => {
+    const { container } = render(<HeroBrand />);
+    expect(screen.getByRole("heading", { level: 1, name: "KAMIYON STUDIO" })).toBeVisible();
+    expect(screen.getByText(SITE_MOTTO)).toBeVisible();
+    expect(screen.getByRole("link")).toHaveAttribute("href", "#studio");
+    expect(container.querySelector("video")).toBeNull();
   });
-
-  it("glows the wordmark with the primary color instead of a drop shadow", () => {
-    render(<HeroBrand />);
-
-    const heading = screen.getByRole("heading", {
-      level: 1,
-      name: "KAMIYON STUDIO",
-    });
-    const glowHost = heading.parentElement;
-
-    expect(glowHost?.className).toMatch(/--color-primary/);
-    expect(glowHost?.className).toMatch(/0_0_/);
-    expect(heading.className).not.toMatch(/drop-shadow/);
-  });
-});
-
-it("offers direct paths to work and project inquiries", () => {
-  render(<HeroBrand />);
-  expect(screen.getByRole("link", { name: "View our work" })).toHaveAttribute("href", "/portfolio");
-  expect(screen.getByRole("link", { name: "Discuss a project" })).toHaveAttribute("href", "/contact");
 });

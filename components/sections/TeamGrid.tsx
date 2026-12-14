@@ -26,7 +26,7 @@ const TEAM_PLACEHOLDER_IMAGES = [
 
 function isUsefulBio(bio: string | undefined): boolean {
   const trimmed = bio?.trim() ?? "";
-  if (!trimmed) return false;
+  if (!trimmed || trimmed === ".") return false;
   return !/^bio coming soon\.?$/i.test(trimmed);
 }
 
@@ -41,7 +41,12 @@ export function mapTeamMembersToFocusRailItems(
     return {
       id: member._id ?? `${member.name}-${member.order}`,
       title: member.name,
-      meta: member.role,
+      meta: ({
+        "Luis Cabrido III": "Production and 3D art",
+        "Ken Cabingas": "Marketing",
+        "Lucky Guevarra": "Community growth",
+        "Paul Yushua Dapilaga": "Programming",
+      } as Record<string, string>)[member.name] ?? member.role,
       imageSrc: photoUrl ?? placeholder,
       ...(isUsefulBio(member.bio) ? { description: member.bio.trim() } : {}),
       ...(member.socialLinks[0]?.url

@@ -79,3 +79,8 @@ next-env.d.ts
 
 # graphify (regenerate: graphify update .)
 /graphify-out/
+
+# Personal agent installations
+/.agents/skills/
+/.codex/agents/
+/skills-lock.json

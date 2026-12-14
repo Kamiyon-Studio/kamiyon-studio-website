@@ -119,6 +119,12 @@ describe("RecognitionAwards", () => {
     expect(container.querySelector("[data-testid='recognition-grid']")).toHaveClass(
       "lg:grid-cols-3",
     );
+    rerender(
+      <RecognitionAwards awards={["a", "b", "c", "d"].map(id => makeAward({ id }))} />,
+    );
+    expect(container.querySelector("[data-testid='recognition-grid']")).toHaveClass(
+      "sm:grid-cols-2", "xl:grid-cols-4",
+    );
   });
 
   it("marks placeholder slots so they never read as real accolades", () => {

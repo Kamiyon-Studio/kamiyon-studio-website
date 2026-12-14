@@ -195,6 +195,10 @@ Navigation uses the brand display font and sakura interaction treatments.
 - Do reuse semantic color tokens, the shared container, and shared heading scales.
 - Do keep controls readable and keyboard-operable in loading, disabled, and error states.
 - Do preserve actual CMS content, link destinations, and truthful empty states.
-- Don't reintroduce parallax or autoplay video into the opening heroes.
+- Open with the original muted sunset film, the studio name and the motto.
+  Keep the film in normal flow with a pause control and a still for reduced motion or playback failure.
+  Use brief GSAP entrances for the title and work below, with no pinning, scrubbing or parallax.
+  Follow with the client pitch, gameplay, selected projects, services, recognition and contact.
+  Match the footer's charcoal, ivory and sakura palette on every page.
 - Don't use white text on the primary pink action fill.
 - Don't treat legacy light-only documentation as evidence that the current site has a theme switcher.

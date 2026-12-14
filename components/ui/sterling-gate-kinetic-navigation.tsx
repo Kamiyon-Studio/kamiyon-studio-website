@@ -628,8 +628,16 @@ export function SterlingGateKineticNavigation({
                   className="nav-logo-mark"
                   priority
                 />
+                {!isMenuOpen && <span className="studio-wordmark">{siteName}</span>}
               </SameRouteLink>
               <div className="nav-row__right">
+                {!isMenuOpen && (
+                  <div className="studio-links">
+                    <SameRouteLink href="/portfolio" onNavigate={closeMenu}>Work</SameRouteLink>
+                    <SameRouteLink href="/services" onNavigate={closeMenu}>Services</SameRouteLink>
+                    <SameRouteLink href="/contact" onNavigate={closeMenu}>Contact</SameRouteLink>
+                  </div>
+                )}
                 <button
                   type="button"
                   className={`nav-close-btn${isMenuOpen ? " open" : ""}`.trim()}

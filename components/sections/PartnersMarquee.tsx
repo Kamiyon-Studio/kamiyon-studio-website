@@ -8,7 +8,7 @@ import {
 } from "@/lib/home/partner-placeholders";
 import { cn } from "@/lib/utils";
 
-type PartnersMarqueeEyebrow = "Trusted by" | "Clients";
+type PartnersMarqueeEyebrow = "Trusted by" | "Clients" | "Studio partners";
 
 type PartnersMarqueeProps = {
   eyebrow?: PartnersMarqueeEyebrow;

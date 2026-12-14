@@ -8,11 +8,11 @@ const project = portfolioItemsFallback[0];
 
 describe("Hero", () => {
   it.each([undefined, "https://media.kamiyonstudio.com"])(
-    "keeps the opening static with media CDN %s",
+    "keeps project previews separate from the film with media CDN %s",
     (baseUrl) => {
       vi.stubEnv("NEXT_PUBLIC_R2_PUBLIC_BASE_URL", baseUrl);
       const { container } = render(<Hero project={project} />);
-      expect(screen.getByRole("heading", { level: 1, name: "Games, digital products, and design." })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 2, name: "We build games and design digital experiences." })).toBeInTheDocument();
       expect(container.querySelector('img[src*="background.avif"]')).toBeNull();
       expect(container.querySelector("video")).toBeNull();
       expect(container.querySelector('[data-testid="hero-parallax-stage"]')).toBeNull();

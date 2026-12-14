@@ -3,8 +3,6 @@ import {
   SocialPlatformIcon,
   SOCIAL_PLATFORM_LABELS,
 } from "@/components/ui/social-platform-icons";
-import { TiltedCard } from "@/components/ui/TiltedCard";
-import { marketingCardTiltProps } from "@/lib/ui/marketing-card-tilt";
 import type { ContactChannel } from "@/lib/cms/types";
 
 const CHANNEL_LABELS: Record<ContactChannel["type"], string> =
@@ -23,7 +21,7 @@ function getHref(channel: ContactChannel): string {
 }
 
 const cardClasses =
-  "flex h-full flex-col items-center gap-3 rounded-[var(--radius-card)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-6 text-center shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)] focus-visible:outline-offset-2";
+  "grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 border-t border-[var(--border-default)] py-5 hover:border-sakura focus-visible:outline-offset-2";
 
 export function ContactCard({ channel }: ContactCardProps) {
   const isPlaceholder = Boolean(channel.isPlaceholder);
@@ -32,7 +30,7 @@ export function ContactCard({ channel }: ContactCardProps) {
     <>
       <span
         aria-hidden="true"
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--bg-accent)] text-sakura-ink"
+        className="row-span-2 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--bg-accent)] text-sakura-ink"
       >
         <SocialPlatformIcon platform={channel.type} size={22} />
       </span>
@@ -42,7 +40,7 @@ export function ContactCard({ channel }: ContactCardProps) {
       {isPlaceholder ? (
         <Badge variant="placeholder">Coming soon</Badge>
       ) : (
-        <span className="break-all text-sm text-[var(--text-secondary)]">
+        <span className="min-w-0 text-sm text-[var(--text-secondary)] [overflow-wrap:anywhere]">
           {channel.value}
         </span>
       )}
@@ -51,19 +49,16 @@ export function ContactCard({ channel }: ContactCardProps) {
 
   if (isPlaceholder) {
     return (
-      <TiltedCard {...marketingCardTiltProps}>
         <span
           className={`${cardClasses} cursor-not-allowed opacity-70`}
           aria-disabled="true"
         >
           {content}
         </span>
-      </TiltedCard>
     );
   }
 
   return (
-    <TiltedCard {...marketingCardTiltProps}>
       <a
         href={getHref(channel)}
         target={channel.type === "email" ? undefined : "_blank"}
@@ -72,6 +67,5 @@ export function ContactCard({ channel }: ContactCardProps) {
       >
         {content}
       </a>
-    </TiltedCard>
   );
 }

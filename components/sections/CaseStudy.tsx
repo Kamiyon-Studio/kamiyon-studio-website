@@ -174,7 +174,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
           ) : null}
         </header>
         {coverImageUrl ? (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-accent)] md:aspect-[16/7]">
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-accent)]">
             <Image
               src={coverImageUrl}
               alt={caseStudy.coverImage?.alt ?? caseStudy.title}

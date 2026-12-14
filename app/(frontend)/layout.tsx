@@ -1,5 +1,6 @@
 import { serializeJsonLd } from "@/lib/seo/serialize-jsonld";
 import type { Metadata } from "next";
+import "./studio.css";
 import { Geologica, Montserrat } from "next/font/google";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
 import { PageShell } from "@/components/layout/PageShell";
