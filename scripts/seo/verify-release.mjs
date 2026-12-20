@@ -27,7 +27,7 @@ async function xml(path) {
 const robots = await (await request("/robots.txt")).text();
 const sitemap = await xml("/sitemap.xml");
 const locations = Array.from(sitemap.querySelectorAll("loc"), (el) => el.textContent);
-const paths = new Set(["/", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"]);
+const paths = new Set(["/", "/games", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"]);
 if (live) {
   assert(robots.includes(`Sitemap: ${production}/sitemap.xml`));
   assert.match(robots, /^Allow: \/\s*$/im);

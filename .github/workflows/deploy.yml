@@ -110,6 +110,8 @@ jobs:
 
           **Status:** ✅ Deployment successful
 
+          Cloudflare Worker **kamiyon-studio-website-staging** passed the release checks. Verify media and the two visitor journeys before promoting to main.
+
           **Website:** [$SITE_URL]($SITE_URL)
 
           **Environment:** staging
@@ -126,6 +128,9 @@ jobs:
 
           **Status:** ❌ Deployment failed
 
+          **Cloudflare notice**
+
+          If verification failed after upload, **kamiyon-studio-website-staging** may already serve this commit. Check the active Worker version before retrying. Hold production promotion.
           **Environment:** staging
 
           **Branch:** \`${{ github.ref_name }}\`
@@ -192,6 +197,8 @@ jobs:
 
           **Status:** ✅ Deployment successful
 
+          Cloudflare Worker **kamiyon-studio-website** passed the release checks. Confirm public media and contact options on the live site.
+
           **Website:** [$SITE_URL]($SITE_URL)
 
           **Environment:** production
@@ -208,6 +215,9 @@ jobs:
 
           **Status:** ❌ Deployment failed
 
+          **Cloudflare notice**
+
+          If verification failed after upload, **kamiyon-studio-website** may already serve this commit. Check the active Worker version and the rollback checklist before retrying.
           **Environment:** production
 
           **Branch:** \`${{ github.ref_name }}\`
