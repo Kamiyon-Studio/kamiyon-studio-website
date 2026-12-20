@@ -52,7 +52,7 @@ describe("FocusRail", () => {
     expect(await screen.findByText("Nordic Silence")).toBeInTheDocument();
   });
 
-  it("opens a details modal with description when the label is clicked", async () => {
+  it("opens the details modal outside the page stacking context when the label is clicked", async () => {
     const user = userEvent.setup();
     render(<FocusRail items={ITEMS} />);
 
@@ -61,7 +61,7 @@ describe("FocusRail", () => {
     );
 
     const modal = await screen.findByTestId("focus-rail-modal");
-    expect(modal).toBeInTheDocument();
+    expect(modal.parentElement).toBe(document.body);
     expect(
       within(modal).getByRole("heading", { name: "Neon Tokyo" }),
     ).toBeInTheDocument();

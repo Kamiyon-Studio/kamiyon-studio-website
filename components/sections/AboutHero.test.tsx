@@ -24,7 +24,7 @@ describe("AboutHero", () => {
   it("renders the About title and CMS mission", () => {
     render(<AboutHero aboutPage={baseAboutPage} />);
 
-    const heading = screen.getByRole("heading", { level: 1, name: "ABOUT US" });
+    const heading = screen.getByRole("heading", { level: 1, name: "About us." });
     const hero = heading.closest("section");
 
     expect(hero).toHaveAttribute("data-nav-theme", "dark");

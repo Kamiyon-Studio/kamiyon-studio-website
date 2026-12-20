@@ -2,19 +2,17 @@
  * Kamiyon Studio — Skeleton custom theme
  * Active via data-theme="kamiyon" on <html>.
  * Brand midpoints: primary ≈ sakura #ff7998 @ 500, secondary ≈ gold #e9c080,
- * Dark-first: surface ≈ charcoal (#201013) with ivory text.
- * Primary fill contrast uses charcoal (AA), not white.
  */
 
 [data-theme='kamiyon'] {
 	--spacing: 0.25rem;
 	--text-scaling: 1;
 
-	/* Fonts — Geologica (display/UI) + Montserrat (body), loaded on <html> */
-	--typo-base--font-family: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+	/* Shared system typography */
+	--typo-base--font-family: var(--font-body);
 	--typo-base--font-size: inherit;
-	--typo-base--color-light: #f8f8f8;
-	--typo-base--color-dark: #f8f8f8;
+	--typo-base--color-light: #371633;
+	--typo-base--color-dark: #371633;
 	--typo-base--line-height: inherit;
 	--typo-base--font-weight: normal;
 	--typo-base--font-style: normal;
@@ -26,7 +24,7 @@
 	--typo-base--hyphens: inherit;
 	--typo-base--text-transform: inherit;
 
-	--typo-heading--font-family: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+	--typo-heading--font-family: var(--font-display);
 	--typo-heading--color-light: inherit;
 	--typo-heading--color-dark: inherit;
 	--typo-heading--font-weight: 600;
@@ -88,8 +86,8 @@
 	--corner-shape-base: inherit;
 	--corner-shape-container: inherit;
 
-	--color-root-bg-light: #201013;
-	--color-root-bg-dark: #201013;
+	--color-root-bg-light: #fff9ef;
+	--color-root-bg-dark: #fff9ef;
 	--color-brand-light: var(--color-primary-500);
 	--color-brand-contrast-light: var(--color-primary-contrast-500);
 	--color-brand-dark: var(--color-primary-500);

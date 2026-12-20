@@ -40,7 +40,7 @@ export function TimelineEntryCard({
 
       <p
         data-testid={`timeline-year-inline-${entry.key}`}
-        className="mb-3 font-display text-sm font-semibold tracking-[0.18em] text-[var(--color-ivory)]/80 uppercase xl:hidden"
+        className="mb-3 font-display text-sm font-semibold tracking-[0.18em] text-[var(--text-secondary)] uppercase xl:hidden"
       >
         {entry.year}
       </p>
@@ -62,12 +62,12 @@ export function TimelineEntryCard({
                 : "md:float-left md:mr-4",
             )}
           >
-            <p aria-hidden="true" className="timeline-date-vertical font-display text-xs font-semibold uppercase text-[var(--color-ivory)]/65">
+            <p aria-hidden="true" className="timeline-date-vertical font-display text-xs font-semibold uppercase text-[var(--text-secondary)]">
               {entry.dateLabel}
             </p>
           </div>
 
-          <p className="text-sm font-medium tracking-wide text-[var(--color-ivory)]/80">
+          <p className="text-sm font-medium tracking-wide text-[var(--text-secondary)]">
             {entry.date ? (
               <time dateTime={entry.date}>{entry.dateLabel}</time>
             ) : (
@@ -76,13 +76,13 @@ export function TimelineEntryCard({
           </p>
 
           {entry.planned ? (
-            <p className="mt-2 text-sm font-semibold text-[var(--color-sakura)]">
+            <p className="mt-2 text-sm font-semibold text-sakura-ink">
               Planned milestone
             </p>
           ) : null}
           {isJoin && entry.rosterMember?.role ? (
             <p
-              className="mt-2 text-xs font-semibold tracking-[0.14em] text-[var(--color-sakura)] uppercase"
+              className="mt-2 text-xs font-semibold tracking-[0.14em] text-sakura-ink uppercase"
               data-testid={`timeline-role-eyebrow-${entry.key}`}
             >
               {entry.rosterMember.role}
@@ -100,7 +100,7 @@ export function TimelineEntryCard({
 
           <p
             className={cn(
-              "mt-3 text-base leading-relaxed text-[var(--color-ivory)]/75",
+              "mt-3 text-base leading-relaxed text-[var(--text-secondary)]",
               !expanded && "line-clamp-3",
             )}
           >
@@ -109,7 +109,7 @@ export function TimelineEntryCard({
 
           <button
             type="button"
-            className="mt-2 min-h-11 text-sm font-medium text-[var(--color-ivory)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]"
+            className="mt-2 min-h-11 text-sm font-medium text-[var(--text-primary)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]"
             aria-expanded={expanded}
             aria-label={
               expanded

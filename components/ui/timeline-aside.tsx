@@ -39,8 +39,8 @@ export function TimelineAside({
                 className={cn(
                   "flex min-h-11 w-full items-center justify-end gap-2 px-1 text-right font-display text-2xl font-bold tracking-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]",
                   isActive
-                    ? "text-[var(--color-ivory)]"
-                    : "text-[var(--color-ivory)]/60 hover:text-[var(--color-ivory)]/80",
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-sakura-ink",
                 )}
                 aria-current={isActive ? "true" : undefined}
                 onClick={() => onYearSelect(item)}
@@ -59,7 +59,7 @@ export function TimelineAside({
         </nav>
 
         <div data-testid="timeline-roster">
-          <p className="font-display text-xs font-semibold tracking-[0.2em] text-[var(--color-ivory)]/65 uppercase">
+          <p className="font-display text-xs font-semibold tracking-[0.2em] text-[var(--text-secondary)] uppercase">
             Roster
           </p>
 
@@ -78,7 +78,7 @@ export function TimelineAside({
                           role: "img" as const,
                           "aria-label": `${member.name}${member.role ? `, ${member.role}` : ""}`,
                         })}
-                    className="relative aspect-square min-h-11 overflow-hidden rounded-md border border-[var(--color-ivory)]/15 bg-[var(--color-charcoal)]"
+                    className="relative aspect-square min-h-11 overflow-hidden rounded-md border border-[var(--border-default)] bg-[var(--bg-surface)]"
                     title={`${member.name}${member.role ? ` — ${member.role}` : ""}`}
                   >
                     {member.photo?.src ? (
@@ -94,7 +94,7 @@ export function TimelineAside({
                         className="flex h-full w-full items-center justify-center"
                         aria-hidden="true"
                       >
-                        <span className="font-display text-sm font-bold text-[var(--color-sakura)]">
+                        <span className="font-display text-sm font-bold text-sakura-ink">
                           {getInitials(member.name)}
                         </span>
                       </div>

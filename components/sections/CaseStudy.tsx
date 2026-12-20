@@ -151,7 +151,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
 
   return (
     <>
-      <Container className="pb-16 md:pb-24">
+      <Container className="studio-case pb-16 md:pb-24">
         <header className="studio-page-intro">
           {caseStudy.isPlaceholder ? (
             <Badge variant="placeholder" className="mb-4">
@@ -174,7 +174,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
           ) : null}
         </header>
         {coverImageUrl ? (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-accent)]">
+          <div className="studio-photo relative mt-10 mb-14 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)]">
             <Image
               src={coverImageUrl}
               alt={caseStudy.coverImage?.alt ?? caseStudy.title}
@@ -317,14 +317,16 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               </div>
             ) : null}
 
-            <div>
-              <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                Gallery
-              </h2>
-              <div className="mt-3">
-                <ProjectGallery gallery={caseStudy.gallery} />
+            {(caseStudy.isPlaceholder || caseStudy.gallery.some((item) => getCmsImageUrl(item))) && (
+              <div>
+                <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                  Gallery
+                </h2>
+                <div className="mt-3">
+                  <ProjectGallery gallery={caseStudy.gallery} />
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <ProjectSidebar caseStudy={caseStudy} />

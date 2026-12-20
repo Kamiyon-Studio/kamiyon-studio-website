@@ -1,5 +1,3 @@
-"use client";
-
 import { LogoMarquee } from "@/components/ui/logo-marquee";
 import { Container } from "@/components/ui/Container";
 import {
@@ -26,10 +24,10 @@ const PARTNER_LOGO_IMAGE_CLASS =
 export function PartnersMarquee({
   eyebrow,
   partners = PARTNER_PLACEHOLDERS,
-  tone: _tone = "onLight",
   layout = "section",
 }: PartnersMarqueeProps) {
   const isBand = layout === "band";
+  const Heading = isBand ? "h3" : "h2";
   const showEyebrow = Boolean(eyebrow);
   const sectionLabel = eyebrow ?? "Partner logos";
   const logos = partners.map((partner) => ({
@@ -50,28 +48,23 @@ export function PartnersMarquee({
           : "bg-[var(--bg-secondary)] py-16 md:py-24",
       )}
       aria-label={sectionLabel}
+      tabIndex={logos.length >= 4 ? 0 : undefined}
     >
-      <Container>
-        {showEyebrow ? (
-          <h3
+      {showEyebrow && (
+        <Container>
+          <Heading
             id="partners-marquee-eyebrow"
             className="text-center text-sm font-semibold uppercase tracking-wide text-sakura-ink"
           >
-            {eyebrow}
-          </h3>
-        ) : null}
-
-        <div
-          className={showEyebrow ? "mt-6" : undefined}
-          data-testid="partners-marquee-track"
-        >
-          <LogoMarquee
-            logos={logos}
-            speed={40}
-            logoImageClassName={PARTNER_LOGO_IMAGE_CLASS}
-          />
-        </div>
-      </Container>
+            {eyebrow === "Studio partners" ? (
+              <>Studio <span className="hand">partners.</span></>
+            ) : eyebrow}
+          </Heading>
+        </Container>
+      )}
+      <div data-testid="partners-marquee-track">
+        <LogoMarquee logos={logos} speed={30} logoImageClassName={PARTNER_LOGO_IMAGE_CLASS} />
+      </div>
     </section>
   );
 }

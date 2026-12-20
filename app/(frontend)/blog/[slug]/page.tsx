@@ -86,7 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostingJsonLd) }}
       />
-      <article className="bg-[var(--bg-primary)] pb-16 md:pb-24">
+      <article className="studio-post pb-16 md:pb-24">
         <Container>
           <div className="mx-auto max-w-[72ch]">
             <header className="studio-page-intro">

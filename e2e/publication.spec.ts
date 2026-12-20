@@ -69,3 +69,29 @@ test("home actions lead to published work and a usable inquiry page", async ({ p
   await expect(page.locator("main h1")).toBeVisible();
   await expect(page).toHaveURL(/\/portfolio\/.+$/);
 });
+
+for (const width of [390, 1280]) {
+  test(`players and clients can reach the correct work at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const main = page.getByRole("main");
+    const link = (name: string | RegExp) => main.getByRole("link", { name });
+    await expect(main.getByRole("img", { name: /Kami-chan/ })).toHaveCSS("animation-name", "none");
+    await link("Explore games").click();
+    await expect(page).toHaveURL(/\/games$/);
+    await expect(link(/Play in browser/).first()).toHaveAttribute("href", /^https:\/\/kamiyon-studio\.itch\.io\//);
+    await expect(link(/Download for Windows/)).toHaveAttribute("href", /itch\.io\/vocabu-wildlife-edition$/);
+    await expect(link("Try the Android beta")).toHaveAttribute("href", "https://itschainy.vercel.app/#beta");
+    await expect(link("Host a playtest")).toHaveAttribute("href", "https://itschainy.vercel.app/#host");
+    await expect(link(/Flappy Awie/)).toHaveCount(0);
+    await page.goto("/");
+    await link("Start a project").click();
+    await expect(main.getByLabel("Message", { exact: true })).toBeVisible();
+    await page.goto("/services");
+    await link("How we work").click();
+    await expect(main.locator("#process")).toContainText("AWS Student Builder Group - UPHSL");
+    await link("Send a brief").click();
+    await expect(main.getByLabel("Message", { exact: true })).toBeVisible();
+  });
+}

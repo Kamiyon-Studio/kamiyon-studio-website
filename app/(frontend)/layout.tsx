@@ -1,7 +1,6 @@
 import { serializeJsonLd } from "@/lib/seo/serialize-jsonld";
 import type { Metadata } from "next";
-import "./studio.css";
-import { Geologica, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
 import { PageShell } from "@/components/layout/PageShell";
 import { AnimationProviders } from "@/components/providers/AnimationProviders";
@@ -11,19 +10,15 @@ import { SITE_URL } from "@/lib/seo/site-url";
 import { getWebsiteJsonLd } from "@/lib/seo/website-jsonld";
 import "@/lib/fontawesome";
 import "../globals.css";
+import "./studio.css";
+import "./inside.css";
 
-const geologica = Geologica({
-  variable: "--font-geologica",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const handwriting = localFont({
+  src: "./fonts/pacifico-latin-400-normal.woff2",
+  variable: "--font-handwriting",
+  weight: "400",
   display: "swap",
-});
-
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -59,7 +54,7 @@ export default async function RootLayout({
     <html
       lang="en"
       data-theme="kamiyon"
-      className={`${geologica.variable} ${montserrat.variable} scheme-dark h-full antialiased`}
+      className={`${handwriting.variable} scheme-light h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-body">
         <script

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { AnimatedSection } from "@/components/animation/AnimatedSection";
 import { AboutHero } from "@/components/sections/AboutHero";
 import { OurStory } from "@/components/sections/OurStory";
 import { StoryTimeline } from "@/components/sections/StoryTimeline";
@@ -105,21 +104,14 @@ export default async function AboutPage() {
 
   return (
     <>
-      {/* AboutHero keeps first-viewport presentation; GSAP reveals start below the fold. */}
       <AboutHero aboutPage={aboutPage} />
-      <AnimatedSection as="div" distance={28}>
-        <OurStory storySections={storySections} />
-      </AnimatedSection>
-      {/* WhoWeAreBand kept in-repo; hidden on /about (ADR-034). */}
-      {/* Scroll timeline owns its own GSAP ScrollTrigger — no outer AnimatedSection. */}
+      <OurStory storySections={storySections} />
       <StoryTimeline
         heading={timelineHeading}
         summary={timelineSummary}
         entries={timelineEntries}
       />
-      <AnimatedSection as="div" distance={28}>
-        <TeamGrid teamMembers={teamMembers} />
-      </AnimatedSection>
+      <TeamGrid teamMembers={teamMembers} />
     </>
   );
 }

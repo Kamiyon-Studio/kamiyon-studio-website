@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ServiceDetail } from "@/components/sections/ServiceDetail";
 import {
   canUseDemoContent,
+  demoPortfolio,
   resolveWithFallback,
   servicesFallback,
 } from "@/lib/cms/fallbacks";
@@ -12,6 +13,7 @@ import { getPortfolioItems, getServiceBySlug, getServices } from "@/lib/cms/quer
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { getContentJsonLd } from "@/lib/seo/content-jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getServicePresentation } from "../service-content";
 
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,13 +23,11 @@ async function getServiceContent(slug: string) {
   const cmsService = await getServiceBySlug(slug);
 
   if (cmsService) {
-    return cmsService;
+    return getServicePresentation(cmsService);
   }
 
-  return canUseDemoContent()
-    ? (servicesFallback.find((service) => service.slug.current === slug) ??
-        null)
-    : null;
+  const demo = canUseDemoContent() && servicesFallback.find((service) => service.slug.current === slug);
+  return demo ? getServicePresentation(demo) : null;
 }
 
 export async function generateStaticParams() {
@@ -65,6 +65,11 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
+  const related = resolveWithFallback(projects, demoPortfolio).filter(
+    (item) => item.serviceType === slug && !item.isPlaceholder && !item.seo.noIndex,
+  );
+  const project = related.find((item) => item.projectType === "client-work") ?? related[0];
+
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Home", href: "/" },
     { name: "Services", href: "/services" },
@@ -81,10 +86,7 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(getContentJsonLd(service)) }}
       />
-      <ServiceDetail
-        service={service}
-        project={projects?.find((item) => item.serviceType === slug && !item.isPlaceholder && !item.seo.noIndex)}
-      />
+      <ServiceDetail service={service} project={project} />
     </>
   );
 }

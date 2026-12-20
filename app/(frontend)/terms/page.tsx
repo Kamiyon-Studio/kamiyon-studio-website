@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <section className="pb-16 md:pb-24">
       <Container>
-        <article className="mx-auto max-w-2xl space-y-6 text-[var(--text-secondary)]">
+        <article className="studio-notice mx-auto max-w-2xl space-y-6 text-[var(--text-secondary)]">
           <header className="studio-page-intro">
             <h1 className="studio-page-title">Website terms</h1>
             <p className="mt-4 text-sm">Updated 14 December 2026</p>

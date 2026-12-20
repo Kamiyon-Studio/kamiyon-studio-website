@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence, type PanInfo } from "motion/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -93,7 +94,7 @@ function FocusRailCardModal({
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <motion.div
       className="fixed inset-0 z-[80] flex items-end justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center sm:p-6 sm:pb-6"
       initial={{ opacity: 0 }}
@@ -118,7 +119,7 @@ function FocusRailCardModal({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 16, scale: 0.98 }}
         transition={{ type: "spring", stiffness: 380, damping: 28 }}
-        className="relative z-10 flex max-h-[min(90dvh,900px)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-neutral-950 text-white shadow-2xl md:grid md:max-h-[min(85dvh,640px)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
+        className="relative z-10 flex max-h-[min(90dvh,900px)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-primary)] text-foreground shadow-2xl md:grid md:max-h-[min(85dvh,640px)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]"
         data-testid="focus-rail-modal-card"
       >
         <div className="relative h-44 w-full shrink-0 sm:h-52 md:h-auto md:min-h-0 md:self-stretch">
@@ -128,7 +129,7 @@ function FocusRailCardModal({
             alt={item.title}
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent md:bg-gradient-to-r" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent md:bg-gradient-to-r" />
         </div>
 
         <div className="relative flex min-h-0 flex-1 flex-col">
@@ -136,7 +137,7 @@ function FocusRailCardModal({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="absolute top-3 right-3 z-20 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20 md:top-4 md:right-4"
+            className="absolute top-3 right-3 z-20 rounded-full bg-[var(--bg-accent)] p-2 text-foreground transition hover:bg-white md:top-4 md:right-4"
             aria-label="Close"
           >
             <FontAwesomeIcon icon={faXmark} className="h-5 w-5" />
@@ -145,7 +146,7 @@ function FocusRailCardModal({
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-5 pb-4 pr-14 sm:px-6 sm:pt-6 md:px-8 md:pt-8">
             <div className="space-y-3">
               {item.meta ? (
-                <p className="text-xs font-medium tracking-wider text-[var(--color-primary)] uppercase">
+                <p className="text-xs font-medium tracking-wider text-sakura-ink uppercase">
                   {item.meta}
                 </p>
               ) : null}
@@ -156,20 +157,20 @@ function FocusRailCardModal({
                 {item.title}
               </h3>
               {item.description ? (
-                <p className="text-sm leading-relaxed text-neutral-300 sm:text-base md:text-lg">
+                <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base md:text-lg">
                   {item.description}
                 </p>
               ) : (
-                <p className="text-sm text-neutral-500">More details coming soon.</p>
+                <p className="text-sm text-[var(--text-muted)]">More details coming soon.</p>
               )}
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-white/10 px-5 py-4 sm:px-6 md:px-8">
+          <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-[var(--border-default)] px-5 py-4 sm:px-6 md:px-8">
             {item.href ? (
               <Link
                 href={item.href}
-                className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition-transform hover:scale-105 active:scale-95"
+                className="group inline-flex items-center gap-2 rounded-full bg-sakura px-5 py-3 text-sm font-semibold text-white transition-transform hover:scale-105 active:scale-95"
               >
                 Explore
                 <FontAwesomeIcon
@@ -182,14 +183,15 @@ function FocusRailCardModal({
               ref={lastControl}
               type="button"
               onClick={onClose}
-              className="rounded-full px-4 py-3 text-sm text-neutral-400 transition hover:bg-white/10 hover:text-white"
+              className="rounded-full px-4 py-3 text-sm text-foreground transition hover:bg-[var(--bg-secondary)] hover:text-sakura-ink"
             >
               Close
             </button>
           </div>
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
@@ -308,7 +310,7 @@ export function FocusRail({
     <>
       <div
         className={cn(
-          "group relative flex w-full flex-col overflow-x-hidden bg-transparent text-white outline-none select-none",
+          "group relative flex w-full flex-col overflow-x-hidden bg-transparent text-foreground outline-none select-none",
           className,
         )}
         onMouseEnter={() => setIsHovering(true)}
@@ -434,7 +436,7 @@ export function FocusRail({
             <button
               type="button"
               onClick={openModal}
-              className="flex min-h-16 flex-1 flex-col items-center justify-center rounded-xl text-center transition hover:bg-white/5 md:items-start md:px-2 md:text-left"
+              className="flex min-h-16 flex-1 flex-col items-center justify-center rounded-xl text-center transition hover:bg-white/50 md:items-start md:px-2 md:text-left"
               aria-haspopup="dialog"
             >
               <span className="sr-only">Open details for </span>
@@ -448,33 +450,33 @@ export function FocusRail({
                   className="space-y-1"
                 >
                   {activeItem.meta ? (
-                    <span className="text-xs font-medium tracking-wider text-[var(--color-primary)] uppercase">
+                    <span className="text-xs font-medium tracking-wider text-sakura-ink uppercase">
                       {activeItem.meta}
                     </span>
                   ) : null}
-                  <span className="block font-display text-2xl font-bold tracking-tight text-white md:text-3xl">
+                  <span className="block font-display text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                     {activeItem.title}
                   </span>
                 </motion.div>
               </AnimatePresence>
             </button>
 
-            <div className="flex items-center gap-1 rounded-full bg-neutral-900/80 p-1 ring-1 ring-white/10 backdrop-blur-md">
+            <div className="flex items-center gap-1 rounded-full bg-white p-1 ring-1 ring-[var(--border-default)]">
               <button
                 type="button"
                 onClick={handlePrev}
-                className="rounded-full p-3 text-neutral-400 transition hover:bg-white/10 hover:text-white active:scale-95"
+                className="rounded-full p-3 text-foreground transition hover:bg-[var(--bg-secondary)] hover:text-sakura-ink active:scale-95"
                 aria-label="Previous"
               >
                 <FontAwesomeIcon icon={faChevronLeft} className="h-5 w-5" />
               </button>
-              <span className="min-w-[40px] text-center font-mono text-xs text-neutral-400">
+              <span className="min-w-[40px] text-center font-mono text-xs text-foreground">
                 {activeIndex + 1} / {count}
               </span>
               <button
                 type="button"
                 onClick={handleNext}
-                className="rounded-full p-3 text-neutral-400 transition hover:bg-white/10 hover:text-white active:scale-95"
+                className="rounded-full p-3 text-foreground transition hover:bg-[var(--bg-secondary)] hover:text-sakura-ink active:scale-95"
                 aria-label="Next"
               >
                 <FontAwesomeIcon icon={faChevronRight} className="h-5 w-5" />

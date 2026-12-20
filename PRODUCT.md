@@ -8,15 +8,18 @@ web
 
 ## Users
 
-Prospective clients come first.
-They need to see work relevant to their idea, understand what Kamiyon can deliver and start a project inquiry.
-Players need to find the studio’s original games and see which builds they can play in a browser or download.
+Players and prospective clients have equal priority.
+Players need to find original games and see which builds they can play in a browser or download.
+Clients need to see work relevant to their idea, understand what Kamiyon can deliver and start a project inquiry.
 Editors need to publish projects and news without changing the website code.
 
 ## Product Purpose
 
-Help visitors understand what Kamiyon makes and decide whether to work with the studio or try a game.
-A successful client visit leads from a relevant project or service to a clear way to discuss a brief.
+Give players and clients a clear choice on the first screen.
+**Explore games** opens Games from the hero, and **Start a project** opens Contact from the header.
+The [two journeys](context/project-overview.md#visitor-journeys) lead to a playable build or a way to discuss a brief.
+Use three featured games on the homepage to show the range of work.
+Chainy introduces the partnership with Cryptita Plays, VOCABU: Wildlife Edition shows an original learning game, and Flappy Awie shows a commission for AWS Student Builder Group - UPHSL.
 
 ## Positioning
 
@@ -39,8 +42,9 @@ Use [contact@kamiyonstudio.com](mailto:contact@kamiyonstudio.com) for public inq
 
 ## Capabilities and Constraints
 
-- Present the four documented projects and link to the [full studio catalog](https://kamiyon-studio.itch.io/).
-  Keep new projects publishable through Sanity.
+- List original titles and the Chainy collaboration in Games, with links to the Android beta and hosted playtests.
+  Keep original and commissioned case studies together in Portfolio.
+  Use the same Sanity records for both and link to the [full studio catalog](https://kamiyon-studio.itch.io/).
 - Keep the studio story, team, recognition, services, project details, news, contact and legal information accessible on the website.
 - Preserve existing public URLs, search metadata, structured data, feeds and contact workflows.
   Respect editorial exclusions across listings, direct access and discovery channels.
@@ -50,7 +54,8 @@ Use [contact@kamiyonstudio.com](mailto:contact@kamiyonstudio.com) for public inq
 
 The studio motto is “Create. Play. Inspire.”
 Use clear, welcoming language and concrete examples of what people can play, learn or commission.
-Preserve the golden award laurel SVG, the burger menu panel and the footer in the redesign.
+Use Blossom Garden’s animated pink illustrations and Storybook’s alternating game layouts.
+Preserve the golden award laurel SVG, the full-screen menu and the footer.
 
 ## Evidence on Hand
 
@@ -74,5 +79,6 @@ Keep the two identified sample posts out of published content.
 ## Accessibility & Inclusion
 
 Support keyboard navigation, visible focus, readable contrast and reduced motion.
+Pause a scrolling row when a visitor hovers or focuses it, and show static lists for reduced motion.
 Keep essential information and actions available without animation or hover.
 Adapt layouts, text and controls for both narrow touchscreens and desktop browsers.

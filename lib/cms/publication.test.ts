@@ -22,7 +22,10 @@ describe("published CMS content", () => {
 
   it("uses the original store addresses only for known projects without editor links", () => {
     const document = { ...source, _id: "portfolio-debug-log" };
-    expect(mapPortfolio(document)?.externalLinks[0].url).toBe("https://kamiyon-studio.itch.io/debuglog");
+    expect(mapPortfolio(document)?.externalLinks[0]).toMatchObject({
+      url: "https://kamiyon-studio.itch.io/debuglog",
+      label: "Play in browser",
+    });
     expect(mapPortfolio({ ...document, externalLinks: [] })?.externalLinks).toEqual([]);
     const link = { kind: "store", url: "https://example.com/game", label: "Get game" };
     expect(mapPortfolio({ ...document, externalLinks: [link] })?.externalLinks).toMatchObject([link]);

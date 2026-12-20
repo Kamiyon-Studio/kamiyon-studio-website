@@ -24,7 +24,7 @@ export function ContactFAQ({ faq }: ContactFAQProps) {
   }
 
   return (
-    <section id="faq" className="bg-[var(--bg-secondary)] py-16 md:py-24">
+    <section id="faq" className="py-16 md:py-24">
       <Container className="mx-auto max-w-[720px]">
         <h2 className="text-center font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">
           Frequently asked questions

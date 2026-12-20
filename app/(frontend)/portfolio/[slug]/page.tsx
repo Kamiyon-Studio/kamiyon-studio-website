@@ -6,7 +6,7 @@ import { CaseStudy } from "@/components/sections/CaseStudy";
 import {
   canUseDemoContent,
   resolveWithFallback,
-  portfolioItemsFallback,
+  demoPortfolio,
 } from "@/lib/cms/fallbacks";
 import { getPortfolioItemBySlug, getPortfolioItems } from "@/lib/cms/queries";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -26,14 +26,13 @@ async function getPortfolioContent(slug: string) {
 
   return !canUseDemoContent()
     ? null
-    : (portfolioItemsFallback.find((item) => item.slug.current === slug) ??
-        null);
+    : (demoPortfolio.find((item) => item.slug.current === slug) ?? null);
 }
 
 export async function generateStaticParams() {
   const items = resolveWithFallback(
     await getPortfolioItems(),
-    portfolioItemsFallback,
+    demoPortfolio,
   );
 
   return items.map((item) => ({ slug: item.slug.current }));

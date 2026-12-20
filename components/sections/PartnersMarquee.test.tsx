@@ -1,24 +1,8 @@
 import { render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { PARTNER_PLACEHOLDERS } from "@/lib/home/partner-placeholders";
 import { PartnersMarquee } from "./PartnersMarquee";
-
-function mockMatchMedia(matches: boolean) {
-  Object.defineProperty(window, "matchMedia", {
-    writable: true,
-    value: vi.fn().mockImplementation((query: string) => ({
-      matches,
-      media: query,
-      onchange: null,
-      addListener: vi.fn(),
-      removeListener: vi.fn(),
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-      dispatchEvent: vi.fn(),
-    })),
-  });
-}
 
 describe("PARTNER_PLACEHOLDERS", () => {
   it("defines 6–8 static placeholder slots with honest labels", () => {
@@ -34,19 +18,10 @@ describe("PARTNER_PLACEHOLDERS", () => {
 });
 
 describe("PartnersMarquee", () => {
-  beforeEach(() => {
-    mockMatchMedia(false);
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
   it("renders each partner placeholder slot in the continuous logo marquee", () => {
     render(<PartnersMarquee />);
 
-    // Primary track + aria-hidden clone both render labels.
-    expect(screen.getAllByText("Partner placeholder").length).toBeGreaterThanOrEqual(
+    expect(screen.getAllByText("Partner placeholder")).toHaveLength(
       PARTNER_PLACEHOLDERS.length,
     );
   });
@@ -82,7 +57,7 @@ describe("PartnersMarquee", () => {
     render(<PartnersMarquee eyebrow="Trusted by" />);
 
     expect(
-      screen.getByRole("heading", { level: 3, name: "Trusted by" }),
+      screen.getByRole("heading", { level: 2, name: "Trusted by" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Trusted by" })).toBeInTheDocument();
   });
@@ -91,7 +66,7 @@ describe("PartnersMarquee", () => {
     render(<PartnersMarquee eyebrow="Clients" />);
 
     expect(
-      screen.getByRole("heading", { level: 3, name: "Clients" }),
+      screen.getByRole("heading", { level: 2, name: "Clients" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Clients" })).toBeInTheDocument();
   });
@@ -104,27 +79,28 @@ describe("PartnersMarquee", () => {
     expect(screen.getByRole("region", { name: "Partner logos" })).toBeInTheDocument();
   });
 
-  it("exposes the partners continuous marquee track", () => {
-    render(<PartnersMarquee />);
+  it("gives the studio partner row one keyboard stop and a handwritten heading", () => {
+    render(<PartnersMarquee eyebrow="Studio partners" />);
 
+    const section = screen.getByRole("region", { name: "Studio partners" });
+    expect(section).toHaveAttribute("tabindex", "0");
+    expect(section.querySelector("button, [tabindex]")).toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "Studio partners." })).toBeVisible();
+    expect(screen.getByText("partners.")).toHaveClass("hand");
     expect(screen.getByTestId("partners-marquee-track")).toBeInTheDocument();
-    expect(screen.getByTestId("logo-marquee")).toBeInTheDocument();
-    expect(
-      screen.getByTestId("logo-marquee").querySelector(".animate-marquee-horizontal"),
-    ).not.toBeNull();
+    expect(screen.getByTestId("logo-marquee")).toHaveClass("studio-marquee");
   });
 
-  it("keeps Container horizontal padding without Embla slide-basis layout", () => {
-    render(<PartnersMarquee />);
+  it("keeps the heading padded and the track full width", () => {
+    render(<PartnersMarquee eyebrow="Clients" />);
 
-    const section = screen.getByRole("region", { name: "Partner logos" });
+    const section = screen.getByRole("region", { name: "Clients" });
     const container = section.firstElementChild;
     expect(container?.className).toMatch(/\bpx-4\b/);
     expect(container?.className).toMatch(/\bsm:px-6\b/);
     expect(container?.className).toMatch(/\blg:px-8\b/);
 
-    expect(screen.queryByTestId("logo-carousel")).not.toBeInTheDocument();
-    expect(screen.queryByRole("group")).not.toBeInTheDocument();
+    expect(screen.getByTestId("partners-marquee-track").parentElement).toBe(section);
   });
 
   it("defaults to section layout: secondary background, homepage padding, dark nav theme", () => {

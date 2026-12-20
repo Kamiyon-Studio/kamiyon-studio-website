@@ -1,30 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import type { Award } from "@/lib/cms/types";
 import { RecognitionAwards } from "./RecognitionAwards";
-
-vi.mock("@/components/ui/WordPullUp", () => ({
-  WordPullUp: ({
-    words,
-    as: Tag = "h1",
-    id,
-  }: {
-    words: string;
-    as?: "h1" | "h2" | "h3";
-    id?: string;
-  }) => <Tag id={id}>{words}</Tag>,
-}));
-
-vi.mock("@/components/animation/AnimatedSection", () => ({
-  AnimatedSection: ({
-    children,
-    className,
-  }: {
-    children: React.ReactNode;
-    className?: string;
-  }) => <div className={className}>{children}</div>,
-}));
 
 function makeAward(overrides: Partial<Award> & Pick<Award, "id">): Award {
   return {
@@ -90,41 +68,37 @@ describe("RecognitionAwards", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it("caps the grid at two columns until there are at least three awards", () => {
-    const { rerender, container } = render(
-      <RecognitionAwards awards={[makeAward({ id: "a" })]} />,
+  it("renders one ordered set of laurels with one focusable region for the loop", () => {
+    const awards = Array.from({ length: 7 }, (_, index) =>
+      makeAward({ id: String(index), title: `Award ${index}` }),
     );
-    expect(container.querySelector("[data-testid='recognition-grid']")).toHaveClass(
-      "grid-cols-1",
-    );
-
-    rerender(
+    render(
       <RecognitionAwards
-        awards={[makeAward({ id: "a" }), makeAward({ id: "b", order: 2 })]}
+        awards={awards}
+        heading="Awards & recognition"
+        eyebrow=""
       />,
     );
-    expect(container.querySelector("[data-testid='recognition-grid']")).toHaveClass(
-      "sm:grid-cols-2",
-    );
 
-    rerender(
-      <RecognitionAwards
-        awards={[
-          makeAward({ id: "a" }),
-          makeAward({ id: "b", order: 2 }),
-          makeAward({ id: "c", order: 3 }),
-        ]}
-      />,
+    const region = screen.getByRole("region", { name: "Awards & recognition." });
+    expect(region).toHaveAttribute("tabindex", "0");
+    expect(region.querySelector("button, [tabindex]")).toBeNull();
+    expect(screen.getByText("recognition.")).toHaveClass("hand");
+    const list = screen.getByTestId("recognition-grid");
+    expect(list).toHaveClass("studio-marquee");
+    expect(list.style.getPropertyValue("--items")).toBe("7");
+    expect(region.querySelectorAll("li")).toHaveLength(7);
+    within(list).getAllByRole("listitem").forEach((item, index) => {
+      expect(item.style.getPropertyValue("--index")).toBe(String(index));
+      expect(item).toHaveTextContent(awards[index].title);
+    });
+  });
+
+  it("keeps short award lists out of the tab order", () => {
+    render(
+      <RecognitionAwards awards={["a", "b", "c"].map((id) => makeAward({ id }))} />,
     );
-    expect(container.querySelector("[data-testid='recognition-grid']")).toHaveClass(
-      "lg:grid-cols-3",
-    );
-    rerender(
-      <RecognitionAwards awards={["a", "b", "c", "d"].map(id => makeAward({ id }))} />,
-    );
-    expect(container.querySelector("[data-testid='recognition-grid']")).toHaveClass(
-      "sm:grid-cols-2", "xl:grid-cols-4",
-    );
+    expect(screen.getByRole("region")).not.toHaveAttribute("tabindex");
   });
 
   it("marks placeholder slots so they never read as real accolades", () => {

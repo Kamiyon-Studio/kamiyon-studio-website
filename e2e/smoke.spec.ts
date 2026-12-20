@@ -1,12 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-const staticRoutes = ["/", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"];
+const staticRoutes = ["/", "/games", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"];
 
 const dynamicRoutes = [
   "/services/game-development",
 ];
 
 const redirectedRoutes = ["/products", "/products/eclipse", "/community"];
+
+test("Motion Lab loads the image reveal and all parallax layers", async ({ page }) => {
+  await page.goto("/motion-lab");
+  const images = page.locator("main img");
+  await expect(images).toHaveCount(5);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
 
 test("renders a project linked from the portfolio", async ({ page }) => {
   await page.goto("/portfolio");
@@ -55,13 +65,13 @@ test("renders a friendly 404 for an unknown route", async ({ page }) => {
   await expect(page.getByRole("link", { name: /back to home/i })).toBeVisible();
 });
 
-test("About page renders cinematic hero, story, timeline, and team", async ({
+test("About page renders the illustrated hero, story, timeline, and team", async ({
   page,
 }) => {
   const response = await page.goto("/about");
   expect(response?.status()).toBeLessThan(400);
 
-  await expect(page.getByRole("heading", { level: 1, name: "ABOUT US" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "About us." })).toBeVisible();
 
   await page.locator("#our-story").scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { level: 2, name: "OUR STORY" })).toBeVisible();
@@ -97,7 +107,7 @@ test("About page layout holds at mobile width", async ({ page }) => {
   const response = await page.goto("/about");
   expect(response?.status()).toBeLessThan(400);
 
-  await expect(page.getByRole("heading", { level: 1, name: "ABOUT US" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "About us." })).toBeVisible();
   await page.locator("#our-story").scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { level: 2, name: "OUR STORY" })).toBeVisible();
   await page.locator("#timeline").scrollIntoViewIfNeeded();
@@ -107,13 +117,13 @@ test("About page layout holds at mobile width", async ({ page }) => {
   await expect(emptyState.or(entryList).first()).toBeVisible();
 });
 
-test("primary navigation shows six IA items plus Get in touch CTA", async ({ page }) => {
+test("primary navigation includes Games and the inquiry link", async ({ page }) => {
   await page.goto("/");
 
   const overlayNav = page.getByRole("navigation", { name: "Site sections" });
   await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: /open menu/i }).click();
 
-  for (const label of ["Home", "About", "Services", "Portfolio", "Blog", "Contact", "Get in touch"]) {
+  for (const label of ["Home", "Games", "About", "Services", "Portfolio", "Blog", "Contact", "Get in touch"]) {
     await expect(overlayNav.getByRole("link", { name: label }).first()).toBeVisible();
   }
 

@@ -44,7 +44,7 @@ export default async function ContactPage() {
         />
       ) : null}
       <ContactHero contactPage={contactPage} />
-      <section id="form" className="bg-[var(--bg-primary)] py-16 md:py-24">
+      <section id="form" className="studio-shelf py-16 md:py-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
             <ContactForm />

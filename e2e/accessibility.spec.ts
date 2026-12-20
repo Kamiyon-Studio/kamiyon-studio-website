@@ -7,7 +7,7 @@ test("desktop shortcuts navigate after closing the burger panel", async ({ page 
   await expect(dialog.getByRole("link", { name: "Get in touch" })).toBeVisible();
   await page.keyboard.press("Escape");
   const nav = page.getByRole("navigation", { name: "Primary", exact: true });
-  for (const [label, path] of [["Work", "/portfolio"], ["Services", "/services"], ["Contact", "/contact"]] as const) {
+  for (const [label, path] of [["Explore games", "/games"], ["Work", "/portfolio"], ["Services", "/services"], ["Start a project", "/contact"]] as const) {
     await nav.getByRole("link", { name: label, exact: true }).click();
     await expect(page).toHaveURL(path);
     await expect(page.locator("main h1")).toBeVisible();
@@ -106,63 +106,81 @@ test("contact questions open and close and the footer returns to main content", 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
-test("reduced motion does not request hero video and keeps inquiry links usable", async ({
-  page,
-}) => {
+test("the garden is still and both rows stay readable with reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const videoRequests: string[] = [];
-  page.on("request", (request) => {
-    if (/\.(mp4|webm)(\?|$)/.test(request.url()))
-      videoRequests.push(request.url());
-  });
   await page.goto("/");
+  await expect(page.getByRole("button", { name: "Pause animations" })).toHaveCount(0);
   await expect(page.locator("#home-hero video")).toHaveCount(0);
-  await expect(
-    page.getByRole("link", { name: "View our work", exact: true }).first(),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "Discuss a project" }),
-  ).toBeVisible();
-  expect(videoRequests).toEqual([]);
+  await expect(page.locator(".sb-route path").first()).toHaveCSS("animation-name", "none");
+  await expect(page.locator("#games article")).toHaveCount(3);
   const projects = page.locator('#home-projects a[href^="/portfolio/"]');
   await expect(projects.first()).toBeVisible();
   for (const project of await projects.all()) {
-    await expect(project).toHaveAccessibleName(/View case study/);
+    await expect(project).toHaveAccessibleName(/View project.+(Flappy Awie|VOCABU)/);
   }
   const logos = page.getByTestId("logo-marquee");
   await logos.scrollIntoViewIfNeeded();
-  await expect(logos).toHaveClass(/flex-wrap/);
+  for (const row of [logos, page.getByTestId("recognition-grid")]) {
+    await expect(row).toHaveCSS("flex-wrap", "wrap");
+    await expect(row.locator("li").first()).toHaveCSS("animation-name", "none");
+    expect(await row.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test("the film scrolls with the page and respects pause", async ({ page }) => {
+test("the hero keeps its mascot and petals and the rest of the page stays clear", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const hero = page.locator("#home-hero");
-  await expect(hero.getByRole("heading", { name: /Kamiyon Studio/i })).toBeVisible();
-  const video = hero.locator("video");
-  await expect(video).toHaveJSProperty("muted", true);
-  await hero.getByRole("button", { name: "Pause background video" }).click();
-  await expect(video).toHaveJSProperty("paused", true);
-  await page.mouse.wheel(0, 300);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await expect.poll(() => video.evaluate(el => Math.abs(el.getBoundingClientRect().top + window.scrollY))).toBeLessThan(2);
-  await page.locator("#home-projects").scrollIntoViewIfNeeded();
-  await hero.scrollIntoViewIfNeeded();
-  await expect(hero.getByRole("button", { name: "Resume background video" })).toBeVisible();
-  await expect(video).toHaveJSProperty("paused", true);
+  await expect(hero.getByRole("heading", { name: /Games with\s*heart/i })).toBeVisible();
+  await expect(hero.locator("em")).toHaveCSS("font-family", /handwriting/i);
+  await expect(hero.locator("i")).toHaveCount(10);
+  await expect(page.locator("main i[style*='animation-delay']")).toHaveCount(10);
+  await expect(page.locator("footer .footer-sky i")).toHaveCount(4);
+  await expect(page.locator(".footer-ribbon")).toHaveCount(0);
+  const kami = hero.getByRole("button", { name: "Say hi to Kami-chan" });
+  await kami.focus();
+  await page.keyboard.press("Enter");
+  await expect(hero.getByText("Let’s play!").first()).toBeVisible();
+  await expect(page.locator(".sb-route path").first()).toHaveCSS("animation-name", "sb-stitches");
+  await hero.getByRole("link", { name: "Our services" }).click();
+  await expect(page).toHaveURL(/\/services$/);
+  await expect(page.locator(".garden-breeze i")).toHaveCount(0);
 });
 
-test("unavailable film leaves the title and studio link usable", async ({ page }) => {
-  await page.route("**/homepage.mp4", route => route.abort());
-  await Promise.all([page.waitForRequest("**/homepage.mp4"), page.goto("/")]);
-  await expect(page.locator("#home-hero video")).toHaveCount(0);
-  await page.getByRole("link", { name: "Explore the studio" }).click();
-  await expect(page.locator("#studio")).toBeInViewport();
+test("the compact phone header and handwritten headings fit without scrolling sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const route of ["/", "/games", "/services", "/portfolio", "/contact", "/about", "/blog"]) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator("main h1 .hand")).toBeVisible();
+    await expect(page.getByRole("button", { name: /pause|resume/i })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), route).toBe(320);
+  }
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
 });
 
-test("services are directly accessible and partner animation can stay paused", async ({ page }) => {
+test("home presents the studio's collaboration, original and commission in order", async ({ page }) => {
+  await page.goto("/?variant=B");
+  await expect(page.getByRole("combobox")).toHaveCount(0);
+  await expect(page.locator("#games")).not.toContainText(/Chapter \d/i);
+  const chapters = page.locator("#games article");
+  await expect(chapters.locator("h3")).toHaveText(["Chainy", /VOCABU/, "Flappy Awie"]);
+  await expect(chapters.nth(0).getByRole("link", { name: "Cryptita Plays" })).toHaveAttribute("href", "https://cryptitaplays.com/");
+  await expect(chapters.nth(1)).toContainText("Kamiyon Studio original");
+  await expect(chapters.nth(2)).toContainText("Client project");
+  await expect(page.locator("#home-recognition h2")).toHaveText("Awards & recognition.");
+  await expect(page.locator("#home-recognition li").first()).toBeVisible();
+  await page.getByRole("link", { name: "See all games" }).click();
+  await expect(page).toHaveURL(/\/games$/);
+  await expect(page.getByRole("main")).not.toContainText(/Flappy Awie|Chapter \d/i);
+});
+
+test("partners precede games and both scrolling rows pause on focus", async ({ page }) => {
   await page.goto("/");
   const services = page.locator('#home-services a[href^="/services/"]');
   await expect(services).toHaveCount(5);
@@ -170,7 +188,18 @@ test("services are directly accessible and partner animation can stay paused", a
     await expect(link).toBeVisible();
     await expect(link).toHaveAccessibleName(/\S/);
   }
-  await page.getByRole("button", { name: "Pause partner logos" }).click();
-  await expect(page.getByRole("button", { name: "Resume partner logos" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[data-testid="logo-marquee"] .animate-marquee-horizontal')).toHaveCSS("animation-play-state", "paused");
+  await expect(page.getByRole("button", { name: /pause|resume/i })).toHaveCount(0);
+  await expect(page.locator("#home-hero + #home-partners + #home-projects")).toHaveCount(1);
+  await expect(page.locator("#home-projects ~ #home-services ~ #home-recognition")).toHaveCount(1);
+  for (const section of ["#home-partners", "#home-recognition"]) {
+    const row = page.locator(section);
+    const item = row.locator(".studio-marquee > li").first();
+    if (await row.locator("li").count() < 4) {
+      await expect(item).toHaveCSS("animation-name", "none");
+      continue;
+    }
+    await expect(item).toHaveCSS("animation-name", "studio-scroll");
+    await row.focus();
+    await expect(item).toHaveCSS("animation-play-state", "paused");
+  }
 });

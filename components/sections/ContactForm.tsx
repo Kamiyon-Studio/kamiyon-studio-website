@@ -90,7 +90,7 @@ export function ContactForm() {
           Send a message
         </h2>
         <p className="mt-3 text-sm text-[var(--text-secondary)] md:text-base">
-          Tell us what you’re making and how we can help. You can also{" "}
+          Tell us who it’s for, what you’d like us to make and any deadlines you have. You can also{" "}
           <a className="underline underline-offset-4" href={`mailto:${PUBLIC_EMAIL}`}>email us</a>{" "}
           or use our{" "}
           <a className="underline underline-offset-4" href={INTERIM_CONTACT_FORM_URL}>Google Form</a>.

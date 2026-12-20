@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { getCmsImageUrl } from "@/lib/cms/image";
 import type { CaseStudy } from "@/lib/cms/types";
@@ -15,6 +16,7 @@ export function ProjectCard({ caseStudy }: ProjectCardProps) {
   const serviceLabel = getPortfolioServiceLabel(caseStudy.serviceType);
   const description = getPortfolioCardDescription(caseStudy);
   const isOriginalIp = caseStudy.projectType === "original-ip";
+  const client = !isOriginalIp && !caseStudy.isPlaceholder && caseStudy.clientName;
 
   return (
       <Link
@@ -46,23 +48,17 @@ export function ProjectCard({ caseStudy }: ProjectCardProps) {
         </div>
 
         <div className="flex shrink-0 flex-1 flex-col pt-5">
-          {serviceLabel ? (
-            <p className="text-sm font-medium text-sakura-ink">
-              {isOriginalIp ? `${serviceLabel} · Original IP` : serviceLabel}
-            </p>
-          ) : isOriginalIp ? (
-            <p className="text-sm font-medium text-sakura-ink">
-              Original IP
-            </p>
-          ) : null}
-          <h3 className="mt-2 line-clamp-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+          <h3 className="line-clamp-2 font-display text-lg font-semibold text-[var(--text-primary)]">
             {caseStudy.title}
           </h3>
-          <p className="mt-2 line-clamp-3 text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 text-sm font-semibold text-sakura-ink">
+            {client ? `Client · ${client}` : [serviceLabel, isOriginalIp && "Original IP"].filter(Boolean).join(" · ")}
+          </p>
+          <p className="mt-2 line-clamp-3 leading-relaxed text-[var(--text-secondary)]">
             {description}
           </p>
-          <span className="mt-4 text-sm font-medium text-sakura-ink transition-colors group-hover:opacity-80">
-            View case study →
+          <span className="mt-auto inline-flex items-center gap-2 pt-4 font-semibold group-hover:text-sakura-ink">
+            View case study <ArrowUpRight aria-hidden size={18} />
           </span>
         </div>
       </Link>

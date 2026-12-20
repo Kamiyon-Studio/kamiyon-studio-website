@@ -68,10 +68,12 @@ describe("CaseStudy", () => {
     expect(screen.getByText("Placeholder case study")).toBeInTheDocument();
   });
 
-  it("renders the gallery empty state when there are no gallery images", () => {
-    render(<CaseStudy caseStudy={baseCaseStudy} />);
+  it("reserves the gallery empty state for demo projects", () => {
+    const { rerender } = render(<CaseStudy caseStudy={baseCaseStudy} />);
 
     expect(screen.getByText("Gallery coming soon.")).toBeInTheDocument();
+    rerender(<CaseStudy caseStudy={{ ...baseCaseStudy, isPlaceholder: false }} />);
+    expect(screen.queryByRole("heading", { name: "Gallery" })).not.toBeInTheDocument();
   });
 
   it("hides the placeholder badge when isPlaceholder is false", () => {

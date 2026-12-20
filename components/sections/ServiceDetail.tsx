@@ -1,18 +1,30 @@
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PortableText } from "@/components/ui/PortableText";
+import { getCmsImageUrl } from "@/lib/cms/image";
 import type { Portfolio, Service } from "@/lib/cms/types";
 import { ServiceSidebar } from "./ServiceSidebar";
 
 type ServiceDetailProps = {
   service: Service;
-  project?: Pick<Portfolio, "title" | "slug">;
+  project?: Pick<Portfolio, "title" | "slug" | "positioning" | "coverImage">;
 };
 
 export function ServiceDetail({ service, project }: ServiceDetailProps) {
+  const body = service.body.filter((block) =>
+    block.children.map((child) => child.text).join("") !== service.summary,
+  );
+  const cover = getCmsImageUrl(project?.coverImage);
+  const description = project
+    ? project.positioning
+    : "Tell us who you’re designing for, what you’ve already tried and where you need support. Share any existing artwork, builds or project references you’d like us to consider.";
+
   return (
-    <section className="bg-[var(--bg-primary)] pb-16 md:pb-24">
+    <section className="studio-service pb-16 md:pb-24">
       <Container>
         <header className="studio-page-intro">
           {service.isPlaceholder && process.env.NODE_ENV !== "production" ? (
@@ -21,38 +33,47 @@ export function ServiceDetail({ service, project }: ServiceDetailProps) {
             </Badge>
           ) : null}
 
-          <h1 className="studio-page-title">
-            {service.title}
-          </h1>
+          <h1 className="studio-page-title">{service.title}</h1>
           {service.tagline ? (
-            <p className="mt-2 text-base font-medium text-sakura-ink md:text-lg">
+            <p className="mt-5 max-w-[55ch] text-lg font-medium text-sakura-ink md:text-2xl">
               {service.tagline}
             </p>
           ) : null}
-          <p className="studio-lead mt-6">
-            {service.summary}
-          </p>
-
+          <p className="studio-lead mt-4">{service.summary}</p>
+          <div className="studio-actions">
+            <Button href="/contact">Start a project <ArrowUpRight aria-hidden size={18} /></Button>
+            <Link className="studio-link" href="/services">All services</Link>
+          </div>
         </header>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div>
-            <PortableText
-              blocks={service.body.filter(
-                (block) =>
-                  block.children.map((child) => child.text).join("") !==
-                  service.summary,
+        <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
+          <div className="space-y-8 leading-relaxed">
+            {body.length > 0 && <PortableText blocks={body} />}
+            <section>
+              {project && cover && (
+                <div className="studio-photo relative mb-10 aspect-video overflow-hidden rounded-2xl">
+                  <Image
+                    src={cover}
+                    alt={project.coverImage?.alt || project.title}
+                    fill
+                    sizes="(min-width: 1024px) 55vw, 95vw"
+                    className="object-cover"
+                  />
+                </div>
               )}
-            />
-            <section className="mt-10" aria-label="Related work">
-              <h2 className="text-xl font-semibold">Explore our work</h2>
-              <p className="mt-3">
-                See the projects behind our studio&apos;s capabilities.
-              </p>
+              <h2 className="text-3xl font-semibold md:text-4xl">
+                {project ? project.title : "What to include in your brief"}
+              </h2>
+              {description && (
+                <p className="mt-4 max-w-[56ch] text-[var(--text-secondary)] md:text-lg">
+                  {description}
+                </p>
+              )}
               <Link
                 href={project ? `/portfolio/${project.slug.current}` : "/portfolio"}
-                className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
+                className="studio-link mt-4"
               >
                 {project ? `Read the ${project.title} case study` : "Browse the portfolio"}
+                <ArrowUpRight aria-hidden size={18} />
               </Link>
             </section>
           </div>

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import type { Service } from "@/lib/cms/types";
@@ -29,13 +30,10 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
             {service.capabilities.slice(0, 3).map((capability) => <li key={capability}>{capability}</li>)}
           </ul>
         ) : null}
-        <span className="service-banner__cta">
-          View service
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-            <path d="M5 19 19 5M5 5h14v14" />
-          </svg>
-        </span>
       </div>
+      <span className="service-banner__cta">
+        View service <ArrowUpRight size={20} aria-hidden />
+      </span>
     </Link>
   );
 }

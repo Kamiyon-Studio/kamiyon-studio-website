@@ -12,6 +12,7 @@ import {
 const STATIC_ROUTES = [
   "",
   "/about",
+  "/games",
   "/services",
   "/portfolio",
   "/contact",

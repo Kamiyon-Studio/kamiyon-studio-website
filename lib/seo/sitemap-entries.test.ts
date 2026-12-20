@@ -84,7 +84,7 @@ describe("buildPublicSitemapEntries", () => {
     ).toEqual([]);
   });
 
-  it("includes six-page static routes and excludes products/community/motion-lab", () => {
+  it("includes public static routes and excludes products/community/motion-lab", () => {
     const entries = buildPublicSitemapEntries({
       siteUrl,
       services: [],
@@ -97,6 +97,7 @@ describe("buildPublicSitemapEntries", () => {
       expect.arrayContaining([
         "https://kamiyonstudio.com",
         "https://kamiyonstudio.com/about",
+        "https://kamiyonstudio.com/games",
         "https://kamiyonstudio.com/services",
         "https://kamiyonstudio.com/portfolio",
         "https://kamiyonstudio.com/contact",
