@@ -1,4 +1,4 @@
-/* Animated sakura chrome glow — CTA buttons and team cards. */
+/* Animated sakura chrome glow — CTA buttons and cards. */
 .glowing-shadow {
   --glow-hue-start: 330;
   --glow-hue-end: 20;
@@ -51,13 +51,6 @@
   border-radius: var(--radius-card);
 }
 
-/* Focus rail cards must fill their fixed 9/16 frame — the base `position: relative`
-   here would otherwise override the Tailwind `absolute` utility (import order). */
-.focus-rail-card > .glowing-shadow--card {
-  position: absolute;
-  inset: 0;
-}
-
 .glowing-shadow--card .glowing-shadow__surface {
   display: block;
   width: 100%;
@@ -94,17 +87,13 @@
 }
 
 .glowing-shadow--card:hover::before,
-.glowing-shadow--card:focus-visible::before,
-.focus-rail-card:hover .glowing-shadow--card::before,
-.focus-rail-card:focus-visible .glowing-shadow--card::before {
+.glowing-shadow--card:focus-visible::before {
   opacity: 0.88;
   animation: hue-animation 4.5s ease-in-out infinite alternate;
 }
 
 .glowing-shadow--card:hover::after,
-.glowing-shadow--card:focus-visible::after,
-.focus-rail-card:hover .glowing-shadow--card::after,
-.focus-rail-card:focus-visible .glowing-shadow--card::after {
+.glowing-shadow--card:focus-visible::after {
   opacity: 1;
 }
 
@@ -117,17 +106,13 @@
 
   .glowing-shadow--card::before,
   .glowing-shadow--card:hover::before,
-  .glowing-shadow--card:focus-visible::before,
-  .focus-rail-card:hover .glowing-shadow--card::before,
-  .focus-rail-card:focus-visible .glowing-shadow--card::before {
+  .glowing-shadow--card:focus-visible::before {
     animation: none;
     filter: blur(10px);
   }
 
   .glowing-shadow--card:hover::before,
-  .glowing-shadow--card:focus-visible::before,
-  .focus-rail-card:hover .glowing-shadow--card::before,
-  .focus-rail-card:focus-visible .glowing-shadow--card::before {
+  .glowing-shadow--card:focus-visible::before {
     opacity: 0.7;
   }
 }

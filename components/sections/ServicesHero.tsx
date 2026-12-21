@@ -10,7 +10,7 @@ export function ServicesHero() {
       title={<>Our <span className="hand">services.</span></>}
       illustration="controller"
       ariaLabel="Services"
-      description="Bring us a game idea, a classroom challenge or a brand in need of a new look. Our developers and designers can join your team for a prototype or take a project through launch."
+      description="Bring us a game idea, a classroom challenge or a brand in need of a new look. We can join your team for a prototype or stay through launch."
     >
       <div className="studio-actions">
         <Button href="/contact">Start a project <ArrowUpRight size={18} aria-hidden /></Button>

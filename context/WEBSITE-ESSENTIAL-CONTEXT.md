@@ -39,7 +39,7 @@ Keep visitor accounts, dashboards, alternative CMS runtimes and additional analy
 | CMS | Hosted Sanity Studio, published GROQ queries through `lib/cms` |
 | Hosting | OpenNext on Cloudflare Workers, with separate staging and production environments |
 | Storage | Cloudflare R2 buckets for media and incremental cache |
-| Contact | Resend-backed inquiry form and external channels |
+| Contact | Direct channels and the studio Google Form |
 | Analytics | Cloudflare Web Analytics only |
 | SEO | `lib/seo`, Sanity metadata, JSON-LD, sitemap, robots and RSS |
 | Motion | GSAP and ScrollTrigger for scroll effects, existing Motion components for local transitions |
@@ -82,7 +82,7 @@ Staging and production must never display sample content when a request fails.
 | `/portfolio`, `/portfolio/[slug]` | Original games and client work with one case study per project |
 | `/about` | Studio story, timeline and team |
 | `/blog`, `/blog/[slug]`, `/feed.xml` | Studio updates, article pages and public RSS |
-| `/contact` | Inquiry form, channels and FAQ |
+| `/contact` | Ways to reach us, Google Form link and FAQ |
 | `/privacy`, `/terms` | Legal pages |
 | `/studio` | Redirect to hosted Sanity Studio |
 | `/motion-lab` | Public animation showcase, excluded from indexing |
@@ -128,10 +128,11 @@ Keep experiments in `/motion-lab`.
 ## 10. Contact and email
 
 **Start a project** opens `/contact`.
-The menu and footer retain the separate **Get in touch** Google Form link.
+**Send a message**, **Send a brief** and **Get in touch** open the same Google Form in a new tab.
 Use [the public channels](../lib/contact/channels.ts) for the email fallback and [server configuration](../lib/contact/config.ts) for the receiving inbox.
 
-The [contact route](../app/api/contact/route.ts) validates input, checks the honeypot and limits requests.
+The public Contact page no longer posts inquiries to the [contact API](../app/api/contact/route.ts).
+That endpoint still validates input, checks the honeypot and limits requests.
 [Delivery](../lib/contact/send.ts) requires Resend to accept the studio notification.
 Visitor confirmation is a separate best-effort message.
 Keep input and the submission ID on retry, and keep personal data out of logs.

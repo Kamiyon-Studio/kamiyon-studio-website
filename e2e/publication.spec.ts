@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { INTERIM_CONTACT_FORM_URL } from "../lib/contact/channels";
 
 test("every published story is readable and links back to news and work", async ({ page }) => {
   await page.goto("/blog");
@@ -21,38 +22,24 @@ test("every published story is readable and links back to news and work", async 
   }
 });
 
-test("a mobile inquiry validates, keeps failed input, retries once and clears on success", async ({ page }) => {
+test("mobile visitors can choose a channel or open the Google Form without leaving Contact", async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const ids: string[] = [];
-  await page.route("**/api/contact", async (route) => {
-    ids.push(route.request().postDataJSON().submissionId);
-    if (ids.length === 1) {
-      await route.fulfill({ status: 503, json: { success: false, error: "Unavailable" } });
-    } else {
-      await route.fulfill({ status: 200, json: { success: true, data: { sent: true } } });
-    }
-  });
+  // Verify the actual popup destination without contacting Google or submitting anything.
+  await context.route("https://docs.google.com/**", route => route.fulfill({ body: "Preview" }));
   await page.goto("/contact");
-  const form = page.locator("form");
-  const submit = form.getByRole("button", { name: "Send message" });
-  await submit.click();
-  await expect(form.getByLabel("Name", { exact: true })).toBeFocused();
-  expect(ids).toHaveLength(0);
-  await form.getByLabel("Name", { exact: true }).fill("Test visitor");
-  await form.getByLabel("Email", { exact: true }).fill("test@example.com");
-  const message = form.getByLabel("Message", { exact: true });
-  await message.fill("I have a project inquiry.");
-  await submit.click();
-  await expect(form.getByRole("status")).toContainText("confirm delivery");
-  await expect(message).toHaveValue("I have a project inquiry.");
-  await expect(form.getByRole("link", { name: "email us" })).toHaveAttribute("href", "mailto:contact@kamiyonstudio.com");
-  await submit.click();
-  await expect(form.getByRole("status")).toContainText("on its way");
-  await expect(message).toHaveValue("");
-  expect(ids).toHaveLength(2);
-  expect(ids[0]).toBeTruthy();
-  expect(ids[1]).toBe(ids[0]);
-  await form.getByRole("link", { name: /contact information/ }).click();
+  const main = page.getByRole("main");
+  await expect(main.locator("section").first()).toHaveId("methods");
+  await expect(main.getByRole("heading", { level: 1, name: /ways to reach us/i })).toBeInViewport();
+  await expect(main.locator("form, #form")).toHaveCount(0);
+  await expect(main.getByRole("link", { name: /contact@kamiyonstudio.com/i })).toHaveAttribute("href", "mailto:contact@kamiyonstudio.com");
+  await expect(main.getByRole("link", { name: /facebook/i })).toHaveAttribute("target", "_blank");
+  const opened = page.waitForEvent("popup");
+  await main.getByRole("link", { name: "Send a message" }).click();
+  const form = await opened;
+  await expect(form).toHaveURL(INTERIM_CONTACT_FORM_URL);
+  await form.close();
+  await expect(page).toHaveURL(/\/contact$/);
+  await main.getByRole("link", { name: /contact information/ }).click();
   await expect(page).toHaveURL(/\/privacy$/);
   await page.getByRole("link", { name: "Website terms" }).click();
   await expect(page).toHaveURL(/\/terms$/);
@@ -61,7 +48,7 @@ test("a mobile inquiry validates, keeps failed input, retries once and clears on
 test("home actions lead to published work and a usable inquiry page", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Discuss a project", exact: true }).first().click();
-  await expect(page.getByLabel("Message", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Send a message" })).toHaveAttribute("href", INTERIM_CONTACT_FORM_URL);
   await page.goto("/");
   await page.getByRole("link", { name: "View our work", exact: true }).first().click();
   await expect(page).toHaveURL(/\/portfolio$/);
@@ -87,11 +74,12 @@ for (const width of [390, 1280]) {
     await expect(link(/Flappy Awie/)).toHaveCount(0);
     await page.goto("/");
     await link("Start a project").click();
-    await expect(main.getByLabel("Message", { exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/contact$/);
+    await expect(link("Send a message")).toHaveAttribute("href", INTERIM_CONTACT_FORM_URL);
     await page.goto("/services");
     await link("How we work").click();
     await expect(main.locator("#process")).toContainText("AWS Student Builder Group - UPHSL");
-    await link("Send a brief").click();
-    await expect(main.getByLabel("Message", { exact: true })).toBeVisible();
+    await expect(link("Send a brief")).toHaveAttribute("href", INTERIM_CONTACT_FORM_URL);
+    await expect(link("Send a brief")).toHaveAttribute("target", "_blank");
   });
 }

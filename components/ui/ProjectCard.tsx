@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { EclipseCover } from "@/components/sections/GameChapters";
 import { Badge } from "@/components/ui/Badge";
 import { getCmsImageUrl } from "@/lib/cms/image";
 import type { CaseStudy } from "@/lib/cms/types";
@@ -29,9 +30,11 @@ export function ProjectCard({ caseStudy }: ProjectCardProps) {
               src={coverImageUrl}
               alt={caseStudy.coverImage?.alt ?? caseStudy.title}
               fill
-              sizes="(min-width: 960px) 45vw, 90vw"
-              className="object-cover"
+              sizes="(min-width: 1152px) 526px, (min-width: 640px) 46vw, 94vw"
+              className="bg-white object-contain"
             />
+          ) : caseStudy.slug.current === "eclipse" ? (
+            <EclipseCover />
           ) : (
             <div
               className="flex h-full w-full items-center justify-center p-6 text-center font-display text-2xl text-sakura-ink"
@@ -48,9 +51,9 @@ export function ProjectCard({ caseStudy }: ProjectCardProps) {
         </div>
 
         <div className="flex shrink-0 flex-1 flex-col pt-5">
-          <h3 className="line-clamp-2 font-display text-lg font-semibold text-[var(--text-primary)]">
+          <h2 className="wrap-anywhere text-[var(--text-primary)]">
             {caseStudy.title}
-          </h3>
+          </h2>
           <p className="mt-2 text-sm font-semibold text-sakura-ink">
             {client ? `Client · ${client}` : [serviceLabel, isOriginalIp && "Original IP"].filter(Boolean).join(" · ")}
           </p>

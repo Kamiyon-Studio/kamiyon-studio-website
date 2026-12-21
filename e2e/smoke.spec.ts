@@ -29,22 +29,35 @@ test("renders a project linked from the portfolio", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-for (const route of staticRoutes) {
+for (const route of [...staticRoutes, ...dynamicRoutes]) {
   test(`renders ${route} without error`, async ({ page }) => {
     const response = await page.goto(route);
 
     expect(response?.status()).toBeLessThan(400);
     await expect(page.locator("main")).toBeVisible();
     await expect(page).not.toHaveTitle("");
-  });
-}
-
-for (const route of dynamicRoutes) {
-  test(`renders ${route} without error`, async ({ page }) => {
-    const response = await page.goto(route);
-
-    expect(response?.status()).toBeLessThan(400);
-    await expect(page.locator("main")).toBeVisible();
+    const wrongTargets = await page.locator("a[href]").evaluateAll(links =>
+      (links as HTMLAnchorElement[]).filter(link => {
+        const external = /^https?:$/.test(link.protocol) && link.origin !== location.origin;
+        return external
+          ? link.target !== "_blank" || !link.relList.contains("noopener") || !link.relList.contains("noreferrer")
+          : link.target === "_blank";
+      }).map(link => link.href),
+    );
+    expect(wrongTargets).toEqual([]);
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer.getByRole("link", { name: "Privacy" })).toBeInViewport();
+    if (route !== "/") {
+      // The old fixed background was visible over the footer but passed click checks.
+      const backdrop = page.locator(".garden-breeze");
+      const bottom = await backdrop.evaluate(el => el.getBoundingClientRect().bottom);
+      expect(bottom).toBeLessThanOrEqual(await footer.evaluate(el => el.getBoundingClientRect().top));
+      const looping = await page.evaluate(() =>
+        document.getAnimations().filter(animation => animation.effect?.getTiming().iterations === Infinity).length,
+      );
+      expect(looping).toBe(0);
+    }
   });
 }
 
@@ -95,11 +108,13 @@ test("About page renders the illustrated hero, story, timeline, and team", async
 
   await page.locator("#team").scrollIntoViewIfNeeded();
   await expect(page.locator("#team")).toBeVisible();
-  await expect(page.getByTestId("focus-rail")).toBeVisible();
+  const marquee = page.getByTestId("team-marquee");
+  await expect(marquee).toBeVisible();
+  await expect(marquee.locator('button[aria-haspopup="dialog"]').first()).toHaveAccessibleName(/\S/);
   await expect(
     page.getByRole("heading", { level: 2, name: /meet the team/i }),
   ).toBeVisible();
-  await expect(page.getByTestId("focus-rail-modal")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("About page layout holds at mobile width", async ({ page }) => {
@@ -168,7 +183,7 @@ test("Services nav dropdown lists CMS children; Portfolio is a standalone link",
   ).toHaveCount(0);
 });
 
-test("five canonical service detail pages render", async ({ page }) => {
+test("five canonical service pages show a single capabilities row followed by a sample gallery", async ({ page }) => {
   for (const slug of [
     "game-development",
     "product-development",
@@ -178,7 +193,18 @@ test("five canonical service detail pages render", async ({ page }) => {
   ]) {
     const response = await page.goto(`/services/${slug}`);
     expect(response?.status()).toBeLessThan(400);
-    await expect(page.locator("main")).toBeVisible();
+    const service = page.locator("main .studio-service");
+    await expect(service.getByRole("heading", { name: /how we work/i })).toBeVisible();
+    const capabilities = service.getByRole("list", { name: "Capabilities" });
+    const rows = await capabilities.getByRole("listitem").evaluateAll(items =>
+      new Set(items.map(item => item.getBoundingClientRect().top)).size,
+    );
+    expect(rows, slug).toBe(1);
+    const gallery = service.getByRole("region", { name: /sample games/i });
+    await expect(gallery.getByRole("button")).toHaveCount(6);
+    expect(await gallery.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(
+      await capabilities.evaluate(el => el.getBoundingClientRect().bottom),
+    );
   }
 });
 

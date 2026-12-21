@@ -32,6 +32,27 @@ export function Flowers({ blooms }: { blooms: Bloom[] }) {
   );
 }
 
+export function GardenHills() {
+  return (
+    <svg className={styles.hills} viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden>
+      <path fill="#f9a0bd" opacity=".56" d="M0 36Q188 53 303 158Q584 63 856 138T1440 29V230H0Z" />
+      <path fill="#ff9ec3" d="M0 93Q234 87 500 207Q819 69 1071 124Q1242 68 1440 145V230H0Z" />
+      <path fill="#f57ca5" d="M0 132Q187 30 409 190Q647 91 873 202Q1270 23 1440 84V230H0Z" />
+      <path fill="#ffbacc" d="M0 107Q134 70 420 198Q720 114 1060 177Q1307 70 1440 121V230H0Z" />
+      <path fill="var(--bg-primary)" d="M0 162Q193 111 430 185Q669 155 902 186Q1244 113 1440 161V230H0Z" />
+      <g>
+        <Flowers blooms={[
+          [26, 144, 24, "#fff5fb"], [91, 162, 17, "#ffdee9"], [157, 153, 17, "#ff789e"],
+          [207, 144, 13, "#fff5fb"], [286, 171, 24, "#ffdee9"], [382, 162, 17, "#ff789e"],
+          [686, 144, 13, "#fff5fb"], [810, 144, 17, "#ffdee9"], [1086, 171, 24, "#ff789e"],
+          [1205, 144, 13, "#fff5fb"], [1254, 153, 17, "#ffdee9"], [1317, 144, 17, "#ff789e"],
+          [1404, 144, 24, "#fff5fb"],
+        ]} />
+      </g>
+    </svg>
+  );
+}
+
 function Branch() {
   return (
     <svg className={styles.branch} viewBox="0 0 400 290">

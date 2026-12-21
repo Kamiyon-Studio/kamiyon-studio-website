@@ -129,7 +129,7 @@ export function Timeline({
       ref={rootRef}
       id={id}
       className={cn(
-        "timeline-section bg-[var(--bg-primary)]/85 py-16 text-[var(--text-primary)] md:py-24",
+        "timeline-section py-16 text-[var(--text-primary)] md:py-24",
         className,
       )}
       aria-labelledby={`${id}-heading`}
@@ -160,18 +160,13 @@ export function Timeline({
           <>
             <nav
               aria-label="Timeline years"
-              className="mt-8 flex flex-wrap justify-center gap-2 xl:hidden"
+              className="timeline-years mt-8 flex flex-wrap justify-center gap-2 xl:hidden"
               data-testid="timeline-year-chips"
             >
               {rail.map((item) => (
                 <button
                   key={item.year}
                   type="button"
-                  className={cn(
-                    "min-h-11 rounded-md border border-[var(--border-default)] px-3 font-display text-sm font-semibold tracking-wide text-[var(--text-secondary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]",
-                    item.year === activeYear &&
-                      "border-[var(--color-sakura)] text-[var(--text-primary)] underline decoration-[var(--color-sakura)] underline-offset-4",
-                  )}
                   aria-current={item.year === activeYear ? "true" : undefined}
                   onClick={() => onYearSelect(item)}
                 >
@@ -183,12 +178,12 @@ export function Timeline({
             <div className="relative mt-10 grid grid-cols-1 gap-10 xl:mt-16 xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-14 lg:mt-14">
               <div ref={trackRef} data-timeline-track className="relative min-w-0">
                 <div
-                  className="pointer-events-none absolute top-0 bottom-0 left-4 w-px bg-[var(--border-default)] md:left-1/2 md:-translate-x-1/2"
+                  className="timeline-spine pointer-events-none absolute inset-y-0 left-4 -translate-x-1/2 md:left-1/2"
                   aria-hidden="true"
                 >
                   <div
                     data-timeline-progress
-                    className="h-full w-full origin-top scale-y-0 bg-[var(--color-sakura)]"
+                    className="h-full w-full origin-top bg-[var(--color-sakura)]"
                   />
                 </div>
 

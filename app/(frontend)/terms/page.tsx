@@ -13,10 +13,10 @@ export default function TermsPage() {
   return (
     <section className="pb-16 md:pb-24">
       <Container>
-        <article className="studio-notice mx-auto max-w-2xl space-y-6 text-[var(--text-secondary)]">
+        <article className="studio-notice mx-auto max-w-2xl space-y-5 text-[var(--text-secondary)] [&_a]:text-sakura-ink [&_a]:underline-offset-4">
           <header className="studio-page-intro">
-            <h1 className="studio-page-title">Website terms</h1>
-            <p className="mt-4 text-sm">Updated 14 December 2026</p>
+            <h1 className="studio-page-title">Website <span className="hand">terms</span></h1>
+            <p className="mt-4 text-sm font-semibold">Updated <time dateTime="2026-12-14">14 December 2026</time></p>
           </header>
           <p>These terms cover the Kamiyon Studio website. Individual games, downloads and client projects may have separate terms.</p>
           <h2 className="font-display text-2xl font-semibold">Sharing our work</h2>

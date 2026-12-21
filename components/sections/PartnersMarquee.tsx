@@ -21,6 +21,17 @@ type PartnersMarqueeProps = {
 const PARTNER_LOGO_IMAGE_CLASS =
   "h-8 w-auto max-w-[6rem] md:h-9 md:max-w-[7rem]";
 
+// Match only the two current light-on-dark uploads. A new CMS upload takes precedence.
+function logoOnIvory(src: PartnerPlaceholder["logoUrl"]) {
+  if (src?.endsWith("/d5782ac9-8a35-4c47-a74c-46a4079dc6fa-devcon-laguna-white.png")) {
+    return "/assets/partners/devcon-laguna-black.png";
+  }
+  if (src?.endsWith("/55df50c8-0bdc-4786-af50-1789c1195584-avax-t1-logo.png")) {
+    return "/assets/partners/avalanche-team1-ph-red.png";
+  }
+  return src;
+}
+
 export function PartnersMarquee({
   eyebrow,
   partners = PARTNER_PLACEHOLDERS,
@@ -32,7 +43,7 @@ export function PartnersMarquee({
   const sectionLabel = eyebrow ?? "Partner logos";
   const logos = partners.map((partner) => ({
     id: partner.id,
-    src: partner.logoUrl,
+    src: isBand ? partner.logoUrl : logoOnIvory(partner.logoUrl),
     alt: partner.logoAlt?.trim() || partner.label,
     label: partner.label,
   }));

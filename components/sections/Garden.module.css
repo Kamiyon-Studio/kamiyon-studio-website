@@ -1,7 +1,7 @@
 .garden {
   padding-top: 86px;
   color: var(--text-primary);
-  background: linear-gradient(151deg, #fff1f4 8%, #ffdce8 45%, #ffb4cd);
+  background: var(--studio-confetti), linear-gradient(151deg, #fff1f4 8%, #ffdce8 45%, #ffb4cd);
   overflow: clip;
 }
 

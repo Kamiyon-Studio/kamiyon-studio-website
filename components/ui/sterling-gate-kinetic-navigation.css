@@ -11,13 +11,40 @@
 .sterling-gate .site-header-wrapper {
   position: relative;
   z-index: 1;
+  background: #fff9f3;
+  box-shadow: 0 2px #ffc3d1;
   transition: background .22s, box-shadow .22s;
+}
+.sterling-gate .site-header-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -8px;
+  height: 9px;
+  background: radial-gradient(ellipse 17px 9px at 50% 0, #fff9f3 84%, #ffbed2 87% 97%, transparent) repeat-x 50% 0 / 32px 100%;
+  pointer-events: none;
 }
 .sterling-gate[data-scrolled=true] .site-header-wrapper,
 .sterling-gate[role=dialog] .site-header-wrapper {
-  background: #fff3f7;
-  box-shadow: 0 1px 0 #9e3e6018;
+  box-shadow: 0 4px #ffc7d9, 0 7px 10px #78305112;
 }
+.sterling-gate:is([data-scrolled=true], [role=dialog]) .site-header-wrapper::before {
+  height: 2px;
+  bottom: 0;
+  background: repeating-linear-gradient(90deg, #f395ad 0 7px, transparent 7px 13px);
+}
+@supports (animation-timeline: scroll(root)) {
+  .sterling-gate[data-scrolled=true] .site-header-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 4px;
+    background: #dc306d;
+    transform-origin: left;
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .sterling-gate :focus-visible {
   outline: 3px solid var(--color-sakura);
@@ -55,28 +82,51 @@
 .sterling-gate .nav-logo-row:hover img { rotate: -15deg; }
 
 .sterling-gate .studio-links { gap: clamp(1.1rem, 2.5vw, 3.2rem); }
-.sterling-gate .studio-links a { padding-block: 12px; }
-.sterling-gate .studio-links a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--color-sakura);
-  text-underline-offset: .3em;
+.sterling-gate .studio-links a {
+  position: relative;
+  isolation: isolate;
+  padding-block: 12px;
+  font-weight: 750;
+}
+.sterling-gate .studio-links a::before {
+  content: "";
+  position: absolute;
+  inset: auto -.4em .78em;
+  height: .7em;
+  z-index: -1;
+  rotate: -2deg;
+  clip-path: polygon(1% 15%,100% 0,96% 40%,100% 88%,0 100%,4% 56%);
+  background: #ffb7d3;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale .18s ease;
+}
+.sterling-gate .studio-links a:is([aria-current],:hover,:focus-visible)::before { scale: 1; }
+.sterling-gate .studio-links a[aria-current]::after {
+  content: "";
+  position: absolute;
+  right: -.75em;
+  top: .4em;
+  width: .7em;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0,65% 34%,100% 50%,65% 66%,50% 100%,35% 66%,0 50%,35% 34%);
+  background: #df145a;
 }
 
-.sterling-gate .nav-row__right { gap: .8rem; margin-right: -10px; }
+.sterling-gate .nav-row__right { gap: .9rem; }
 .sterling-gate :is(.studio-contact-link, .menu-cta) {
-  background: var(--text-primary);
-  color: white;
-  border-radius: 50px;
-  padding: 0 1.4em;
+  background: #ff98bc;
+  color: var(--text-primary);
+  border-radius: 1rem;
+  padding: 0 1.1em;
   gap: .6em;
   min-height: 45px;
-  font-weight: 750;
+  font-weight: 800;
   white-space: nowrap;
   transition: translate .18s, background .18s;
 }
 .sterling-gate :is(.studio-contact-link, .menu-cta):hover {
-  translate: 0 -2px;
-  background: var(--color-sakura-ink);
+  background: #ffbad0;
 }
 
 .sterling-gate .nav-close-btn,
@@ -85,19 +135,18 @@
   place-items: center;
   height: 44px;
   width: 44px;
-  border: none;
-  border-radius: 50%;
+  border-radius: .95rem;
   cursor: pointer;
-  background: transparent;
+  background: #fff1ca;
 }
 .sterling-gate :is(.nav-close-btn, .menu-dropdown-toggle):hover {
   color: var(--color-sakura-ink);
   background: #ffd9e5;
 }
-.sterling-gate .nav-hamburger { display: grid; gap: 5px; }
+.sterling-gate .nav-hamburger { display: grid; gap: 4px; }
 .sterling-gate .nav-hamburger-line {
-  width: 22px;
-  height: 2px;
+  width: 20px;
+  height: 3px;
   background: currentColor;
   border-radius: 8px;
   transition: transform .28s, opacity .2s;
@@ -122,7 +171,8 @@
   overscroll-behavior: contain;
   width: min(100%, 36rem);
   padding: 2rem clamp(24px, 5vw, 76px) max(2.5rem, env(safe-area-inset-bottom));
-  background: radial-gradient(ellipse at right bottom, #ffb7d4, transparent 80%), #fff3f7;
+  background: var(--studio-confetti), linear-gradient(160deg, #fff3f7, #ffd3e2);
+  border-left: 2px solid var(--text-primary);
 }
 
 .sterling-gate .menu-blossoms {
@@ -131,10 +181,10 @@
   top: 0;
   right: 0;
   width: 33%;
-  transform-origin: top right;
-  animation: menu-sway 4s ease-in-out alternate infinite;
 }
-@keyframes menu-sway { to { rotate: -6deg; } }
+.sterling-gate .menu-blossoms use { animation: none; }
+.sterling-gate .menu-list > li + li { border-top: 2px dashed #c43e713d; }
+.sterling-gate .nav-link[aria-current] { color: var(--color-sakura-ink); }
 .sterling-gate .menu-list { position: relative; width: 100%; margin-top: auto; }
 .sterling-gate .menu-item-row { gap: 16px; }
 .sterling-gate .nav-link {
@@ -150,7 +200,7 @@
   translate: .15em;
   color: var(--color-sakura-ink);
 }
-.sterling-gate .menu-dropdown-toggle { border: 1px solid #ac416758; }
+.sterling-gate .menu-dropdown-toggle { border: 2px solid var(--text-primary); box-shadow: 0 2px var(--text-primary); }
 .sterling-gate .menu-dropdown-toggle[aria-expanded=true] svg { rotate: 180deg; }
 .sterling-gate .menu-sublist {
   margin: .5rem 0;
@@ -185,10 +235,10 @@
 @media (max-width: 490px) {
   .sterling-gate .nav-row { gap: 4px; }
   .sterling-gate .nav-logo-row { gap: .35em; font-size: clamp(14px, 4.1vw, 19px); }
-  .sterling-gate .nav-row__right { gap: 4px; }
+  .sterling-gate .nav-row__right { gap: .6rem; }
   .sterling-gate .studio-contact-link {
     font-size: clamp(12px, 3.25vw, 14px);
-    min-height: 40px;
+    min-height: 44px;
     padding-inline: .9em;
     gap: 3px;
   }
@@ -199,5 +249,9 @@
 }
 @media (max-width: 389px) {
   .sterling-gate .nav-logo-row span { white-space: normal; max-width: 5em; }
-  .sterling-gate .nav-row__right { gap: 0; }
+  .sterling-gate .nav-row__right { gap: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sterling-gate .site-header-wrapper::after { display: none; }
+  .sterling-gate .studio-links a::before { transition: none; }
 }

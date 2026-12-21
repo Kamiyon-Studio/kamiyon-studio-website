@@ -3,10 +3,7 @@ import type { ContactChannel, SocialLink } from "@/lib/cms/types";
 /** Public Cloudflare Email Routing alias confirmed by the studio. */
 export const PUBLIC_EMAIL = "contact@kamiyonstudio.com";
 
-/**
- * Chrome / “Get in touch” primary CTA (ADR-010).
- * Remains the Google Form after T8 — Resend form is an additional `/contact` path.
- */
+/** Shared inquiry destination for Contact, service briefs and “Get in touch”. */
 export const INTERIM_CONTACT_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSeIefAWJu5FP9pwljLFz1wSUxU2ybR3--GdylUYUBsGHH0yaw/viewform";
 

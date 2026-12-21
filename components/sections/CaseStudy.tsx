@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { PortableText } from "@/components/ui/PortableText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -10,11 +12,11 @@ import type {
   PortfolioTechnicalDevelopment,
 } from "@/lib/cms/types";
 import {
-  getPortfolioCardDescription,
   hasGameplay,
   hasPortableText,
   hasTechnicalDevelopment,
 } from "@/lib/portfolio/case-study";
+import { EclipseCover } from "./GameChapters";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectSidebar } from "./ProjectSidebar";
 
@@ -137,7 +139,8 @@ type CaseStudyProps = {
 
 export function CaseStudy({ caseStudy }: CaseStudyProps) {
   const coverImageUrl = getCmsImageUrl(caseStudy.coverImage);
-  const description = getPortfolioCardDescription(caseStudy);
+  const hasCover = Boolean(coverImageUrl) || caseStudy.slug.current === "eclipse";
+  const description = caseStudy.shortDescription.trim();
   const showGameplay = hasGameplay(caseStudy.gameplay);
   const showTechnical = hasTechnicalDevelopment(caseStudy.technicalDevelopment);
   const showNarrative = hasPortableText(caseStudy.narrative);
@@ -150,43 +153,49 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
   const otherLinks = caseStudy.externalLinks.filter((link) => link !== store);
 
   return (
-    <>
-      <Container className="studio-case pb-16 md:pb-24">
-        <header className="studio-page-intro">
-          {caseStudy.isPlaceholder ? (
-            <Badge variant="placeholder" className="mb-4">
-              Placeholder case study
-            </Badge>
-          ) : null}
-          <h1 className="studio-page-title">
-            {caseStudy.title}
-          </h1>
-          {caseStudy.positioning ? (
-            <p className="mt-3 text-lg text-[var(--text-primary)]">{caseStudy.positioning}</p>
-          ) : null}
-          {description ? (
-            <p className="studio-lead mt-6">
-              {description}
-            </p>
-          ) : null}
-          {store ? (
-            <Button href={store.url} className="mt-6">{store.label}</Button>
-          ) : null}
-        </header>
-        {coverImageUrl ? (
-          <div className="studio-photo relative mt-10 mb-14 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)]">
-            <Image
-              src={coverImageUrl}
-              alt={caseStudy.coverImage?.alt ?? caseStudy.title}
-              fill
-              preload
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover"
-            />
+    <article className="studio-case">
+      <header className="studio-page-intro">
+        <div className={hasCover ? "studio-wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-14 lg:text-left" : "studio-wrap"}>
+          <div>
+            {caseStudy.isPlaceholder ? (
+              <Badge variant="placeholder" className="mb-4">
+                Placeholder case study
+              </Badge>
+            ) : null}
+            <h1 className="studio-page-title">{caseStudy.title}</h1>
+            {caseStudy.positioning ? (
+              <p className="studio-lead mt-4">{caseStudy.positioning}</p>
+            ) : null}
+            {store ? (
+              <Button href={store.url} className="mt-6">{store.label}</Button>
+            ) : null}
           </div>
-        ) : null}
-        <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
+          {hasCover ? (
+            <div className="studio-photo relative mx-auto mb-4 aspect-video w-full max-w-xl overflow-hidden rounded-2xl lg:rotate-2">
+              {coverImageUrl ? (
+                <Image
+                  src={coverImageUrl}
+                  alt={caseStudy.coverImage?.alt ?? caseStudy.title}
+                  fill
+                  preload
+                  sizes="(max-width: 640px) 90vw, 576px"
+                  className="bg-white object-contain"
+                />
+              ) : (
+                <EclipseCover />
+              )}
+            </div>
+          ) : null}
+        </div>
+      </header>
+      <div className="studio-shelf pt-10 pb-16 md:pt-16 md:pb-24">
+        <Container className="grid items-start gap-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
           <div className="min-w-0 space-y-10 wrap-anywhere">
+            {description && description !== caseStudy.challenge && description !== caseStudy.positioning ? (
+              <p className="studio-lead border-b-2 border-dashed border-[var(--border-default)] pb-8">
+                {description}
+              </p>
+            ) : null}
             <ProseSection heading="Challenge" body={caseStudy.challenge} />
             <ProseSection heading="Solution" body={caseStudy.solution} />
             {showCreative ? (
@@ -263,7 +272,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                         <a
                           href={entry.url}
                           className="text-sakura-ink underline-offset-2 hover:underline"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           target="_blank"
                         >
                           {entry.url}
@@ -285,7 +294,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                       <a
                         href={video.url}
                         className="text-sakura-ink underline-offset-2 hover:underline"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         target="_blank"
                       >
                         {video.title || video.url}
@@ -306,7 +315,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                       <a
                         href={link.url}
                         className="text-sakura-ink underline-offset-2 hover:underline"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         target="_blank"
                       >
                         {link.label}
@@ -330,8 +339,11 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
           </div>
 
           <ProjectSidebar caseStudy={caseStudy} />
-        </div>
-      </Container>
-    </>
+          <Link href="/portfolio" className="studio-link lg:col-span-2">
+            <ArrowLeft aria-hidden size={18} /> All projects
+          </Link>
+        </Container>
+      </div>
+    </article>
   );
 }

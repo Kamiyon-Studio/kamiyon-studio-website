@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Brush, Gamepad2, Megaphone, PanelsTopLeft, Sparkle, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Blossoms, Flowers } from "@/components/sections/Blossoms";
 import { GameChapters } from "@/components/sections/GameChapters";
 import { HeroBrand } from "@/components/sections/HeroBrand";
 import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
 import { RecognitionAwards } from "@/components/sections/RecognitionAwards";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import {
   awardsFallback,
   homePageFallback,
@@ -91,14 +92,6 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const serviceIcons: Record<string, typeof Gamepad2> = {
-  "game-development": Gamepad2,
-  "product-development": PanelsTopLeft,
-  "ui-design": Brush,
-  branding: Megaphone,
-  "community-events": Users,
-};
-
 function Gamepad() {
   return (
     <svg className="studio-pad" aria-hidden viewBox="0 0 320 190">
@@ -148,18 +141,15 @@ export default async function Home() {
               </div>
             </div>
             <ul>
-              {[...services].sort((a,b) => a.order - b.order).map(service => {
-                const Icon = serviceIcons[service.slug.current] ?? Sparkle;
-                return (
-                  <li key={service.slug.current}>
-                    <Link href={`/services/${service.slug.current}`}>
-                      <span><Icon aria-hidden /></span>
-                      {service.title}
-                      <ArrowUpRight aria-hidden />
-                    </Link>
-                  </li>
-                );
-              })}
+              {[...services].sort((a,b) => a.order - b.order).map(service => (
+                <li key={service.slug.current}>
+                  <Link href={`/services/${service.slug.current}`}>
+                    <ServiceIcon slug={service.slug.current} />
+                    {service.title}
+                    <ArrowUpRight aria-hidden />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

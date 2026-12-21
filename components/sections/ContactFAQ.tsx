@@ -27,7 +27,7 @@ export function ContactFAQ({ faq }: ContactFAQProps) {
     <section id="faq" className="py-16 md:py-24">
       <Container className="mx-auto max-w-[720px]">
         <h2 className="text-center font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">
-          Frequently asked questions
+          Frequently asked <span className="hand">questions</span>
         </h2>
         <div className="mt-8">
           <InteractiveAccordion items={toAccordionItems(faq)} />

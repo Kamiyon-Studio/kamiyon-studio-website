@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import type { Service } from "@/lib/cms/types";
 import { cn } from "@/lib/utils";
 import "./ServiceCard.css";
@@ -15,13 +16,16 @@ export function ServiceCard({ service, className }: ServiceCardProps) {
   return (
     <Link
       href={`/services/${service.slug.current}`}
-      className={cn("service-banner group", className)}
+      className={cn("service-banner", className)}
     >
       <div>
         {service.isPlaceholder && process.env.NODE_ENV !== "production" ? (
           <Badge variant="placeholder" className="mb-3">Placeholder</Badge>
         ) : null}
-        <h2 className="service-banner__title">{service.title}</h2>
+        <h2 className="service-banner__title">
+          <ServiceIcon slug={service.slug.current} />
+          {service.title}
+        </h2>
       </div>
       <div className="service-banner__copy">
         {description ? <p className="service-banner__description">{description}</p> : null}

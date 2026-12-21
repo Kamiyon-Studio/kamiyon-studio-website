@@ -5,10 +5,12 @@ import Link from "next/link";
 
 import { ServicesHero } from "@/components/sections/ServicesHero";
 import { ServicesListing } from "@/components/sections/ServicesListing";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { demoPortfolio, resolveWithFallback, servicesFallback } from "@/lib/cms/fallbacks";
 import { getCmsImageUrl } from "@/lib/cms/image";
 import { getPortfolioItems, getServices } from "@/lib/cms/queries";
+import { INTERIM_CONTACT_FORM_URL } from "@/lib/contact/channels";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getServicePresentation } from "./service-content";
 
@@ -33,7 +35,7 @@ export default async function ServicesPage() {
       <ServicesListing services={services.map(getServicePresentation)} />
       <section id="process" aria-labelledby="process-heading" className="studio-band">
         <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div className={commission ? "mx-auto grid max-w-[68rem] items-center gap-12 lg:grid-cols-2 lg:gap-16" : "mx-auto max-w-2xl"}>
             <div>
               <h2 id="process-heading" className="text-4xl font-semibold md:text-5xl">
                 How we work <span className="hand">together</span>
@@ -53,9 +55,9 @@ export default async function ServicesPage() {
                   the work with you, hand over the agreed files and plan any ongoing support.
                 </li>
               </ol>
-              <Link className="studio-link" href="/contact#form">
+              <Button href={INTERIM_CONTACT_FORM_URL}>
                 Send a brief <ArrowUpRight aria-hidden size={18} />
-              </Link>
+              </Button>
             </div>
             {commission && (
               <figure>

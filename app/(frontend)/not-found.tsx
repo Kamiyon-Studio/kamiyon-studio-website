@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PageOpeningHero } from "@/components/sections/PageOpeningHero";
 import { Button } from "@/components/ui/Button";
-import { SameRouteLink } from "@/components/ui/SameRouteLink";
-import { CONTACT_CTA } from "@/lib/config/navigation";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -13,16 +13,16 @@ export default function NotFound() {
   return (
     <PageOpeningHero
       id="not-found"
-      title="Page not found"
+      title={<>Page not <span className="hand">found</span></>}
       ariaLabel="Missing page"
       illustration="controller"
-      description="The page you are looking for may have moved or does not exist yet. Let’s get you back on track."
+      description="This link may be out of date. Head back home or let us know what you were looking for."
     >
       <div className="studio-actions">
         <Button href="/">Back to home</Button>
-        <SameRouteLink href={CONTACT_CTA.href} className="studio-link">
-          {CONTACT_CTA.label}
-        </SameRouteLink>
+        <Link href="/contact" className="studio-link">
+          Contact us <ArrowUpRight aria-hidden size={18} />
+        </Link>
       </div>
     </PageOpeningHero>
   );

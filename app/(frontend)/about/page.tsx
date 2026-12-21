@@ -104,7 +104,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <AboutHero aboutPage={aboutPage} />
+      <AboutHero aboutPage={aboutPage} hasTeam={teamMembers.length > 0} />
       <OurStory storySections={storySections} />
       <StoryTimeline
         heading={timelineHeading}

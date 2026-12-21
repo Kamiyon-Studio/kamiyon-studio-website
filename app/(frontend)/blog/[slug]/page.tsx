@@ -1,6 +1,7 @@
 import { serializeJsonLd } from "@/lib/seo/serialize-jsonld";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
@@ -88,30 +89,28 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
       <article className="studio-post pb-16 md:pb-24">
         <Container>
-          <div className="mx-auto max-w-[72ch]">
-            <header className="studio-page-intro">
-              <h1 className="studio-page-title">{post.title}</h1>
+          <header className="studio-page-intro">
+            <h1 className="studio-page-title">{post.title}</h1>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm font-semibold text-[var(--text-secondary)]">
+              {post.authors.length > 0 ? (
+                <span>{post.authors.map((author) => author.name).filter(Boolean).join(", ")}</span>
+              ) : null}
               {dateLabel ? (
-                <time
-                  dateTime={post.publishedAt}
-                  className="mt-6 block text-sm text-[var(--text-muted)]"
-                >
+                <time dateTime={post.publishedAt} className="text-sakura-ink">
                   {dateLabel}
                 </time>
               ) : null}
-
-              {post.authors.length > 0 ? (
-                <p className="mt-3 text-sm text-[var(--text-secondary)]">
-                  {post.authors.map((author) => author.name).filter(Boolean).join(", ")}
-                </p>
-              ) : null}
-            </header>
-            <div className="mt-10">
-              <PortableText blocks={post.body} />
             </div>
-            <nav aria-label="More from the studio" className="mt-12 flex flex-wrap gap-x-8 border-t border-[var(--border-default)] pt-4 text-sakura-ink">
-              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/blog">All studio news</Link>
-              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/portfolio">Explore our projects</Link>
+          </header>
+          <div className="mx-auto max-w-2xl wrap-anywhere">
+            <PortableText blocks={post.body} />
+            <nav aria-label="More from the studio" className="mt-12 flex flex-wrap justify-between gap-x-8 border-t-2 border-dashed border-[var(--border-default)] pt-4">
+              <Link className="studio-link" href="/blog">
+                <ArrowLeft aria-hidden size={18} /> All studio news
+              </Link>
+              <Link className="studio-link" href="/portfolio">
+                Explore our projects <ArrowUpRight aria-hidden size={18} />
+              </Link>
             </nav>
           </div>
         </Container>

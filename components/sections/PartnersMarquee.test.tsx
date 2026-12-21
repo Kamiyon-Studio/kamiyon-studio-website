@@ -53,6 +53,22 @@ describe("PartnersMarquee", () => {
     expect(screen.queryByText("Acme")).not.toBeInTheDocument();
   });
 
+  it("uses light-surface artwork only for the original white uploads and honors replacements", () => {
+    const base = "https://media-staging.kamiyonstudio.com/uploads/2026/07/";
+    const partners = [
+      { id: "devcon", label: "DEVCON Laguna", logoUrl: base + "d5782ac9-8a35-4c47-a74c-46a4079dc6fa-devcon-laguna-white.png" },
+      { id: "avax", label: "Avalanche team1 Philippines", logoUrl: base + "55df50c8-0bdc-4786-af50-1789c1195584-avax-t1-logo.png" },
+    ];
+    const { rerender } = render(<PartnersMarquee partners={partners} />);
+    const sources = () => screen.getAllByRole("img").map(img => decodeURIComponent(img.getAttribute("src")!));
+    expect(sources()).toEqual([
+      expect.stringContaining("/assets/partners/devcon-laguna-black.png"),
+      expect.stringContaining("/assets/partners/avalanche-team1-ph-red.png"),
+    ]);
+    rerender(<PartnersMarquee partners={[{ ...partners[0], logoUrl: base + "new-devcon-laguna-white.png" }]} />);
+    expect(sources()[0]).toContain(base + "new-devcon-laguna-white.png");
+  });
+
   it("renders an optional Trusted by heading when provided", () => {
     render(<PartnersMarquee eyebrow="Trusted by" />);
 

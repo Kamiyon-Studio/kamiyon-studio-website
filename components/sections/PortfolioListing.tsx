@@ -44,36 +44,32 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
           <Gamepad2 aria-hidden size={19} /> Find a game to play
         </Link>
       </PageOpeningHero>
-      <section className="studio-shelf pt-4 pb-16 md:pb-24">
-        <Container>
+      <section className="studio-shelf pb-16 md:pb-24" aria-label="Case studies">
+        <Container className="space-y-10">
           {availableServices.length > 1 ? (
-            <div className="mt-8">
-              <ServiceFilter
-                services={availableServices}
-                activeService={activeService}
-                onSelect={setActiveService}
-              />
-            </div>
+            <ServiceFilter
+              services={availableServices}
+              activeService={activeService}
+              onSelect={setActiveService}
+            />
           ) : null}
 
           {filteredCaseStudies.length > 0 ? (
-            <div className="mt-10 grid gap-x-9 gap-y-14 sm:grid-cols-2">
+            <div className="grid gap-x-9 gap-y-12 sm:grid-cols-2">
               {filteredCaseStudies.map((caseStudy) => (
                 <ProjectCard key={caseStudy.slug.current} caseStudy={caseStudy} />
               ))}
             </div>
           ) : (
-            <div className="mt-10">
-              <EmptyState
-                message={
-                  caseStudies.length > 0
-                    ? "No projects match this filter yet."
-                    : "Projects coming soon."
-                }
-                backHref="/"
-                backLabel="Back to home"
-              />
-            </div>
+            <EmptyState
+              message={
+                caseStudies.length > 0
+                  ? "No projects match this filter yet."
+                  : "Projects coming soon."
+              }
+              backHref="/"
+              backLabel="Back to home"
+            />
           )}
         </Container>
       </section>

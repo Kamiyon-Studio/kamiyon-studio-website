@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
+import { servicesFallback } from "@/lib/cms/fallbacks/services";
 import type { Service } from "@/lib/cms/types";
 import { ServiceDetail } from "./ServiceDetail";
 
@@ -29,23 +31,92 @@ const baseService: Service = {
 };
 
 describe("ServiceDetail", () => {
-  it("links to a published relevant project and falls back to the portfolio", () => {
-    const project = { title: "Latest", slug: { current: "latest" } };
-    const { rerender } = render(<ServiceDetail service={baseService} project={project} />);
-    expect(screen.getByRole("link", { name: /Read the Latest case study/ })).toHaveAttribute("href", "/portfolio/latest");
-    rerender(<ServiceDetail service={baseService} />);
-    expect(screen.getByRole("link", { name: "Browse the portfolio" })).toHaveAttribute("href", "/portfolio");
+  it.each(servicesFallback)("shows all $title capabilities before the six sample games", (service) => {
+    render(<ServiceDetail service={service} />);
+    const list = screen.getByRole("list", { name: "Capabilities" });
+    const games = screen.getByRole("region", { name: "Sample games" });
+    expect(within(list).getAllByRole("listitem").map((item) => item.textContent)).toEqual(service.capabilities);
+    expect(list.compareDocumentPosition(games)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(within(games).getAllByRole("button")).toHaveLength(6);
+    expect(within(games).getByText(/fictional game concept/)).toBeInTheDocument();
+    expect(within(games).queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.queryByRole("complementary")).not.toBeInTheDocument();
   });
 
-  it("renders Gate 0 title, tagline, summary, body, and capabilities", () => {
+  it("keeps the service introduction brief even when a longer body is available", () => {
     render(<ServiceDetail service={baseService} />);
 
     expect(screen.getByRole("heading", { level: 1, name: baseService.title })).toBeInTheDocument();
     expect(screen.getByText(baseService.tagline)).toBeInTheDocument();
     expect(screen.getByText(baseService.summary)).toBeInTheDocument();
-    expect(screen.getByText("Body copy.")).toBeInTheDocument();
-    expect(screen.getByText("Capabilities")).toBeInTheDocument();
-    expect(screen.getByText("Full-cycle game development")).toBeInTheDocument();
+    expect(screen.queryByText("Body copy.")).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Start a project" })).toHaveAttribute("href", "/contact");
+  });
+
+  it("omits empty capabilities", () => {
+    render(<ServiceDetail service={{ ...baseService, capabilities: [] }} />);
+    expect(screen.queryByText("Capabilities")).not.toBeInTheDocument();
+  });
+
+  it("keeps details visible when moving from a sample to its text, then dismisses on exit", async () => {
+    const user = userEvent.setup();
+    render(<ServiceDetail service={baseService} />);
+    const game = screen.getByRole("button", { name: "Cloudpost" });
+    await user.hover(game);
+    const details = screen.getByRole("tooltip");
+    expect(details).toHaveTextContent("Flying adventure");
+    expect(details).toHaveTextContent(/fox courier/);
+    // user-event leaves relatedTarget empty on pointerout, even for siblings.
+    fireEvent.pointerOut(game, { pointerType: "mouse", relatedTarget: details });
+    expect(game).toHaveAttribute("aria-expanded", "true");
+    fireEvent.pointerOut(details, { pointerType: "mouse", relatedTarget: document.body });
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("supports keyboard selection and Escape while keeping focus on the same sample", async () => {
+    const user = userEvent.setup();
+    render(<ServiceDetail service={baseService} />);
+    screen.getByRole("list").focus();
+    await user.tab();
+    const first = screen.getByRole("button", { name: "Cloudpost" });
+    expect(first).toHaveFocus();
+    expect(first).toHaveAccessibleDescription(/fox courier/);
+    expect(first).toHaveAttribute("aria-expanded", "true");
+    await user.tab();
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Lunar Lullaby");
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Lunar Lullaby" })).toHaveFocus();
+  });
+
+  it("opens, switches, toggles and dismisses samples by touch", async () => {
+    const user = userEvent.setup();
+    render(<ServiceDetail service={baseService} />);
+    const [first, second] = screen.getAllByRole("button");
+    const tap = (target: HTMLElement) => user.pointer({ keys: "[TouchA]", target });
+    fireEvent.pointerEnter(first, { pointerType: "touch" });
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    await tap(first);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Cloudpost");
+    await tap(second);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Lunar Lullaby");
+    await tap(second);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+    await tap(first);
+    await tap(document.body);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
+
+  it("keeps the title and details usable if a sample image fails", async () => {
+    const user = userEvent.setup();
+    render(<ServiceDetail service={baseService} />);
+    const game = screen.getByRole("button", { name: "Cloudpost" });
+    const image = within(game).getByAltText("");
+    fireEvent.error(image);
+    expect(image).not.toBeVisible();
+    expect(within(game).getByText("Cloudpost")).toBeVisible();
+    await user.click(game);
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Cloudpost");
   });
 
   it("does not show obsolete category or outcomes chrome", () => {

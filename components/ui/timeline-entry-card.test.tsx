@@ -111,7 +111,7 @@ describe("TimelineEntryCard", () => {
     );
 
     expect(container.querySelector("article")?.className).toMatch(/md:text-right/);
-    expect(container.querySelector("article")?.className).toMatch(/timeline-zone-gutter-left/);
+    expect(container.querySelector("article")).toHaveClass("md:col-start-1");
 
     rerender(
       <ol>
@@ -120,7 +120,8 @@ describe("TimelineEntryCard", () => {
     );
 
     expect(container.querySelector("article")?.className).toMatch(/md:text-left/);
-    expect(container.querySelector("article")?.className).toMatch(/timeline-zone-gutter-right/);
+    expect(container.querySelector("article")).toHaveClass("md:col-start-2");
+    expect(screen.getByTestId("timeline-media-founded")).toHaveClass("md:col-start-1");
   });
 });
 

@@ -6,10 +6,11 @@ test("desktop shortcuts navigate after closing the burger panel", async ({ page 
   const dialog = page.getByRole("dialog", { name: "Site navigation" });
   await expect(dialog.getByRole("link", { name: "Get in touch" })).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
   const nav = page.getByRole("navigation", { name: "Primary", exact: true });
   for (const [label, path] of [["Explore games", "/games"], ["Work", "/portfolio"], ["Services", "/services"], ["Start a project", "/contact"]] as const) {
     await nav.getByRole("link", { name: label, exact: true }).click();
-    await expect(page).toHaveURL(path);
+    await page.waitForURL(path);
     await expect(page.locator("main h1")).toBeVisible();
   }
 });
@@ -74,11 +75,49 @@ test("navigation contains keyboard focus and restores the trigger", async ({
   await expect(trigger).toBeFocused();
 });
 
-test("team details keep focus inside and restore it on Escape", async ({ page }) => {
+test("team portraits hold between steps and pause while hovered", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/about", { waitUntil: "domcontentloaded" });
-  await page.locator("#team").scrollIntoViewIfNeeded();
-  const opener = page.locator('#team button[aria-haspopup="dialog"]');
-  await opener.click();
+  const strip = page.getByTestId("team-marquee");
+  await strip.scrollIntoViewIfNeeded();
+  await expect(strip.getByRole("button", { name: "Next team member" })).toBeVisible();
+  const cards = strip.locator('button[aria-haspopup="dialog"]');
+  const position = () => cards.first().evaluate(el => Math.round(el.getBoundingClientRect().x));
+  await strip.hover();
+  const held = await position();
+  // Hold longer than one full advance, then sample the next reading interval.
+  await page.waitForTimeout(2400);
+  expect(await position()).toBe(held);
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(1000);
+  expect(await position()).toBe(held);
+  await expect.poll(async () => Math.abs(await position() - held)).toBeGreaterThan(50);
+  await expect.poll(async () =>
+    Math.abs(await cards.nth(1).evaluate(el => el.getBoundingClientRect().x) - held),
+  ).toBeLessThan(1);
+});
+
+test("reduced motion keeps every portrait reachable and restores focus after a profile closes", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+  const strip = page.getByTestId("team-marquee");
+  await strip.scrollIntoViewIfNeeded();
+  expect(await strip.evaluate(el => el.getAnimations({ subtree: true })
+    .some(a => a.effect?.getTiming().iterations === Infinity))).toBe(false);
+  const cards = strip.locator('button[aria-haspopup="dialog"]');
+  await strip.getByRole("button", { name: "Next team member" }).click();
+  await expect(cards.nth(1)).toBeInViewport({ ratio: .99 });
+  await strip.getByRole("button", { name: "Previous team member" }).click();
+  await expect(cards.first()).toBeInViewport({ ratio: .99 });
+  await cards.first().focus();
+  for (const [index, card] of (await cards.all()).entries()) {
+    if (index > 0) await page.keyboard.press("Tab");
+    await expect(card).toBeFocused();
+    await expect(card).toBeInViewport({ ratio: .99 });
+  }
+  const opener = cards.last();
+  await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
   for (const key of ["Shift+Tab", "Tab", "Tab", "Tab"]) {
@@ -90,12 +129,66 @@ test("team details keep focus inside and restore it on Escape", async ({ page })
   await expect(opener).toBeFocused();
 });
 
+test("hover highlights one game, with details also available to the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/services/game-development");
+  const gallery = page.getByRole("region", { name: /sample games/i });
+  const tiles = gallery.getByRole("button");
+  const first = tiles.first();
+  const details = gallery.getByRole("tooltip");
+  await first.scrollIntoViewIfNeeded();
+  const initialWidth = await first.evaluate(el => el.getBoundingClientRect().width);
+  await first.hover();
+  await expect(details).toContainText(await first.getAttribute("aria-label") as string);
+  await expect.poll(() => first.evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(initialWidth);
+  await expect.poll(() => tiles.last().evaluate(el => Number(getComputedStyle(el, "::after").opacity))).toBe(1);
+  await page.mouse.move(0, 0);
+  await expect(details).toHaveCount(0);
+  await page.keyboard.press("Tab");
+  await first.focus();
+  await expect(first).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Tab");
+  await expect(tiles.nth(1)).toBeFocused();
+  await expect(details).toContainText(await tiles.nth(1).getAttribute("aria-label") as string);
+  await page.keyboard.press("Escape");
+  await expect(details).toHaveCount(0);
+  await expect(tiles.nth(1)).toBeFocused();
+});
+
+test.describe("service examples on a narrow phone", () => {
+  test.use({ viewport: { width: 320, height: 760 }, hasTouch: true });
+  test("capabilities scroll independently and tapping reveals a still example", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/services/community-events");
+    const row = page.getByRole("list", { name: "Capabilities" });
+    await row.getByRole("listitem").last().scrollIntoViewIfNeeded();
+    await expect(row.getByRole("listitem").last()).toBeInViewport();
+    const gallery = page.getByRole("region", { name: /sample games/i });
+    const tiles = gallery.getByRole("button");
+    const details = gallery.getByRole("tooltip");
+    for (const tile of [tiles.first(), tiles.last()]) {
+      await tile.tap();
+      await expect(tile).toHaveCSS("transform", "none");
+      await expect(details).toContainText(await tile.getAttribute("aria-label") as string);
+      await expect(details).toBeInViewport({ ratio: .99 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    }
+    await gallery.getByRole("heading").tap();
+    await expect(details).toHaveCount(0);
+  });
+});
+
 test("contact questions open and close and the footer returns to main content", async ({ page }) => {
-  await page.goto("/contact", { waitUntil: "domcontentloaded" });
+  await page.goto("/contact");
+  await page.getByRole("link", { name: "FAQ", exact: true }).click();
+  await expect(page).toHaveURL(/\/contact#faq$/);
   const questions = page.locator("#faq button[aria-expanded]");
   await expect(questions.first()).toBeVisible();
   for (const question of await questions.all()) {
-    if (await question.getAttribute("aria-expanded") === "true") await question.click();
+    if (await question.getAttribute("aria-expanded") === "true") {
+      await question.click();
+      await expect(question).toHaveAttribute("aria-expanded", "false");
+    }
     await question.click();
     await expect(question).toHaveAttribute("aria-expanded", "true");
     await question.click();

@@ -16,7 +16,7 @@ describe("ContactCard", () => {
     expect(link).not.toHaveAttribute("target");
   });
 
-  it("renders a real Facebook/LinkedIn channel as an external link with rel/target", () => {
+  it("opens a public profile in a separate tab", () => {
     render(
       <ContactCard
         channel={{ type: "facebook", label: "Facebook", value: "https://facebook.com/kamiyon" }}
@@ -27,6 +27,13 @@ describe("ContactCard", () => {
     expect(link).toHaveAttribute("href", "https://facebook.com/kamiyon");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
+  it.each(["", "#", "mailto:hello@example.com"])("does not link an unavailable social profile (%s)", (value) => {
+    render(<ContactCard channel={{ type: "facebook", label: "Facebook", value }} />);
+
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByText("Coming soon")).toBeInTheDocument();
   });
 
   it("renders a placeholder channel as a non-interactive disabled card, never a fake link", () => {

@@ -1,27 +1,31 @@
 .service-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
-  gap: clamp(1.25rem, 4vw, 4rem);
-  padding: clamp(1.75rem, 4vw, 3rem) 0;
-  border-bottom: 1px solid var(--border-default);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr) auto;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  scroll-margin-top: 6rem;
   color: var(--text-primary);
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
-.service-banner:focus-visible {
-  outline: 2px solid var(--color-sakura-ink);
-  outline-offset: 6px;
-}
-.service-banner__copy { display: grid; gap: 1rem; }
+.service-banner + .service-banner { border-top: 2px dashed #cc699963; }
+.service-banner__copy { display: grid; gap: .75rem; }
 .service-banner__title {
+  display: flex;
+  align-items: center;
+  gap: .65em;
   margin: 0;
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   font-weight: 850;
   line-height: 1.15;
   letter-spacing: -0.025em;
   text-wrap: balance;
   transition: color 160ms ease;
 }
+.service-banner .service-sticker { color: var(--text-primary); rotate: -8deg; }
+.service-banner:nth-child(even) .service-sticker { rotate: 6deg; }
 .service-banner:is(:focus-visible, :hover) .service-banner__title { color: var(--color-sakura-ink); }
 .service-banner__description {
   max-width: 55ch;
@@ -36,7 +40,7 @@
   padding: 0;
   list-style: none;
   font-size: 0.9rem;
-  color: var(--accent-premium);
+  color: var(--text-secondary);
   font-weight: 650;
 }
 .service-banner__capabilities li {
@@ -51,22 +55,26 @@
   background: #f2729b;
   border-radius: 50% 50% 50% 0;
   rotate: -22deg;
-  animation: service-sprout 2.6s ease-in-out infinite alternate;
 }
-.service-banner__capabilities li:nth-child(even)::before { animation-delay: -2s; background: #ffb433; }
-@keyframes service-sprout { to { rotate: 24deg; scale: 1.3; } }
+.service-banner__capabilities li:nth-child(even)::before { background: #ffb433; }
 .service-banner__cta {
   display: inline-flex;
   align-items: center;
-  align-self: start;
   gap: 0.5rem;
-  font-weight: 600;
+  font-weight: 750;
   line-height: 1.75;
   color: var(--color-sakura-ink);
   text-underline-offset: 0.25em;
 }
 .service-banner:is(:focus-visible, :hover) .service-banner__cta { text-decoration: underline; }
-@media (max-width: 879px) {
+@media (min-width: 640px) and (max-width: 879px) {
+  .service-banner { grid-template-columns: 1fr 1.25fr; row-gap: .5rem; }
+  .service-banner__copy { grid-column: 2; grid-row: 1 / 3; }
+}
+@media (max-width: 639px) {
   .service-banner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .service-banner__title { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .service-banner .service-sticker { transition: rotate .2s ease; }
+  .service-banner:is(:hover,:focus-visible) .service-sticker { rotate: 0deg; }
+}

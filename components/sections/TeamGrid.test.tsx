@@ -2,28 +2,13 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { TeamMember } from "@/lib/cms/types";
-import { mapTeamMembersToFocusRailItems, TeamGrid } from "./TeamGrid";
+import { mapTeamProfiles, TeamGrid } from "./TeamGrid";
+
+vi.mock("embla-carousel-react", () => ({ default: () => [null, undefined] }));
 
 vi.mock("@/lib/cms/image", () => ({
   getCmsImageUrl: vi.fn((image?: { url?: string } | null) =>
     image?.url ? image.url : null,
-  ),
-}));
-
-vi.mock("@/components/ui/focus-rail", () => ({
-  FocusRail: ({
-    items,
-  }: {
-    items: Array<{ id: string | number; title: string; meta?: string }>;
-  }) => (
-    <div data-testid="focus-rail">
-      {items.map((item) => (
-        <span key={item.id}>
-          {item.title}
-          {item.meta ? ` · ${item.meta}` : ""}
-        </span>
-      ))}
-    </div>
   ),
 }));
 
@@ -73,10 +58,12 @@ const members: TeamMember[] = [
 ];
 
 describe("TeamGrid", () => {
-  it("renders FocusRail with team members", () => {
+  it("places every member under one shared decorative roof", () => {
     render(<TeamGrid teamMembers={members} />);
 
-    expect(screen.getByTestId("focus-rail")).toBeInTheDocument();
+    const team = screen.getByRole("group", { name: "Team portraits" });
+    expect(team.querySelectorAll("svg.team-roof[aria-hidden='true']")).toHaveLength(1);
+    expect(team.querySelectorAll(".team-track > button")).toHaveLength(members.length);
     expect(screen.getByText(/Jane Dela Cruz/)).toBeInTheDocument();
     expect(screen.getByText(/Founder/)).toBeInTheDocument();
     expect(screen.getByText(/Sam Reyes/)).toBeInTheDocument();
@@ -147,9 +134,26 @@ describe("TeamGrid", () => {
   });
 });
 
-describe("mapTeamMembersToFocusRailItems", () => {
+describe("mapTeamProfiles", () => {
+  it("uses the ink portrait only for the matching CMS id, even with duplicate names", () => {
+    const member = {
+      ...members[0]!,
+      name: "Sherwin Limosnero",
+      photo: { url: "https://media.kamiyonstudio.com/team/profile.jpg", alt: "Sherwin" },
+    };
+    const items = mapTeamProfiles([
+      { ...member, _id: "another-member" },
+      { ...member, _id: "b87273e4-9c93-481b-b053-43f043b4fb57" },
+    ]);
+
+    expect(items.map((item) => item.imageSrc)).toEqual([
+      member.photo.url,
+      "/assets/team/sherwin.webp",
+    ]);
+  });
+
   it("maps name/role/bio and skips placeholder bios", () => {
-    const items = mapTeamMembersToFocusRailItems([
+    const items = mapTeamProfiles([
       {
         _type: "teamMember",
         _id: "a",

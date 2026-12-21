@@ -16,6 +16,15 @@ const preferredShots: Record<string, string> = {
 };
 
 const chainySite = "https://itschainy.vercel.app/";
+const newTab = { target: "_blank", rel: "noopener noreferrer" };
+
+export function EclipseCover() {
+  return (
+    <span className="sb-eclipse" role="img" aria-label="Eclipse concept illustration">
+      <span>Eclipse</span><small>Concept art</small>
+    </span>
+  );
+}
 
 function Illustration({ project }: { project?: Portfolio }) {
   if (!project) {
@@ -37,11 +46,7 @@ function Illustration({ project }: { project?: Portfolio }) {
     return <Image className="sb-shot" src={src} alt={art?.alt || project.title}
       width={1024} height={576} sizes="(max-width:760px) 90vw, (max-width:1400px) 42vw, 555px" />;
   }
-  if (slug === "eclipse") {
-    return <span className="sb-eclipse" role="img" aria-label="Eclipse concept illustration">
-      <span>Eclipse</span><small>Concept art</small>
-    </span>;
-  }
+  if (slug === "eclipse") return <EclipseCover />;
   return <span className="sb-cover"><Gamepad2 aria-hidden />{project.title}</span>;
 }
 
@@ -62,7 +67,7 @@ function Chapter({ project, last, home }: {
 
   return (
     <article className="sb-chapter" aria-labelledby={slug + "-heading"}>
-      <Link href={href} className="sb-picture" aria-label={"View project: " + title}>
+      <Link href={href} {...(!project && newTab)} className="sb-picture" aria-label={"View project: " + title}>
         <span><Illustration project={project} /></span>
       </Link>
       <div className="sb-copy">
@@ -75,7 +80,7 @@ function Chapter({ project, last, home }: {
               : getPortfolioCardDescription(project))}</p>
             <div className="studio-actions">
               {store && (
-                <a className="studio-button studio-button--primary" href={store.url}>
+                <a className="studio-button studio-button--primary" href={store.url} {...newTab}>
                   {store.label}<span className="sr-only">, {title}</span>
                 </a>
               )}
@@ -86,14 +91,14 @@ function Chapter({ project, last, home }: {
           </>
         ) : (
           <>
-            <b>In development with <a href="https://cryptitaplays.com/">Cryptita Plays</a></b>
+            <b>In development with <a href="https://cryptitaplays.com/" {...newTab}>Cryptita Plays</a></b>
             <p>
               Join Chainy on an offline adventure through Web3, blockchain and AI with mini-games and quizzes.
               {!home && " The Android beta covers Web3. We also run playtests at schools and community events."}
             </p>
             <div className="studio-actions">
-              <a className="studio-button studio-button--primary" href={chainySite + "#beta"}>Try the Android beta</a>
-              <a href={chainySite + "#host"} className="studio-link">Host a playtest <ArrowUpRight aria-hidden size={17}/></a>
+              <a className="studio-button studio-button--primary" href={chainySite + "#beta"} {...newTab}>Try the Android beta</a>
+              <a href={chainySite + "#host"} className="studio-link" {...newTab}>Host a playtest <ArrowUpRight aria-hidden size={17}/></a>
             </div>
           </>
         )}
@@ -127,7 +132,7 @@ export function GameChapters({ projects, home = false }: { projects: Portfolio[]
           {home ? (
             <Link href="/games" className="studio-link">See all games <ArrowUpRight aria-hidden size={20}/></Link>
           ) : (
-            <a href={ITCH_URL} className="studio-link">Full catalog on itch.io <ArrowUpRight aria-hidden size={20}/></a>
+            <a href={ITCH_URL} className="studio-link" {...newTab}>Full catalog on itch.io <ArrowUpRight aria-hidden size={20}/></a>
           )}
         </div>
       </div>

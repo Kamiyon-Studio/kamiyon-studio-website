@@ -7,24 +7,30 @@ type ContactMethodsProps = {
 };
 
 export function ContactMethods({ channels, ctaNote }: ContactMethodsProps) {
+  const emailFirst = channels.toSorted(
+    (a, b) => Number(b.type === "email") - Number(a.type === "email"),
+  );
+
   return (
-    <div>
-      <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">
-        Ways to reach us
-      </h2>
-      <p className="mt-3 max-w-[560px] text-sm text-[var(--text-secondary)] md:text-base">
-        Send us an email, find the studio on social media or use the message form on this page.
-      </p>
-
-      <div className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-        {channels.map((channel) => (
-          <ContactCard key={channel.type} channel={channel} />
-        ))}
-      </div>
-
+    <>
+      {emailFirst.length > 0 && (
+        <ul
+          aria-label="Contact channels"
+          className="@container mt-4 flex flex-wrap justify-center gap-2.5 min-[801px]:justify-start"
+        >
+          {emailFirst.map((channel) => (
+            <li
+              key={channel.type}
+              className={channel.type === "email" ? "w-full" : "min-w-0 max-w-24 basis-[27%] @min-[25rem]:basis-[calc(20%_-_0.5rem)]"}
+            >
+              <ContactCard channel={channel} />
+            </li>
+          ))}
+        </ul>
+      )}
       {ctaNote ? (
-        <p className="mt-6 text-sm text-[var(--text-muted)]">{ctaNote}</p>
+        <p className="mt-4 text-sm text-[var(--text-secondary)]">{ctaNote}</p>
       ) : null}
-    </div>
+    </>
   );
 }

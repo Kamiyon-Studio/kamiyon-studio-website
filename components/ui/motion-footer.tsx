@@ -85,9 +85,9 @@ export function CinematicFooter({
   const home = usePathname() === "/";
 
   return (
-    <footer id="home-contact" className="garden-footer">
+    <footer id="home-contact" className={home ? "garden-footer garden-footer--home" : "garden-footer"}>
       <div className="footer-sky" aria-hidden>
-        <Blossoms petalCount={4} />
+        {home && <Blossoms petalCount={4} />}
         <svg viewBox="0 0 1440 124" preserveAspectRatio="none">
           <path fill="#873758" d="M0 0Q200 102 442 108T1012 123Q1262 69 1440 14V124H0Z" />
           <path fill="#e46591" d="M0 52Q167 51 301 95T623 120Q897 65 1100 99T1440 46V124H0Z" />

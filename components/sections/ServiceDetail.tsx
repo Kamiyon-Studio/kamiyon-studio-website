@@ -1,85 +1,70 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { PortableText } from "@/components/ui/PortableText";
-import { getCmsImageUrl } from "@/lib/cms/image";
-import type { Portfolio, Service } from "@/lib/cms/types";
-import { ServiceSidebar } from "./ServiceSidebar";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import type { Service } from "@/lib/cms/types";
+import { ServiceGallery } from "./ServiceGallery";
+import "./ServiceDetail.css";
 
-type ServiceDetailProps = {
-  service: Service;
-  project?: Pick<Portfolio, "title" | "slug" | "positioning" | "coverImage">;
-};
-
-export function ServiceDetail({ service, project }: ServiceDetailProps) {
-  const body = service.body.filter((block) =>
-    block.children.map((child) => child.text).join("") !== service.summary,
-  );
-  const cover = getCmsImageUrl(project?.coverImage);
-  const description = project
-    ? project.positioning
-    : "Tell us who you’re designing for, what you’ve already tried and where you need support. Share any existing artwork, builds or project references you’d like us to consider.";
-
+export function ServiceDetail({ service }: { service: Service }) {
   return (
-    <section className="studio-service pb-16 md:pb-24">
-      <Container>
-        <header className="studio-page-intro">
+    <section className="studio-service">
+      <header className="studio-page-intro">
+        <Container>
           {service.isPlaceholder && process.env.NODE_ENV !== "production" ? (
-            <Badge variant="placeholder" className="mt-4">
+            <Badge variant="placeholder" className="mb-4">
               Placeholder service
             </Badge>
           ) : null}
 
-          <h1 className="studio-page-title">{service.title}</h1>
+          <div className="mx-auto flex w-fit flex-col items-center gap-3 sm:flex-row sm:gap-5">
+            <div className="-rotate-6 text-2xl sm:text-4xl">
+              <ServiceIcon slug={service.slug.current} />
+            </div>
+            <h1 className="studio-page-title">{service.title}</h1>
+          </div>
           {service.tagline ? (
-            <p className="mt-5 max-w-[55ch] text-lg font-medium text-sakura-ink md:text-2xl">
+            <p className="studio-lead mt-4">
               {service.tagline}
             </p>
           ) : null}
-          <p className="studio-lead mt-4">{service.summary}</p>
           <div className="studio-actions">
             <Button href="/contact">Start a project <ArrowUpRight aria-hidden size={18} /></Button>
             <Link className="studio-link" href="/services">All services</Link>
           </div>
-        </header>
-        <div className="mt-12 grid items-start gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
-          <div className="space-y-8 leading-relaxed">
-            {body.length > 0 && <PortableText blocks={body} />}
+        </Container>
+      </header>
+      <div className="studio-shelf pt-10 pb-16 md:pt-12 md:pb-20">
+        <Container className="space-y-10 text-center md:space-y-12">
+          {service.summary && (
             <section>
-              {project && cover && (
-                <div className="studio-photo relative mb-10 aspect-video overflow-hidden rounded-2xl">
-                  <Image
-                    src={cover}
-                    alt={project.coverImage?.alt || project.title}
-                    fill
-                    sizes="(min-width: 1024px) 55vw, 95vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-              <h2 className="text-3xl font-semibold md:text-4xl">
-                {project ? project.title : "What to include in your brief"}
-              </h2>
-              {description && (
-                <p className="mt-4 max-w-[56ch] text-[var(--text-secondary)] md:text-lg">
-                  {description}
-                </p>
-              )}
-              <Link
-                href={project ? `/portfolio/${project.slug.current}` : "/portfolio"}
-                className="studio-link mt-4"
-              >
-                {project ? `Read the ${project.title} case study` : "Browse the portfolio"}
-                <ArrowUpRight aria-hidden size={18} />
-              </Link>
+              <h2>How we <span className="hand">work</span></h2>
+              <p className="mx-auto mt-4 max-w-[65ch] text-pretty leading-relaxed text-[var(--text-secondary)] md:text-lg">
+                {service.summary}
+              </p>
             </section>
-          </div>
-          <ServiceSidebar service={service} />
-        </div>
-      </Container>
+          )}
+          {service.capabilities.length > 0 && (
+            <section>
+              <h2>Capabilities</h2>
+              <ul className="service-capabilities" aria-label="Capabilities" tabIndex={0}>
+                {service.capabilities.map((capability) => (
+                  <li key={capability}>{capability}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section aria-labelledby="service-gallery-heading">
+            <h2 id="service-gallery-heading">Sample <span className="hand">games</span></h2>
+            <p className="mt-3 text-pretty text-[var(--text-secondary)]">
+              Select an illustration to explore a fictional game concept.
+            </p>
+            <ServiceGallery />
+          </section>
+        </Container>
+      </div>
     </section>
   );
 }

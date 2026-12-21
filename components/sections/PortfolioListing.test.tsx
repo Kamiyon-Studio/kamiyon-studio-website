@@ -43,6 +43,7 @@ describe("PortfolioListing", () => {
   it("renders a ProjectCard per case study", () => {
     render(<PortfolioListing caseStudies={[caseStudy]} />);
 
+    expect(screen.getByRole("heading", { level: 2, name: caseStudy.title })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Sample Client Project/ })).toHaveAttribute(
       "href",
       "/portfolio/sample-client-project-placeholder"

@@ -5,11 +5,10 @@ import { notFound } from "next/navigation";
 import { ServiceDetail } from "@/components/sections/ServiceDetail";
 import {
   canUseDemoContent,
-  demoPortfolio,
   resolveWithFallback,
   servicesFallback,
 } from "@/lib/cms/fallbacks";
-import { getPortfolioItems, getServiceBySlug, getServices } from "@/lib/cms/queries";
+import { getServiceBySlug, getServices } from "@/lib/cms/queries";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { getContentJsonLd } from "@/lib/seo/content-jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
@@ -59,16 +58,11 @@ export default async function ServiceDetailPage({
   params,
 }: ServiceDetailPageProps) {
   const { slug } = await params;
-  const [service, projects] = await Promise.all([getServiceContent(slug), getPortfolioItems()]);
+  const service = await getServiceContent(slug);
 
   if (!service) {
     notFound();
   }
-
-  const related = resolveWithFallback(projects, demoPortfolio).filter(
-    (item) => item.serviceType === slug && !item.isPlaceholder && !item.seo.noIndex,
-  );
-  const project = related.find((item) => item.projectType === "client-work") ?? related[0];
 
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Home", href: "/" },
@@ -86,7 +80,7 @@ export default async function ServiceDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(getContentJsonLd(service)) }}
       />
-      <ServiceDetail service={service} project={project} />
+      <ServiceDetail service={service} />
     </>
   );
 }

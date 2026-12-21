@@ -12,13 +12,15 @@ const TAGS = {
   blockquote: "blockquote",
 } as const;
 
-function safeHref(value: unknown): string | undefined {
+function safeLink(value: unknown) {
   if (typeof value !== "string") return undefined;
   try {
     const url = new URL(value, "https://kamiyonstudio.com");
-    return ["https:", "http:", "mailto:"].includes(url.protocol)
-      ? value
-      : undefined;
+    if (url.protocol === "mailto:") return { href: value };
+    if (url.protocol !== "https:" && url.protocol !== "http:") return undefined;
+    return url.origin === "https://kamiyonstudio.com"
+      ? { href: value }
+      : { href: value, target: "_blank", rel: "noopener noreferrer" };
   } catch {
     return undefined;
   }
@@ -34,10 +36,10 @@ function spans(block: PortableTextBlock): ReactNode {
         const definition = block.markDefs?.find(
           (entry) => entry._key === mark && entry._type === "link",
         );
-        const href = safeHref(definition?.href);
-        if (href)
+        const link = safeLink(definition?.href);
+        if (link)
           content = (
-            <a href={href} className="underline underline-offset-4">
+            <a {...link} className="underline underline-offset-4">
               {content}
             </a>
           );

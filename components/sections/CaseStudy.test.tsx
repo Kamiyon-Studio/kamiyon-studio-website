@@ -45,10 +45,17 @@ describe("CaseStudy", () => {
   it("renders challenge, solution, and impact sections", () => {
     render(<CaseStudy caseStudy={baseCaseStudy} />);
 
+    expect(screen.getByText(baseCaseStudy.shortDescription).closest("header")).toBeNull();
     expect(screen.getByRole("heading", { name: "Challenge" })).toBeInTheDocument();
     expect(screen.getByText("A generic challenge.")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Solution" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Impact" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/portfolio");
+  });
+
+  it("keeps the challenge once when there is no separate project description", () => {
+    render(<CaseStudy caseStudy={{ ...baseCaseStudy, shortDescription: "" }} />);
+    expect(screen.getByText(baseCaseStudy.challenge)).toBeInTheDocument();
   });
 
   it("only renders a lessons-learned section when provided", () => {

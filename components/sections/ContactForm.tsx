@@ -87,7 +87,7 @@ export function ContactForm() {
     >
       <div>
         <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">
-          Send a message
+          Send a <span className="hand">message</span>
         </h2>
         <p className="mt-3 text-sm text-[var(--text-secondary)] md:text-base">
           Tell us who it’s for, what you’d like us to make and any deadlines you have. You can also{" "}

@@ -13,10 +13,10 @@ export default function PrivacyPage() {
   return (
     <section className="pb-16 md:pb-24">
       <Container>
-        <article className="studio-notice mx-auto max-w-2xl space-y-6 text-[var(--text-secondary)]">
+        <article className="studio-notice mx-auto max-w-2xl space-y-5 text-[var(--text-secondary)] [&_a]:text-sakura-ink [&_a]:underline-offset-4">
           <header className="studio-page-intro">
-            <h1 className="studio-page-title">Website privacy notice</h1>
-            <p className="mt-4 text-sm">Updated 14 December 2026</p>
+            <h1 className="studio-page-title">Website <span className="hand">privacy notice</span></h1>
+            <p className="mt-4 text-sm font-semibold lg:mt-7">Updated <time dateTime="2026-12-21">21 December 2026</time></p>
           </header>
           <p>
             Kamiyon Studio, based in Biñan City, Laguna, Philippines, is responsible
@@ -39,9 +39,10 @@ export default function PrivacyPage() {
             Please keep sensitive information and confidential client files out of the form.
           </p>
           <p>
-            Resend delivers the form to our studio inbox and may send a confirmation
-            to you. Staff handling the inquiry can read your message. We use Google
-            for email and our separate Google Form. Delivery logs can include message
+            The Send a message button opens Google Forms. We use Google for form
+            responses and email. Staff handling the inquiry can read your message.
+            Our separate contact API uses Resend for delivery and confirmations.
+            Delivery logs can include message
             and request identifiers. Our providers may process information outside
             the Philippines. External social platforms and stores have their own privacy notices.
           </p>
@@ -63,7 +64,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             You may also seek compensation where the law allows and raise a complaint
-            with the <a className="underline" href="https://privacy.gov.ph/data-subject-rights/">National Privacy Commission</a>.
+            with the <a className="underline" href="https://privacy.gov.ph/data-subject-rights/" target="_blank" rel="noopener noreferrer">National Privacy Commission</a>.
           </p>
         </article>
       </Container>

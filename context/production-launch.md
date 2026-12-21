@@ -64,13 +64,17 @@ Of seven requirements findings, the highest risks were content availability and 
 2. After staging deployment, check [staging](https://kamiyon-studio-website-staging.limosnerosherwin.workers.dev).
    Confirm pages send `X-Robots-Tag: noindex`, the sitemap is empty, and robots disallow indexing.
    Execute `node scripts/seo/verify-release.mjs staging` to repeat the automated checks.
-   Inspect projects, blog, legal pages, menu, contact, images and form fallback on a phone.
+   Inspect projects, blog, legal pages, menu, team portraits, partner logos and service galleries on a phone.
+   Check that Send a message and Send a brief open the same studio Google Form in a new tab.
+   Keep direct email and social channels available.
    Do not seed test records in the shared dataset.
 3. Confirm the studio’s data practices below, analytics configuration, image rights and sender configuration.
    Inspect actual canonical media URLs and confirm the underlying production R2 objects exist.
-   The candidate references 14 existing staging media objects on Home and About.
-   All 14 returned HTTP 200 on the staging host and 404 at the corresponding production paths on 14 December.
-   Keep the originals available until a Studio editor has uploaded the approved assets to the production origin, updated the five partner and nine About images, and verified the replacements.
+   The original 14 December audit found five partner and nine About assets on staging storage.
+   The updated site serves the nine team portraits and the ivory-background DEVCON Laguna and Avalanche Team1 variants locally.
+   On 21 December the current GN Club, Cryptita Plays and UPHSL Game Developers Club logo URLs served image data on `media-staging.kamiyonstudio.com` and returned 404 at the equivalent production paths.
+   Keep the staging originals accessible through promotion.
+   Before removing any staging objects, verify all CMS references and copy the required assets to production, update the references and recheck the actual page images.
    Recheck Home and About before retiring any staging objects.
    Check signed-out public pages, including social previews, before changing storage or disabling an alternate hostname.
 4. Promote the reviewed staging commit by pull request to `main`.

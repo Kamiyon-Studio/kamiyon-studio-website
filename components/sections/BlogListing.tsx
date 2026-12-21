@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight, Rss } from "lucide-react";
 
 import { Container } from "@/components/ui/Container";
 import { formatPublishedAt } from "@/lib/cms/publication";
@@ -24,12 +25,14 @@ export function BlogListing({ posts }: BlogListingProps) {
         illustration="journal"
         description="Studio news, game development stories, and notes from our team."
       >
-        <a href="/feed.xml" className="studio-link mt-3">Subscribe to projects and news via RSS</a>
+        <a href="/feed.xml" className="studio-link mt-3">
+          <Rss aria-hidden size={18} /> Subscribe via RSS
+        </a>
       </PageOpeningHero>
-      <section className="studio-news studio-shelf pt-5 pb-16 md:pb-24">
+      <section className="studio-news studio-shelf pb-16 md:pb-24">
         <Container>
           {ordered.length > 0 ? (
-            <ol className="divide-y divide-[var(--border-default)] border-b border-[var(--border-default)]">
+            <ol className="divide-y-2 divide-dashed divide-[var(--border-default)]">
               {ordered.map((post) => {
                 const dateLabel = formatPublishedAt(post.publishedAt);
                 const href = `/blog/${post.slug.current}`;
@@ -38,10 +41,15 @@ export function BlogListing({ posts }: BlogListingProps) {
                   <li key={post.slug.current}>
                     <Link
                       href={href}
-                      className="group flex flex-col gap-2 py-6 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                      className="group flex items-start justify-between gap-4 sm:items-center sm:gap-8"
                     >
-                      <div>
-                        <h2 className="font-display text-xl font-semibold text-[var(--text-primary)] md:text-2xl">
+                      <div className="wrap-anywhere">
+                        {dateLabel ? (
+                          <time dateTime={post.publishedAt} className="mb-2 block text-sm">
+                            {dateLabel}
+                          </time>
+                        ) : null}
+                        <h2 className="max-w-[40ch] text-[var(--text-primary)]">
                           {post.title}
                         </h2>
                         {post.seo.description ? (
@@ -50,14 +58,10 @@ export function BlogListing({ posts }: BlogListingProps) {
                           </p>
                         ) : null}
                       </div>
-                      {dateLabel ? (
-                        <time
-                          dateTime={post.publishedAt}
-                          className="shrink-0 text-sm text-[var(--text-muted)]"
-                        >
-                          {dateLabel}
-                        </time>
-                      ) : null}
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-9 shrink-0 rounded-full bg-[var(--bg-secondary)] p-2 text-sakura-ink transition-colors group-hover:bg-sakura group-hover:text-white group-focus-visible:bg-sakura group-focus-visible:text-white sm:size-14 sm:p-3"
+                      />
                     </Link>
                   </li>
                 );
