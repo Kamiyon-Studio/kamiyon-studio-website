@@ -8,7 +8,7 @@ describe("BlogListing", () => {
   it("renders at least ten posts with distinct datetime values", () => {
     render(<BlogListing posts={postsFallback} />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Blog" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Studio blog." })).toBeInTheDocument();
 
     const times = screen.getAllByRole("time");
     expect(times.length).toBeGreaterThanOrEqual(10);

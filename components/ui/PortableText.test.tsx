@@ -101,10 +101,14 @@ it("preserves mapped blog links, nested lists, and images while rejecting script
         _type: "block",
         children: [
           { _type: "span", text: "Reference", marks: ["safe"] },
+          { _type: "span", text: "Our games", marks: ["games"] },
+          { _type: "span", text: "Email", marks: ["email"] },
           { _type: "span", text: "Unsafe", marks: ["unsafe"] },
         ],
         markDefs: [
           { _key: "safe", _type: "link", href: "https://example.com" },
+          { _key: "games", _type: "link", href: "/games" },
+          { _key: "email", _type: "link", href: "mailto:contact@kamiyonstudio.com" },
           { _key: "unsafe", _type: "link", href: "javascript:alert(1)" },
         ],
       },
@@ -140,6 +144,12 @@ it("preserves mapped blog links, nested lists, and images while rejecting script
     "href",
     "https://example.com",
   );
+  const reference = screen.getByRole("link", { name: "Reference" });
+  expect(reference).toHaveAttribute("target", "_blank");
+  expect(reference).toHaveAttribute("rel", "noopener noreferrer");
+  for (const name of ["Our games", "Email"]) {
+    expect(screen.getByRole("link", { name })).not.toHaveAttribute("target");
+  }
   expect(screen.getByText("Unsafe").closest("a")).toBeNull();
   expect(container.querySelector("ol > li > ul > li")).toHaveTextContent(
     "Nested",

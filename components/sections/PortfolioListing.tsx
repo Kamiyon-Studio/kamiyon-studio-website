@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
+import { Gamepad2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { ServiceFilter } from "@/components/ui/ServiceFilter";
@@ -11,6 +13,7 @@ import {
   type PortfolioServiceFilterValue,
 } from "@/lib/portfolio/filter-by-service";
 import { EmptyState } from "./EmptyState";
+import { PageOpeningHero } from "./PageOpeningHero";
 
 type PortfolioListingProps = {
   caseStudies: CaseStudy[];
@@ -29,36 +32,35 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
   );
 
   return (
-    <section className="bg-[var(--bg-primary)] pb-16 md:pb-24">
-      <Container>
-        <header className="studio-page-intro">
-          <h1 className="studio-page-title">
-            Portfolio
-          </h1>
-          <p className="studio-lead mt-6">
-            A look at client work and original IP — the challenge each project
-            presented, the solution we built, and the impact it had.
-          </p>
-        </header>
-
-        {availableServices.length > 1 ? (
-          <div className="mt-8">
+    <>
+      <PageOpeningHero
+        id="portfolio-hero"
+        title={<>Our <span className="hand">portfolio.</span></>}
+        ariaLabel="Portfolio"
+        illustration="album"
+        description="Explore original games and client projects, from educational word puzzles to branded arcade games."
+      >
+        <Link href="/games" className="studio-link mt-4">
+          <Gamepad2 aria-hidden size={19} /> Find a game to play
+        </Link>
+      </PageOpeningHero>
+      <section className="studio-shelf pb-16 md:pb-24" aria-label="Case studies">
+        <Container className="space-y-10">
+          {availableServices.length > 1 ? (
             <ServiceFilter
               services={availableServices}
               activeService={activeService}
               onSelect={setActiveService}
             />
-          </div>
-        ) : null}
+          ) : null}
 
-        {filteredCaseStudies.length > 0 ? (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCaseStudies.map((caseStudy) => (
-              <ProjectCard key={caseStudy.slug.current} caseStudy={caseStudy} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-10">
+          {filteredCaseStudies.length > 0 ? (
+            <div className="grid gap-x-9 gap-y-12 sm:grid-cols-2">
+              {filteredCaseStudies.map((caseStudy) => (
+                <ProjectCard key={caseStudy.slug.current} caseStudy={caseStudy} />
+              ))}
+            </div>
+          ) : (
             <EmptyState
               message={
                 caseStudies.length > 0
@@ -68,9 +70,9 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
               backHref="/"
               backLabel="Back to home"
             />
-          </div>
-        )}
-      </Container>
-    </section>
+          )}
+        </Container>
+      </section>
+    </>
   );
 }

@@ -153,7 +153,8 @@ describe("Timeline", () => {
     expect(rail).toHaveTextContent("2024");
     expect(rail).toHaveTextContent("2025");
 
-    expect(screen.getByTestId("timeline-year-inline-founded")).toHaveClass("xl:hidden");
+    expect(screen.getByTestId("timeline-year-inline-founded")).toHaveTextContent("2024");
+    expect(screen.getAllByText("Late 2025")).toHaveLength(1);
   });
 
   it("marks decorative line as aria-hidden", () => {

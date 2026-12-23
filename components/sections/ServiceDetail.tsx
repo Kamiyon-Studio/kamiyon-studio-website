@@ -1,69 +1,70 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { PortableText } from "@/components/ui/PortableText";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import type { Service } from "@/lib/cms/types";
-import { ServiceSidebar } from "./ServiceSidebar";
+import { ServiceGallery } from "./ServiceGallery";
+import "./ServiceDetail.css";
 
-type ServiceDetailProps = {
-  service: Service;
-};
-
-export function ServiceDetail({ service }: ServiceDetailProps) {
+export function ServiceDetail({ service }: { service: Service }) {
   return (
-    <section className="bg-[var(--bg-primary)] pb-16 md:pb-24">
-      <Container>
-        <header className="studio-page-intro">
-          {service.isPlaceholder ? (
-            <Badge variant="placeholder" className="mt-4">
+    <section className="studio-service">
+      <header className="studio-page-intro">
+        <Container>
+          {service.isPlaceholder && process.env.NODE_ENV !== "production" ? (
+            <Badge variant="placeholder" className="mb-4">
               Placeholder service
             </Badge>
           ) : null}
 
-          <h1 className="studio-page-title">
-            {service.title}
-          </h1>
+          <div className="mx-auto flex w-fit flex-col items-center gap-3 sm:flex-row sm:gap-5">
+            <div className="-rotate-6 text-2xl sm:text-4xl">
+              <ServiceIcon slug={service.slug.current} />
+            </div>
+            <h1 className="studio-page-title">{service.title}</h1>
+          </div>
           {service.tagline ? (
-            <p className="mt-2 text-base font-medium text-sakura-ink md:text-lg">
+            <p className="studio-lead mt-4">
               {service.tagline}
             </p>
           ) : null}
-          <p className="studio-lead mt-6">
-            {service.summary}
-          </p>
-
-        </header>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div>
-            <PortableText
-              blocks={service.body.filter(
-                (block) =>
-                  block.children.map((child) => child.text).join("") !==
-                  service.summary,
-              )}
-            />
-            <section className="mt-10" aria-label="Related work">
-              <h2 className="text-xl font-semibold">Explore our work</h2>
-              <p className="mt-3">
-                See the projects behind our studio&apos;s capabilities.
-              </p>
-              <Link
-                href={
-                  service.slug.current === "game-development"
-                    ? "/portfolio/eclipse"
-                    : "/portfolio"
-                }
-                className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                {service.slug.current === "game-development"
-                  ? "Read the Eclipse case study"
-                  : "Browse the portfolio"}
-              </Link>
-            </section>
+          <div className="studio-actions">
+            <Button href="/contact">Start a project <ArrowUpRight aria-hidden size={18} /></Button>
+            <Link className="studio-link" href="/services">All services</Link>
           </div>
-          <ServiceSidebar service={service} />
-        </div>
-      </Container>
+        </Container>
+      </header>
+      <div className="studio-shelf pt-10 pb-16 md:pt-12 md:pb-20">
+        <Container className="space-y-10 text-center md:space-y-12">
+          {service.summary && (
+            <section>
+              <h2>How we <span className="hand">work</span></h2>
+              <p className="mx-auto mt-4 max-w-[65ch] text-pretty leading-relaxed text-[var(--text-secondary)] md:text-lg">
+                {service.summary}
+              </p>
+            </section>
+          )}
+          {service.capabilities.length > 0 && (
+            <section>
+              <h2>Capabilities</h2>
+              <ul className="service-capabilities" aria-label="Capabilities" tabIndex={0}>
+                {service.capabilities.map((capability) => (
+                  <li key={capability}>{capability}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section aria-labelledby="service-gallery-heading">
+            <h2 id="service-gallery-heading">Sample <span className="hand">games</span></h2>
+            <p className="mt-3 text-pretty text-[var(--text-secondary)]">
+              Select an illustration to explore a fictional game concept.
+            </p>
+            <ServiceGallery />
+          </section>
+        </Container>
+      </div>
     </section>
   );
 }

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fffaa9"/><stop offset="1" stop-color="#49cca5"/></linearGradient>
+    <g id="mushroom" stroke="#632e37" stroke-width="4">
+      <path fill="#fff0bd" d="M-14-9Q-28 66-8 97H19Q10 32 16-11Z"/>
+      <path fill="#ffa572" stroke="none" d="M-15 7h31v24l-35-8Z"/>
+      <path fill="#ff5443" d="M-68 0C-67-62 51-73 68 0 62 21-64 24-68 0Z"/>
+      <g fill="#fff3d5" stroke="none">
+        <ellipse cx="-15" cy="-32" rx="12" ry="7"/><ellipse cx="34" cy="-15" rx="9" ry="8"/>
+        <circle cx="-38" cy="-10" r="8"/><circle cy="-5" r="5"/>
+      </g>
+    </g>
+    <g id="plant" fill="#147961">
+      <path d="M0 0q-75 0-76-45 50-1 76 45m-9-2Q-71-27-50-81-7-65-9-2m-4 0Q-13-85 47-90 55-43-13-2m12 0q6-58 78-37Q46 0-1-2"/>
+      <path stroke="#6fca71" fill="none" stroke-width="3" d="M-10-3q-8-34-31-56m32 56q8-32 39-60M-7-3q17-20 52-29"/>
+    </g>
+  </defs>
+  <path fill="url(#light)" d="M0 0h360v360H0z"/>
+  <path fill="#94d66c" d="M-10 0h108Q104 44 72 66q-6 123 71 228H-4Zm375 0h-57q-8 28 4 61-8 130-70 145l118 87Z"/>
+  <path fill="#5db86b" d="M0 0h68Q38 152 105 259H0ZM360 0h-31q21 134-57 214l88-8ZM0 205q70-53 135 29 20-63 100-32 54-54 125-3v161H0Z"/>
+  <path fill="white" opacity=".26" d="M286 0h-39L34 304h59zm-56 0h-14L68 182Z"/>
+  <use href="#mushroom" transform="translate(54 286) rotate(16) scale(.85)"/>
+  <use href="#mushroom" transform="translate(317 208) rotate(-10) scale(.7)"/>
+  <use href="#mushroom" transform="translate(191 244) scale(1.4)"/>
+  <g stroke="#673536" stroke-width="5" transform="translate(182 126) rotate(-6)">
+    <path fill="none" stroke="#ac5256" stroke-width="7" d="M3 42C-102 82-111 15-90 5"/>
+    <ellipse rx="34" ry="35" cy="25" fill="#ce8751"/>
+    <ellipse rx="23" ry="22" cy="33" fill="#fff4cf" stroke="none"/>
+    <ellipse cx="-28" cy="56" rx="17" ry="8" fill="#ffb8a1"/>
+    <ellipse cx="26" cy="56" rx="16" ry="8" fill="#ffb8a1"/>
+    <path fill="#178c72" d="m-37-1 65 1q9 21-49 23l-27 17 3-18-22 3Z"/>
+    <circle cx="-40" cy="-39" r="32" fill="#d99255"/><circle cx="-40" cy="-39" r="20" fill="#ffb7a3" stroke="none"/>
+    <circle cx="37" cy="-41" r="29" fill="#d99255"/><circle cx="37" cy="-41" r="18" fill="#ffb7a3" stroke="none"/>
+    <path fill="#eaa361" d="M-47-16q1-37 45-35 42-1 55 29l9 10C50 29-47 21-47-16Z"/>
+    <path fill="#fff4cf" stroke="none" d="M-34-4Q-15-20 9-9 31-30 57-11 37 23-34-4Z"/>
+    <path stroke-width="10" d="M-10-22v4m49-5v4"/>
+    <path d="M18-10h10l-5 3Z"/><path stroke="#ff8d83" stroke-width="6" d="M-28-8h9"/>
+  </g>
+  <use href="#plant" transform="translate(76 19) rotate(180)"/><use href="#plant" transform="translate(335 15) rotate(200)"/>
+  <use href="#plant" transform="translate(47 367) scale(1.3)"/><use href="#plant" transform="translate(301 370) scale(1.5)"/>
+  <g fill="#ffffa4"><circle cx="84" cy="142" r="6"/><circle cx="104" cy="199" r="4"/><circle cx="268" cy="68" r="5"/><circle cx="280" cy="155" r="3"/><circle cx="83" cy="225" r="4"/></g>
+</svg>

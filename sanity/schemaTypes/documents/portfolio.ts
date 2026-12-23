@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType, type SanityDocument } from "sanity";
+import { publicationSlug, socialFields } from "../objects/publication";
 
 import {
   PORTFOLIO_LINK_KINDS,
@@ -31,7 +32,7 @@ export const portfolio = defineType({
     { name: "development", title: "Development" },
     { name: "credits", title: "Credits & recognition" },
     { name: "media", title: "Media" },
-    { name: "seo", title: "SEO" },
+    { name: "seo", title: "SEO & sharing" },
   ],
   fields: [
     defineField({
@@ -41,14 +42,7 @@ export const portfolio = defineType({
       group: "information",
       validation: (r) => r.required(),
     }),
-    defineField({
-      name: "slug",
-      title: "Slug",
-      type: "slug",
-      group: "information",
-      options: { source: "title", maxLength: 96 },
-      validation: (r) => r.required(),
-    }),
+    publicationSlug("information"),
     defineField({
       name: "projectType",
       title: "Project type",
@@ -106,21 +100,25 @@ export const portfolio = defineType({
     defineField({
       name: "featured",
       title: "Featured",
+      description: "To feature this project, also add it to the Home Page portfolio list.",
       type: "boolean",
       group: "information",
       initialValue: false,
     }),
     defineField({
       name: "isPlaceholder",
-      title: "Placeholder",
+      title: "Sample project",
+      description: "Keep test work off the public website and feeds.",
       type: "boolean",
       group: "information",
-      initialValue: true,
+      initialValue: false,
     }),
     defineField({
       name: "publishedAt",
       title: "Published at",
       type: "datetime",
+      initialValue: () => new Date().toISOString(),
+      description: "The website shows the published project from this time. Keep embargoed work in drafts.",
       group: "information",
     }),
     defineField({
@@ -463,6 +461,7 @@ export const portfolio = defineType({
       group: "seo",
       validation: (r) => r.required(),
     }),
+    ...socialFields("seo"),
   ],
   preview: {
     select: {

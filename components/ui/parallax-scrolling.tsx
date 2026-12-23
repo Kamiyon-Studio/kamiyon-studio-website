@@ -31,8 +31,8 @@ const LAYER_Y_PERCENTS = [
 
 const LAYER_IMAGES = {
   back: "/assets/background.avif",
-  mid: "/assets/youtube-banner.png",
-  front: "/assets/kami-chan-concept-art.png",
+  mid: "/assets/characters/chainy.webp",
+  front: "/assets/characters/kami-chan.webp",
 } as const;
 
 /**
@@ -116,18 +116,16 @@ export function ParallaxScrolling({
               height={900}
               data-parallax-layer="1"
               className="parallax__layer-img"
-              priority
-              sizes="100vw"
+              unoptimized
             />
             <Image
               src={LAYER_IMAGES.mid}
               alt=""
-              width={1600}
-              height={900}
+              width={1254}
+              height={1254}
               data-parallax-layer="2"
-              className="parallax__layer-img"
-              priority
-              sizes="100vw"
+              className="parallax__character"
+              sizes="min(55vw, 39svh)"
             />
             <div data-parallax-layer="3" className="parallax__layer-title">
               <p className="parallax__title">{title}</p>
@@ -135,12 +133,11 @@ export function ParallaxScrolling({
             <Image
               src={LAYER_IMAGES.front}
               alt=""
-              width={1600}
-              height={900}
+              width={1254}
+              height={1254}
               data-parallax-layer="4"
-              className="parallax__layer-img is-third"
-              priority
-              sizes="100vw"
+              className="parallax__character"
+              sizes="min(55vw, 39svh)"
             />
           </div>
           <div className="parallax__fade" aria-hidden="true" />

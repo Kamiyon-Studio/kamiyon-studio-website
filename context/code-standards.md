@@ -39,9 +39,8 @@
 
 ### Client and queries
 
-- One query function per page/collection in `lib/cms/queries.ts`
-- Queries return typed results or `null` — never throw for missing content (fall back instead)
-- Sanity GROQ getters live in `lib/cms/queries.ts`; pages use `resolveWithFallback()` with typed fallbacks when CMS returns `null`
+- Keep typed GROQ queries in [queries.ts](../lib/cms/queries.ts).
+- Follow [content resolution](architecture.md#content-resolution) for missing documents, empty collections and fetch errors.
 
 ### Types
 
@@ -49,37 +48,16 @@
 - Field names match CMS schema exactly (camelCase in TypeScript)
 - Include `isPlaceholder?: boolean` on content types where applicable
 
-### Fallbacks
+### Demo content
 
-- Placeholder content lives in `lib/cms/fallbacks/` — one file per page/collection
-- Fallbacks are typed identically to CMS responses
-- Resolution pattern:
-
-```typescript
-const page = (await getAboutPage()) ?? aboutPageFallback;
-```
-
-- Canon facts in fallbacks must be copied verbatim from `docs/` — add a comment citing the source path
-- Never put fabricated client names, awards, or metrics in fallbacks
-
-### Placeholder vs published content
-
-| State | Behavior |
-| --- | --- |
-| CMS published entry | Render CMS content |
-| CMS empty / fetch fails | Render typed fallback |
-| `isPlaceholder: true` | Render content; optional visual badge in dev/preview only |
-| Missing media | Show branded placeholder component |
+- Use [resolveWithFallback](../lib/cms/fallbacks/resolve.ts) for typed demo content in local previews and tests.
+- Keep demo records separate from the records used to seed Sanity.
+- Cite company sources for factual claims and never invent client names, awards or metrics.
 
 ### Environment variables
 
-Target (Sanity + Cloudflare): see [`WEBSITE-ESSENTIAL-CONTEXT.md`](./WEBSITE-ESSENTIAL-CONTEXT.md) §16.
-
-- `NEXT_PUBLIC_SITE_URL` for canonical/OG URLs
-- `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (Phase B+)
-- `R2_*`, `RESEND_API_KEY`, `SANITY_REVALIDATE_SECRET` (Phase E+)
-- Never commit secrets; document required vars in `.env.example` when added
-- Missing CMS env: fall back to typed content — site must not white-screen
+Document required variables in `.env.example` and keep secrets out of Git.
+See the [build guide](WEBSITE-ESSENTIAL-CONTEXT.md) for local demo settings.
 
 ---
 
@@ -111,7 +89,7 @@ components/
 - UI primitives wrap tokens and variants; no page-specific copy inside primitives
 - Images always use `next/image` with width, height, and alt
 - Links to external contact channels use `<a>` with appropriate `href`; internal use `next/link`
-- **Headings:** use `WordPullUp` for marketing `h1`/`h2` entrances; fade body/supporting text with `AnimatedSection` (see `ui-context.md` Typography motion standard)
+- Follow the [UI guide](ui-context.md) for headings, animation and reduced motion.
 
 ### Naming
 
@@ -133,7 +111,7 @@ components/
 
 ## Error Handling
 
-- CMS fetch errors: log server-side; render fallback content (site must not white-screen)
+- Log CMS failures on the server and propagate the error to the route error boundary.
 - Missing slug on dynamic route: `notFound()` from `next/navigation`
 - Do not expose CMS error details or tokens to the client
 - User-facing errors: friendly, on-brand copy per tone-of-voice
@@ -176,12 +154,11 @@ Target file size: 200–400 lines typical; extract when a module exceeds ~400 li
 
 ---
 
-## Testing (when implemented)
+## Testing
 
 - Unit test fallback resolution and content type guards
 - Integration test CMS query functions with mocked responses
-- E2E smoke test: all 7 routes render without error
-- Follow workspace TDD rules when adding test infrastructure
+- Run the [route smoke tests](../e2e/smoke.spec.ts) and [player and client journeys](../e2e/publication.spec.ts) on desktop and mobile.
 
 ---
 

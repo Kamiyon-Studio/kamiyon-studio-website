@@ -1,6 +1,7 @@
 import { safeSanityFetch } from "./fetch";
 import {
   aboutPageQuery,
+  announcementQuery,
   awardsQuery,
   communityItemsQuery,
   contactPageQuery,
@@ -155,6 +156,15 @@ export async function getPosts(): Promise<Post[] | null> {
     await safeSanityFetch(postsQuery, {}, { tags: ["sanity", "post"] }),
     mapPost,
   );
+}
+
+/** Read the current published copy directly so a delayed webhook cannot send stale text. */
+export async function getAnnouncement(id: string) {
+  const doc = await safeSanityFetch<{ _type: string }>(
+    announcementQuery, { id }, { revalidate: 0 },
+  );
+  if (doc?._type === "post") return mapPost(doc);
+  return doc?._type === "portfolio" ? mapPortfolio(doc) : null;
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {

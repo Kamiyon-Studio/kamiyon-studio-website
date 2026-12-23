@@ -2,6 +2,18 @@
 
 Update this file after every meaningful implementation change.
 
+## Studio redesign
+
+The [studio redesign](project-overview.md#visitor-journeys) gives players and prospective clients equal priority.
+The Blossom Garden header and hero lead into studio partners, three featured games, services, seven awards and a project invitation.
+See the [UI guide](ui-context.md) for the current homepage, Games catalog, Services pages and full-screen menu.
+The cleanup retires unused navigation, visual effects and Sanity helpers.
+Staging verification precedes the production release.
+
+For release decisions, follow the [current gates](production-launch.md) and [deployment runbook](deploy-runbook.md).
+The July and August notes below record earlier work, including superseded seed, DNS and credential steps.
+Staging shares the production dataset.
+
 ## Archival process
 
 When a task/phase is marked complete:
@@ -15,7 +27,7 @@ When a task/phase is marked complete:
 
 ---
 
-## Current Phase
+## Implementation history
 
 ### Home hero — park foreground plate (2026-08-15)
 
@@ -166,7 +178,7 @@ v2 remains on R2 under `site/hero/parallax/v2/` until caches drain.
 
 ### Phase F — Production surfaces + apex cutover (2026-07-30)
 
-**Prior:** Phase E archived — [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](./completed/2026-07-30-phase-e-cloudflare-opennext.md) · **ADR-022**
+**Prior:** Phase E archived — [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](https://github.com/Kamiyon-Studio/kamiyon-studio-website/blob/997e0d9735d7b0774658930fb000131502165ef8/context/completed/2026-07-30-phase-e-cloudflare-opennext.md) · **ADR-022**
 
 | Surface | URL | Status |
 | --- | --- | --- |
@@ -270,7 +282,7 @@ v2 remains on R2 under `site/hero/parallax/v2/` until caches drain.
 
 ---
 
-**Phase E** — Done / archived 2026-07-30 → [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](./completed/2026-07-30-phase-e-cloudflare-opennext.md) (ADR-022). Apex DNS cutover remains under WS4b below.
+**Phase E** — Done / archived 2026-07-30 → [`completed/2026-07-30-phase-e-cloudflare-opennext.md`](https://github.com/Kamiyon-Studio/kamiyon-studio-website/blob/997e0d9735d7b0774658930fb000131502165ef8/context/completed/2026-07-30-phase-e-cloudflare-opennext.md) (ADR-022). Apex DNS cutover remains under WS4b below.
 
 ---
 
@@ -312,7 +324,7 @@ v2 remains on R2 under `site/hero/parallax/v2/` until caches drain.
 
 ---
 
-## Current Goal
+## Earlier goals
 
 1. **Ops (manual):** Re-seed Sanity Home named refs; confirm Studio Home lists populate staging/prod without blank sections.  
 2. **Ops:** **WS4b** apex DNS cutover (operator dashboard) — CORS already set.  
@@ -323,7 +335,7 @@ v2 remains on R2 under `site/hero/parallax/v2/` until caches drain.
 
 ---
 
-## Next Up (resume here)
+## Historical operations checklist
 
 ### Human / ops blockers (cannot be fully automated by agents)
 

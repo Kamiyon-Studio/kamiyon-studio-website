@@ -2,7 +2,7 @@
 #
 # Credentials live on GitHub *Environments*, not on the repository, so a run can
 # only read the Cloudflare token for the environment it was approved for:
-#   staging     — auto-deploys, restricted to the `staging` branch
+#   staging     — requires approval, restricted to the `staging` branch
 #   Production  — requires a manual reviewer approval, restricted to `main`
 #
 # Per-environment secrets (both environments):
@@ -59,7 +59,7 @@ jobs:
     name: Deploy (staging)
     if: >-
       (github.event_name == 'push' && github.ref_name == 'staging') ||
-      (github.event_name == 'workflow_dispatch' && inputs.target == 'staging')
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'staging' && github.ref == 'refs/heads/staging')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: staging
@@ -96,6 +96,9 @@ jobs:
           NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET || 'kamiyon' }}
           NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN_STAGING }}
 
+      - name: Verify staging pages, metadata and indexing controls
+        run: node scripts/seo/verify-release.mjs staging
+
       - name: Deployment Summary
         if: always()
         env:
@@ -106,6 +109,8 @@ jobs:
           ## 🚀 Staging Deployment
 
           **Status:** ✅ Deployment successful
+
+          Cloudflare Worker **kamiyon-studio-website-staging** passed the release checks. Verify media and the two visitor journeys before promoting to main.
 
           **Website:** [$SITE_URL]($SITE_URL)
 
@@ -123,6 +128,9 @@ jobs:
 
           **Status:** ❌ Deployment failed
 
+          **Cloudflare notice**
+
+          If verification failed after upload, **kamiyon-studio-website-staging** may already serve this commit. Check the active Worker version before retrying. Hold production promotion.
           **Environment:** staging
 
           **Branch:** \`${{ github.ref_name }}\`
@@ -140,7 +148,7 @@ jobs:
     name: Deploy (production)
     if: >-
       (github.event_name == 'push' && github.ref_name == 'main') ||
-      (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
+      (github.event_name == 'workflow_dispatch' && inputs.target == 'production' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: production
@@ -175,6 +183,9 @@ jobs:
           NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET || 'kamiyon' }}
           NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN_PRODUCTION }}
 
+      - name: Verify public pages, metadata, sitemap and feeds
+        run: node scripts/seo/verify-release.mjs production
+
       - name: Deployment Summary
         if: always()
         env:
@@ -185,6 +196,8 @@ jobs:
           ## 🚀 Production Deployment
 
           **Status:** ✅ Deployment successful
+
+          Cloudflare Worker **kamiyon-studio-website** passed the release checks. Confirm public media and contact options on the live site.
 
           **Website:** [$SITE_URL]($SITE_URL)
 
@@ -202,6 +215,9 @@ jobs:
 
           **Status:** ❌ Deployment failed
 
+          **Cloudflare notice**
+
+          If verification failed after upload, **kamiyon-studio-website** may already serve this commit. Check the active Worker version and the rollback checklist before retrying.
           **Environment:** production
 
           **Branch:** \`${{ github.ref_name }}\`

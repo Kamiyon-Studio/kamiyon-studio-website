@@ -1,4 +1,5 @@
-import { PUBLIC_EMAIL } from "./channels";
+/** Deliver directly to the receiving inbox. Public replies use the routed alias. */
+const STUDIO_INBOX = "kamiyonstudio@gmail.com";
 
 /** Locked plan 2026-07-26 — sending subdomain keeps apex reputation clean. */
 export const DEFAULT_CONTACT_FROM_EMAIL =
@@ -17,7 +18,7 @@ export type ContactEmailConfig = {
  */
 export function getContactEmailConfig(): ContactEmailConfig {
   const apiKey = process.env.RESEND_API_KEY?.trim() || null;
-  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || PUBLIC_EMAIL;
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || STUDIO_INBOX;
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL?.trim() || DEFAULT_CONTACT_FROM_EMAIL;
 

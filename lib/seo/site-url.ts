@@ -21,10 +21,7 @@ export function normalizeSiteUrl(raw: string): string {
 export function isProductionCanonicalSiteUrl(siteUrl: string): boolean {
   try {
     const url = new URL(normalizeSiteUrl(siteUrl));
-    return (
-      url.protocol === "https:" &&
-      url.hostname.toLowerCase() === PRODUCTION_CANONICAL_HOST
-    );
+    return url.href === `${PRODUCTION_CANONICAL_ORIGIN}/`;
   } catch {
     return false;
   }

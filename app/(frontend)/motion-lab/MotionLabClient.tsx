@@ -229,8 +229,8 @@ export function MotionLabClient() {
           </p>
           <div className="mt-10 max-w-xl">
             <AnimatedImage
-              src="/assets/kami-chan-concept-art.png"
-              alt="Kami-chan concept art used as motion-lab sample media"
+              src="/assets/characters/kami-sketch.webp"
+              alt="Kami-chan drawing in her sketchbook"
               width={720}
               height={720}
               className="h-auto w-full rounded-[var(--radius-card)]"
@@ -302,8 +302,7 @@ export function MotionLabClient() {
             Animated CTA
           </h2>
           <p className="max-w-2xl text-[var(--text-muted)]">
-            GSAP entrance on the section plus Framer Motion hover/tap on the
-            button.
+            GSAP reveals the section as it scrolls into view.
           </p>
           <MotionButton href="/contact">Talk with Kamiyon</MotionButton>
         </Container>

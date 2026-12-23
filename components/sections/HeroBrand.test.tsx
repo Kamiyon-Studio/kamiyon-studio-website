@@ -1,48 +1,34 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { SITE_MOTTO } from "@/lib/seo/constants";
 import { HeroBrand } from "./HeroBrand";
 
-vi.mock("@/components/ui/SplitText", () => ({
-  SplitText: ({
-    text,
-    tag: Tag = "p",
-    className,
-  }: {
-    text: string;
-    tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p";
-    className?: string;
-  }) => <Tag className={className}>{text}</Tag>,
-}));
-
 describe("HeroBrand", () => {
-  it("renders the wordmark and motto", () => {
-    render(<HeroBrand />);
-
-    expect(
-      screen.getByRole("heading", { level: 1, name: "KAMIYON STUDIO" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(SITE_MOTTO)).toBeInTheDocument();
+  it("offers the game catalog and services from the garden", () => {
+    const { container } = render(<HeroBrand />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Games with heart.");
+    expect(screen.getByRole("link", { name: "Explore games" })).toHaveAttribute("href", "/games");
+    expect(screen.getByRole("link", { name: "Our services" })).toHaveAttribute("href", "/services");
+    expect(screen.getByRole("img", { name: /Kami-chan/ })).toBeVisible();
+    expect(container.querySelector("video")).toBeNull();
   });
 
-  it("glows the wordmark with the primary color instead of a drop shadow", () => {
-    render(<HeroBrand />);
-
-    const heading = screen.getByRole("heading", {
-      level: 1,
-      name: "KAMIYON STUDIO",
-    });
-    const glowHost = heading.parentElement;
-
-    expect(glowHost?.className).toMatch(/--color-primary/);
-    expect(glowHost?.className).toMatch(/0_0_/);
-    expect(heading.className).not.toMatch(/drop-shadow/);
+  it("renews Kami-chan’s greeting on every tap and clears it after two seconds", () => {
+    vi.useFakeTimers();
+    try {
+      render(<HeroBrand />);
+      const kami = screen.getByRole("button", { name: "Say hi to Kami-chan" });
+      const reply = screen.getByRole("status");
+      fireEvent.click(kami);
+      expect(reply).toHaveTextContent("Let’s play!");
+      act(() => vi.advanceTimersByTime(1000));
+      fireEvent.click(kami);
+      act(() => vi.advanceTimersByTime(1000));
+      expect(reply).toHaveTextContent("Hi there!");
+      act(() => vi.advanceTimersByTime(1000));
+      expect(reply).toBeEmptyDOMElement();
+    } finally {
+      vi.useRealTimers();
+    }
   });
-});
-
-it("offers direct paths to work and project inquiries", () => {
-  render(<HeroBrand />);
-  expect(screen.getByRole("link", { name: "View our work" })).toHaveAttribute("href", "/portfolio");
-  expect(screen.getByRole("link", { name: "Discuss a project" })).toHaveAttribute("href", "/contact");
 });

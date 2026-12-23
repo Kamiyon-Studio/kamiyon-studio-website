@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { INTERIM_CONTACT_FORM_URL, PUBLIC_EMAIL } from "@/lib/contact/channels";
 
 type FormStatus =
   | { kind: "idle" }
@@ -44,6 +45,7 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(20_000),
         body: JSON.stringify({ name, email, message, company, submissionId: submission.current.id }),
       });
 
@@ -52,9 +54,9 @@ export function ContactForm() {
       if (!response.ok || !body.success) {
         setStatus({
           kind: "error",
-          message:
-            body.error ??
-            "Something went wrong. Please try again or email us directly.",
+          message: response.status >= 500
+            ? "We couldn’t confirm delivery. Try again or use one of the links above."
+            : body.error ?? "Something went wrong. Please try again or email us directly.",
         });
         return;
       }
@@ -80,16 +82,18 @@ export function ContactForm() {
     <form
       onSubmit={onSubmit}
       className="relative max-w-[560px] space-y-5"
-      noValidate
+      method="post"
       aria-describedby="contact-form-status"
     >
       <div>
         <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">
-          Send a message
+          Send a <span className="hand">message</span>
         </h2>
         <p className="mt-3 text-sm text-[var(--text-secondary)] md:text-base">
-          Prefer email in-app? Tell us about your project and we will reply
-          soon. You can still use the Google Form or channels below anytime.
+          Tell us who it’s for, what you’d like us to make and any deadlines you have. You can also{" "}
+          <a className="underline underline-offset-4" href={`mailto:${PUBLIC_EMAIL}`}>email us</a>{" "}
+          or use our{" "}
+          <a className="underline underline-offset-4" href={INTERIM_CONTACT_FORM_URL}>Google Form</a>.
         </p>
       </div>
 
@@ -142,8 +146,10 @@ export function ContactForm() {
         >
           Message
         </label>
+        <p id="message-hint" className="text-sm text-[var(--text-muted)]">At least 10 characters.</p>
         <textarea
           id="contact-message"
+          aria-describedby="message-hint"
           name="message"
           required
           minLength={10}
@@ -189,7 +195,7 @@ export function ContactForm() {
         className="text-sm text-[var(--text-secondary)]"
       >
         {status.kind === "success"
-          ? "Thanks — your message is on its way. We will reply soon."
+          ? "Thanks, your message is on its way. We will reply soon."
           : null}
         {status.kind === "error" ? status.message : null}
       </p>

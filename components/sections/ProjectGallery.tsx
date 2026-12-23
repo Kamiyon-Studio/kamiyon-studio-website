@@ -27,9 +27,15 @@ export function ProjectGallery({ gallery }: ProjectGalleryProps) {
       {images.map(({ image, url }, index) => (
         <div
           key={image._key ?? `${url}-${index}`}
-          className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-sm)]"
+          className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] border-4 border-white bg-white shadow-[var(--shadow-md)]"
         >
-          <Image src={url} alt={image.alt ?? ""} fill className="object-cover" />
+          <Image
+            src={url}
+            alt={image.alt ?? ""}
+            fill
+            sizes="(max-width: 639px) 95vw, (max-width: 1023px) 46vw, 340px"
+            className="object-contain"
+          />
         </div>
       ))}
     </div>

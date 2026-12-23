@@ -1,32 +1,89 @@
-/* Story timeline — progress line, spine nodes, date labels, frame helpers */
+/* Index tabs, date ribbons and taped photos share the studio's paper palette. */
+.timeline-years button,
+.timeline-expand {
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 800;
+  color: var(--text-primary);
+  background: #fffdf8;
+  border: 2px solid var(--text-primary);
+  box-shadow: 0 3px var(--text-primary);
+}
+.timeline-years button {
+  padding: .5rem clamp(.5rem, 3vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  border-radius: .85rem .85rem .3rem .3rem;
+}
+.timeline-years button:hover, .timeline-expand:hover { background: #ffdeeb; }
+.timeline-years button[aria-current] {
+  background: #ff94b9;
+  box-shadow: inset 0 -4px #f4759c, 0 3px var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.timeline-section aside .timeline-years button {
+  font-size: 1.25rem;
+  border-radius: .3rem 1.25rem 1.25rem .3rem;
+  background-image: radial-gradient(circle at 1rem 50%, #fff9ef 3px, var(--text-primary) 3px 5px, transparent 5px);
+}
+.timeline-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border-radius: 2rem;
+  padding-inline: 1rem;
+  font-size: .9rem;
+}
+.timeline-expand svg { color: var(--color-sakura-ink); }
+.timeline-expand[aria-expanded=true] svg { rotate: 180deg; }
+.timeline-years button:active, .timeline-expand:active {
+  translate: 0 2px;
+  box-shadow: 0 1px var(--text-primary);
+}
+
+.timeline-spine {
+  width: 5px;
+  border-radius: 1rem;
+  background: #ffb9d2;
+  mask-image: repeating-linear-gradient(#000 0 9px, transparent 9px 15px);
+}
 
 .timeline-section [data-timeline-progress] {
+  transform: scaleY(0);
   will-change: transform;
 }
 
 .timeline-section .timeline-spine-node {
   position: absolute;
-  top: 0.5rem;
+  top: 0;
   left: 1rem;
   z-index: 1;
-  height: 0.75rem;
-  width: 0.75rem;
+  width: 2rem;
   translate: -50% 0;
   border-radius: 9999px;
-  border: 1px solid color-mix(in oklab, var(--color-ivory) 40%, transparent);
-  background: var(--color-charcoal);
+  background: #fffdf8;
+  outline: 2px solid var(--text-primary);
+  box-shadow: 0 4px var(--text-primary);
 }
+.timeline-section .timeline-spine-node use { animation: none; }
 
 @media (min-width: 768px) {
   .timeline-section .timeline-spine-node {
+    top: 50%;
     left: 50%;
+    translate: -50% -50%;
+    width: 2.5rem;
   }
 }
 
-.timeline-section .timeline-date-vertical {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  letter-spacing: 0.18em;
+.timeline-date {
+  display: inline-block;
+  padding: .33rem 1.35rem;
+  background: #ffd1e3;
+  clip-path: polygon(0 0,100% 0,calc(100% - .5rem) 50%,100% 100%,0 100%,.5rem 50%);
+  font-size: .875rem;
+  font-weight: 750;
+  color: var(--color-sakura-ink);
 }
 
 .timeline-section .timeline-entry-frame {
@@ -34,24 +91,30 @@
   aspect-ratio: 16 / 10;
   width: 100%;
   max-width: 28rem;
-  overflow: hidden;
-  border-radius: 0.75rem;
-  border: 1px solid color-mix(in oklab, var(--color-ivory) 20%, transparent);
-  background: var(--color-charcoal);
+  border-radius: .75rem;
+  border: clamp(6px, .7vw, 10px) solid white;
+  outline: 2px solid var(--text-primary);
+  box-shadow: 0 6px #ff91ae, 0 8px var(--text-primary), 0 16px 16px #9d375522;
+  background: white;
 }
+.timeline-entry-frame > img, .timeline-embla-viewport { border-radius: .35rem; }
+.timeline-entry-frame::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  top: -1.25rem;
+  left: 35%;
+  width: 30%;
+  height: 1.5rem;
+  rotate: -6deg;
+  background: repeating-linear-gradient(120deg, #ff86a9cc 0 7px, #ffb3ccdc 7px 14px);
+}
+.timeline-section [data-timeline-side="right"] .timeline-entry-frame::after { rotate: 6deg; }
 
 @media (min-width: 768px) {
   .timeline-section .timeline-entry-frame {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
   }
-}
-
-.timeline-section .timeline-zone-gutter-left {
-  padding-inline-end: 2rem;
-}
-
-.timeline-section .timeline-zone-gutter-right {
-  padding-inline-start: 2rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

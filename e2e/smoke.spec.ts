@@ -1,13 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-const staticRoutes = ["/", "/about", "/services", "/portfolio", "/blog", "/contact"];
+const staticRoutes = ["/", "/games", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"];
 
 const dynamicRoutes = [
   "/services/game-development",
-  "/portfolio/eclipse",
 ];
 
 const redirectedRoutes = ["/products", "/products/eclipse", "/community"];
+
+test("Motion Lab loads the image reveal and all parallax layers", async ({ page }) => {
+  await page.goto("/motion-lab");
+  const images = page.locator("main img");
+  await expect(images).toHaveCount(5);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
 
 test("renders a project linked from the portfolio", async ({ page }) => {
   await page.goto("/portfolio");
@@ -20,22 +29,35 @@ test("renders a project linked from the portfolio", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-for (const route of staticRoutes) {
+for (const route of [...staticRoutes, ...dynamicRoutes]) {
   test(`renders ${route} without error`, async ({ page }) => {
     const response = await page.goto(route);
 
     expect(response?.status()).toBeLessThan(400);
     await expect(page.locator("main")).toBeVisible();
     await expect(page).not.toHaveTitle("");
-  });
-}
-
-for (const route of dynamicRoutes) {
-  test(`renders ${route} without error`, async ({ page }) => {
-    const response = await page.goto(route);
-
-    expect(response?.status()).toBeLessThan(400);
-    await expect(page.locator("main")).toBeVisible();
+    const wrongTargets = await page.locator("a[href]").evaluateAll(links =>
+      (links as HTMLAnchorElement[]).filter(link => {
+        const external = /^https?:$/.test(link.protocol) && link.origin !== location.origin;
+        return external
+          ? link.target !== "_blank" || !link.relList.contains("noopener") || !link.relList.contains("noreferrer")
+          : link.target === "_blank";
+      }).map(link => link.href),
+    );
+    expect(wrongTargets).toEqual([]);
+    const footer = page.getByRole("contentinfo");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer.getByRole("link", { name: "Privacy" })).toBeInViewport();
+    if (route !== "/") {
+      // The old fixed background was visible over the footer but passed click checks.
+      const backdrop = page.locator(".garden-breeze");
+      const bottom = await backdrop.evaluate(el => el.getBoundingClientRect().bottom);
+      expect(bottom).toBeLessThanOrEqual(await footer.evaluate(el => el.getBoundingClientRect().top));
+      const looping = await page.evaluate(() =>
+        document.getAnimations().filter(animation => animation.effect?.getTiming().iterations === Infinity).length,
+      );
+      expect(looping).toBe(0);
+    }
   });
 }
 
@@ -56,13 +78,13 @@ test("renders a friendly 404 for an unknown route", async ({ page }) => {
   await expect(page.getByRole("link", { name: /back to home/i })).toBeVisible();
 });
 
-test("About page renders cinematic hero, story, timeline, and team", async ({
+test("About page renders the illustrated hero, story, timeline, and team", async ({
   page,
 }) => {
   const response = await page.goto("/about");
   expect(response?.status()).toBeLessThan(400);
 
-  await expect(page.getByRole("heading", { level: 1, name: "ABOUT US" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "About us." })).toBeVisible();
 
   await page.locator("#our-story").scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { level: 2, name: "OUR STORY" })).toBeVisible();
@@ -86,11 +108,13 @@ test("About page renders cinematic hero, story, timeline, and team", async ({
 
   await page.locator("#team").scrollIntoViewIfNeeded();
   await expect(page.locator("#team")).toBeVisible();
-  await expect(page.getByTestId("focus-rail")).toBeVisible();
+  const marquee = page.getByTestId("team-marquee");
+  await expect(marquee).toBeVisible();
+  await expect(marquee.locator('button[aria-haspopup="dialog"]').first()).toHaveAccessibleName(/\S/);
   await expect(
     page.getByRole("heading", { level: 2, name: /meet the team/i }),
   ).toBeVisible();
-  await expect(page.getByTestId("focus-rail-modal")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("About page layout holds at mobile width", async ({ page }) => {
@@ -98,7 +122,7 @@ test("About page layout holds at mobile width", async ({ page }) => {
   const response = await page.goto("/about");
   expect(response?.status()).toBeLessThan(400);
 
-  await expect(page.getByRole("heading", { level: 1, name: "ABOUT US" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "About us." })).toBeVisible();
   await page.locator("#our-story").scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { level: 2, name: "OUR STORY" })).toBeVisible();
   await page.locator("#timeline").scrollIntoViewIfNeeded();
@@ -108,13 +132,13 @@ test("About page layout holds at mobile width", async ({ page }) => {
   await expect(emptyState.or(entryList).first()).toBeVisible();
 });
 
-test("primary navigation shows six IA items plus Get in touch CTA", async ({ page }) => {
+test("primary navigation includes Games and the inquiry link", async ({ page }) => {
   await page.goto("/");
 
   const overlayNav = page.getByRole("navigation", { name: "Site sections" });
   await page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: /open menu/i }).click();
 
-  for (const label of ["Home", "About", "Services", "Portfolio", "Blog", "Contact", "Get in touch"]) {
+  for (const label of ["Home", "Games", "About", "Services", "Portfolio", "Blog", "Contact", "Get in touch"]) {
     await expect(overlayNav.getByRole("link", { name: label }).first()).toBeVisible();
   }
 
@@ -159,7 +183,7 @@ test("Services nav dropdown lists CMS children; Portfolio is a standalone link",
   ).toHaveCount(0);
 });
 
-test("five canonical service detail pages render", async ({ page }) => {
+test("five canonical service pages show a single capabilities row followed by a sample gallery", async ({ page }) => {
   for (const slug of [
     "game-development",
     "product-development",
@@ -169,7 +193,18 @@ test("five canonical service detail pages render", async ({ page }) => {
   ]) {
     const response = await page.goto(`/services/${slug}`);
     expect(response?.status()).toBeLessThan(400);
-    await expect(page.locator("main")).toBeVisible();
+    const service = page.locator("main .studio-service");
+    await expect(service.getByRole("heading", { name: /how we work/i })).toBeVisible();
+    const capabilities = service.getByRole("list", { name: "Capabilities" });
+    const rows = await capabilities.getByRole("listitem").evaluateAll(items =>
+      new Set(items.map(item => item.getBoundingClientRect().top)).size,
+    );
+    expect(rows, slug).toBe(1);
+    const gallery = service.getByRole("region", { name: /sample games/i });
+    await expect(gallery.getByRole("button")).toHaveCount(6);
+    expect(await gallery.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(
+      await capabilities.evaluate(el => el.getBoundingClientRect().bottom),
+    );
   }
 });
 

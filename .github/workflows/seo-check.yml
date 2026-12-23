@@ -44,7 +44,7 @@ jobs:
         run: pnpm seo:check
 
       - name: Live production endpoints
-        run: pnpm seo:check -- --live
+        run: node scripts/seo/verify-release.mjs production
         continue-on-error: false
 
       - name: Optional Search Console report

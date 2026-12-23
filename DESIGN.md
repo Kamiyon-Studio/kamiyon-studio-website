@@ -1,49 +1,52 @@
 ---
 name: Kamiyon Studio
-description: Sakura pink, warm charcoal, and clear editorial hierarchy.
+description: Animated pink blossoms, plum type and illustrated game chapters on cream.
 colors:
-  sakura: "#ff7998"
-  sakura-ink: "#ff9aaf"
-  gold: "#e9c080"
-  charcoal: "#201013"
-  ivory: "#f8f8f8"
-  secondary-surface: "#2a181c"
-  accent-surface: "#3a1f28"
-  card-surface: "#2e1a20"
-  secondary-text: "#c4b4b8"
-  muted-text: "#b9a3aa"
-  border: "rgba(255, 121, 152, 0.28)"
+  sakura: "#df145a"
+  sakura-ink: "#ae164d"
+  gold: "#eba338"
+  charcoal: "#371633"
+  ivory: "#fff9ef"
+  secondary-surface: "#ffe3ec"
+  accent-surface: "#ffd1e3"
+  card-surface: "#ffffff"
+  text-on-accent: "#ffffff"
+  secondary-text: "#67445b"
+  muted-text: "#76546a"
+  border: "#bc527847"
 typography:
   display:
-    fontFamily: "Geologica, sans-serif"
-    fontSize: "clamp(2.75rem, 5.4vw, 4.5rem)"
-    fontWeight: 600
-    lineHeight: 1.06
+    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(52px, 7.15vw, 116px)"
+    fontWeight: 900
+    lineHeight: 0.99
     letterSpacing: "-0.035em"
   page-title:
-    fontFamily: "Geologica, sans-serif"
-    fontSize: "clamp(2.5rem, 6vw, 4.75rem)"
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.035em"
+    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.75rem, 6vw, 6.25rem)"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.055em"
   section-title:
-    fontFamily: "Geologica, sans-serif"
-    fontSize: "clamp(2rem, 4.5vw, 4rem)"
-    fontWeight: 600
-    lineHeight: 1.12
-    letterSpacing: "-0.03em"
+    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.5rem, 4.8vw, 4.875rem)"
+    fontWeight: 900
+    lineHeight: 1.02
+    letterSpacing: "-0.055em"
   lead:
-    fontFamily: "Montserrat, sans-serif"
-    fontSize: "clamp(1rem, 1.5vw, 1.125rem)"
-    fontWeight: 400
-    lineHeight: 1.75
-  button:
-    fontFamily: "Geologica, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.05rem, 1.45vw, 1.25rem)"
     fontWeight: 500
-    lineHeight: 1.4
+    lineHeight: 1.6
+  button:
+    fontFamily: "ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(15px, 1.2vw, 18px)"
+    fontWeight: 750
+    lineHeight: 1.2
+    letterSpacing: "-0.025em"
 rounded:
-  button: "16px"
+  button: "4rem"
+  input: "16px"
   card: "16px"
   band: "32px"
   pill: "9999px"
@@ -52,34 +55,34 @@ spacing:
   gutter-tablet: "1.5rem"
   gutter-desktop: "2rem"
   card-content: "1.5rem"
-  intro-bottom: "3rem"
+  intro-bottom: "clamp(2.25rem, 4.5vw, 4.5rem)"
 components:
   button-primary:
     backgroundColor: "{colors.sakura}"
+    textColor: "{colors.text-on-accent}"
+    rounded: "{rounded.button}"
+    typography: "{typography.button}"
+    padding: "1em 1.55em"
+  button-secondary:
+    backgroundColor: "transparent"
     textColor: "{colors.charcoal}"
     rounded: "{rounded.button}"
     typography: "{typography.button}"
-    padding: "0.75rem 1.5rem"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.ivory}"
-    rounded: "{rounded.button}"
-    typography: "{typography.button}"
-    padding: "0.75rem 1.5rem"
+    padding: "1em 1.55em"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.sakura-ink}"
     rounded: "{rounded.button}"
     typography: "{typography.button}"
-    padding: "0.75rem 1.5rem"
+    padding: "1em 1.55em"
   contact-input:
     backgroundColor: "{colors.card-surface}"
-    textColor: "{colors.ivory}"
-    rounded: "{rounded.button}"
-    padding: "0.625rem 0.75rem"
+    textColor: "{colors.charcoal}"
+    rounded: "{rounded.input}"
+    padding: "0.85rem 1rem"
   project-card:
     backgroundColor: "{colors.card-surface}"
-    textColor: "{colors.ivory}"
+    textColor: "{colors.charcoal}"
     rounded: "{rounded.card}"
   info-badge:
     backgroundColor: "{colors.accent-surface}"
@@ -88,113 +91,49 @@ components:
     padding: "0.25rem 0.75rem"
 ---
 
-# Design System: Kamiyon Studio
+# Kamiyon Studio design system
 
-## Overview
+Use the [Blossom Garden opening](components/sections/HeroBrand.tsx) and [Storybook game chapters](components/sections/GameChapters.tsx) as the visual references.
+The [global tokens](app/globals.css) define the colors and type families.
+[Public page styles](app/%28frontend%29/studio.css) set heading sizes, controls and layout.
+The [UI guide](context/ui-context.md) covers each page, the characters and accessibility checks.
 
-Last extracted from implementation: 12 November 2026.
-The current public website uses sakura pink against warm charcoal, with ivory text and restrained rose-tinted surfaces.
-This document records the existing identity and the approved frontend consistency work; it does not introduce new company claims or a replacement brand.
+## Color and type
 
-Shared headings, buttons, containers, and surfaces establish continuity across marketing pages and detail pages.
-The homepage and interior opening heroes are static, so their content does not depend on scroll animation or video playback.
-Other existing animation systems remain in use and retain reduced-motion behavior and their pause controls.
+- Set plum text on cream or pale pink, with white labels on sakura buttons.
+  Use deeper sakura ink for links and gold for details such as the award laurels.
+- Pair heavy system sans with locally hosted Pacifico for a pink word in each main heading.
+  Keep game titles, navigation, body text and controls in system sans.
+  Give page titles up to 23 characters of measure and introductory paragraphs up to 56.
+  Keep long article headings smaller so they fit narrow screens.
+- Carry the pink sky and flowering branches across public pages.
+  Use ten falling petals in the homepage hero and four in the footer.
+  Keep moving decoration clear of text and controls.
 
-**Key Characteristics:**
+## Layout and artwork
 
-- Sakura pink actions and emphasis, with charcoal text on pink fills.
-- Geologica headings and controls paired with Montserrat supporting copy.
-- Compact interior openings, readable text measures, and consistent container gutters.
-- Real project content and imagery, with explicit empty or placeholder states where applicable.
+Use [Container](components/ui/Container.tsx) for standard page gutters and `.studio-wrap` for centered sections up to 1240 px wide.
 
-Sources: `app/globals.css`, `app/themes/kamiyon.css`, `components/ui/Container.tsx`, `components/ui/Button.tsx`, `components/sections/HeroOpening.tsx`, `components/sections/PageOpeningHero.tsx`, and `lib/ui/display-heading.ts`.
-The Impeccable engine was unavailable, so this record was extracted directly from source rather than generated by its detector.
-Rendered verification is recorded separately by the orchestrator; this document makes no screenshot or deployment claim.
-Older light-only statements in `context/ui-context.md` conflict with the current implementation and are preserved as historical context, not silently repaired here.
+Keep **Start a project** in the header and **Explore games** and **Our services** in the hero.
+Frame Kami-chan with blossoms and rolling hills, keeping her full silhouette visible as she moves.
+Show a still first view for reduced motion.
+Stop a scrolling row on hover or keyboard focus.
 
-## Colors
-
-Sakura is the primary brand accent; the lighter sakura ink serves text, focus, and hover states on dark surfaces.
-Gold remains a secondary accent in existing components rather than a competing primary action color.
-Charcoal is the page ground, ivory the main text, and rose-tinted secondary, accent, and card surfaces separate content without changing the palette.
-Secondary and muted text use their dedicated tokens rather than arbitrary opacity.
-
-**The Accent Contrast Rule.** Pink action fills use charcoal text; dark surfaces use ivory or the lighter sakura ink.
-
-Text selection uses sakura with charcoal text.
-Text carets use sakura, and the scrollbar pairs sakura with the page ground.
-
-## Typography
-
-Geologica supplies the display, heading, navigation, and control voice.
-Montserrat supplies supporting paragraphs and form text.
-Both are loaded through the existing Next.js font configuration.
-
-The homepage has its own display scale; interior page titles and section titles use the shared scales in the frontmatter.
-Interior titles balance lines and are limited to eighteen characters of measure, while lead copy is limited to sixty characters.
-The shared section title has no decorative glow.
-
-**The Shared Scale Rule.** Reuse the page and section heading treatments before introducing a route-specific size.
-
-## Layout
-
-The shared container is centered at a maximum width of eighty rem, with mobile, tablet, and desktop gutters recorded above.
-Interior openings share top clearance of `clamp(7rem, 12vw, 10rem)`, three rem of bottom space, and a subtle bottom divider.
-Supporting text sits below the title, and content sections continue in the same container alignment.
-
-The homepage pairs a capabilities-led heading with real published project evidence in two columns, stacking them on smaller screens.
-The project panel uses ivory with charcoal text and preserves the full composition of available project artwork.
-When a real project has no artwork, its actual positioning and gameplay details provide the evidence instead.
-Services use divided title-and-capability rows, stacked on mobile, without decorative placeholder images.
-Portfolio cards and article lists preserve their distinct content formats instead of forcing every page into an identical card layout.
-
-## Elevation & Depth
-
-The updated project cards use a tinted surface and border without a hover shadow or tilt.
-Service rows use a single dividing border, without a surrounding card or shadow.
-Other legacy components still consume the global small, medium, and large shadow tokens.
-This is a restrained shared treatment, not a claim that every component is shadow-free.
-
-## Shapes
-
-Buttons, form fields, and cards use gently rounded sixteen-pixel corners.
-Pill shapes remain for compact badges and existing navigation actions.
-Service rows use open spacing and a stable two-column layout rather than clipped copy panels.
+On Home, connect the three games with a dotted path and omit chapter labels.
+Alternate the illustrated pages and text on desktop, then stack each image above its credit, description and actions on mobile.
+Keep gameplay previews legible and show the platform next to each build.
+Give Chainy and Cryptita Plays space beside their joint project and both participation links.
+Show the client’s name on commissioned projects.
+If artwork is missing, use the title or verified controls.
 
 ## Components
 
-### Buttons
-
-The shared `Button` renders a native button or an appropriate link, without decorative WebGL work.
-Primary actions use sakura; secondary actions use an outlined transparent surface; ghost actions use sakura ink.
-All variants have a minimum default height of three rem, with small and large sizes supported.
-Hover transitions change background and border colors; reduced motion disables those transitions.
-Disabled buttons and links are visibly dimmed and cannot activate.
-
-### Cards and lists
-
-Project cards lead with an image or a typographic project-title fallback and retain project metadata and case-study links.
-Service rows pair the existing title with its description, up to three capabilities, and the service link.
-Capabilities use the existing gold accent for secondary emphasis.
-Blog entries use a divided list with dates rather than decorative card wrappers.
-
-### Inputs and badges
-
-Contact fields use card surfaces, shared rounded corners, a rose border, and visible focus outlines.
-Form pending, validation, error, and success behavior remains functional rather than encoded only by color.
-Badges retain their distinction between informational labels and explicit placeholders.
-
-### Navigation
-
-The existing logo and menu trigger open a full-screen navigation dialog.
-Its route links, service submenu, keyboard containment, Escape handling, and focus restoration remain unchanged by this visual pass.
-Navigation uses the brand display font and sakura interaction treatments.
-
-## Do's and Don'ts
-
-- Do reuse semantic color tokens, the shared container, and shared heading scales.
-- Do keep controls readable and keyboard-operable in loading, disabled, and error states.
-- Do preserve actual CMS content, link destinations, and truthful empty states.
-- Don't reintroduce parallax or autoplay video into the opening heroes.
-- Don't use white text on the primary pink action fill.
-- Don't treat legacy light-only documentation as evidence that the current site has a theme switcher.
+- Use [Button](components/ui/Button.tsx) for actions.
+  Give controls a visible keyboard focus indicator and a minimum height of 44 pixels.
+  Keep disabled links and buttons inactive.
+- Pair service titles with a short description, up to three capabilities and a link to the detail page.
+  Use horizontal dividers and stack columns on small screens.
+- Use 16-pixel corners for contact fields and project artwork.
+  Keep form errors next to the relevant field and preserve the message through retries.
+- Keep desktop links and the full-screen menu consistent.
+  Return keyboard focus to the menu trigger on dismissal.

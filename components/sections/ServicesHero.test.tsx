@@ -4,10 +4,10 @@ import { describe, expect, it } from "vitest";
 import { ServicesHero } from "./ServicesHero";
 
 describe("ServicesHero", () => {
-  it("renders SERVICES as the only hero message", () => {
+  it("uses the paired heading in the services opening", () => {
     render(<ServicesHero />);
 
-    const heading = screen.getByRole("heading", { level: 1, name: "SERVICES" });
+    const heading = screen.getByRole("heading", { level: 1, name: "Our services." });
     const hero = heading.closest("section");
 
     expect(hero).toHaveAttribute("id", "services-hero");

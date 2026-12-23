@@ -12,8 +12,6 @@ const PRODUCTION_DISALLOW = [
   "/api/",
   "/studio",
   "/studio/",
-  "/motion-lab",
-  "/motion-lab/",
 ] as const;
 
 /**

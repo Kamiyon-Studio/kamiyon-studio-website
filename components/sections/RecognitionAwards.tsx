@@ -1,7 +1,7 @@
-import { AnimatedSection } from "@/components/animation/AnimatedSection";
+import type { CSSProperties } from "react";
+
 import { Container } from "@/components/ui/Container";
 import { LaurelBadge } from "@/components/ui/laurel-badge";
-import { WordPullUp } from "@/components/ui/WordPullUp";
 import type { Award } from "@/lib/cms/types";
 
 type RecognitionAwardsProps = {
@@ -10,17 +10,6 @@ type RecognitionAwardsProps = {
   heading?: string;
   summary?: string;
 };
-
-/** Widen the grid past two columns only when there is enough to fill it. */
-function gridColumnsClass(count: number): string {
-  if (count <= 1) {
-    return "grid-cols-1";
-  }
-  if (count === 2) {
-    return "grid-cols-1 sm:grid-cols-2";
-  }
-  return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
-}
 
 export function RecognitionAwards({
   awards,
@@ -32,59 +21,41 @@ export function RecognitionAwards({
     return null;
   }
 
-  // Home shows `homePage.awards` in array order (RFC §1.1). Do not re-sort by document.order.
-  const ordered = awards;
-
-
   return (
     <section
       id="home-recognition"
       data-nav-theme="dark"
       aria-labelledby="home-recognition-heading"
+      tabIndex={awards.length >= 4 ? 0 : undefined}
       className="scroll-mt-4 bg-[var(--bg-secondary)] py-16 md:py-24"
     >
       <Container>
-        <div className="max-w-[680px]">
-          <AnimatedSection as="div">
-            <p className="text-sm font-semibold uppercase tracking-wide text-sakura-ink">
-              {eyebrow}
-            </p>
-          </AnimatedSection>
-          <WordPullUp
-            as="h2"
-            id="home-recognition-heading"
-            words={heading}
-            className="mt-3"
-          />
-          {summary ? (
-            <AnimatedSection as="div" delay={0.08}>
-              <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] md:text-lg">
-                {summary}
-              </p>
-            </AnimatedSection>
-          ) : null}
-        </div>
-
-        <AnimatedSection as="div" className="mt-10 md:mt-14" delay={0.12}>
-          <ul
-            className={`grid gap-8 md:gap-10 ${gridColumnsClass(ordered.length)}`}
-            data-testid="recognition-grid"
-          >
-            {ordered.map((award) => (
-              <li key={award.id}>
-                <LaurelBadge
-                  label={award.label}
-                  title={award.title}
-                  organization={award.organization}
-                  year={award.year}
-                  isPlaceholder={award.isPlaceholder}
-                  placeholderLabel={award.placeholderLabel}
-                />
-              </li>
-            ))}
-          </ul>
-        </AnimatedSection>
+        <h2 id="home-recognition-heading">
+          {heading === "Awards & recognition" ? (
+            <>Awards &amp; <span className="hand">recognition.</span></>
+          ) : heading}
+        </h2>
+        {eyebrow && <p className="mt-3 text-sakura-ink">{eyebrow}</p>}
+        {summary && <p className="mt-4 text-[var(--text-secondary)] md:text-lg">{summary}</p>}
       </Container>
+      <ul
+        className="studio-marquee"
+        data-testid="recognition-grid"
+        style={{ "--items": awards.length } as CSSProperties}
+      >
+        {awards.map((award, index) => (
+          <li key={award.id} style={{ "--index": index } as CSSProperties}>
+            <LaurelBadge
+              label={award.label}
+              title={award.title}
+              organization={award.organization}
+              year={award.year}
+              isPlaceholder={award.isPlaceholder}
+              placeholderLabel={award.placeholderLabel}
+            />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

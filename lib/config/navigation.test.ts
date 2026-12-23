@@ -6,16 +6,16 @@ import { CONTACT_CTA, PRIMARY_NAV_ITEMS } from "./navigation";
 
 const EXPECTED_PRIMARY_NAV = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "Games", href: "/games" },
   { label: "Services", href: "/services" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
 describe("PRIMARY_NAV_ITEMS", () => {
-  it("lists six primary nav links in locked order", () => {
-    expect(PRIMARY_NAV_ITEMS).toHaveLength(6);
+  it("places games and services together in the primary navigation", () => {
     expect([...PRIMARY_NAV_ITEMS]).toEqual([...EXPECTED_PRIMARY_NAV]);
   });
 

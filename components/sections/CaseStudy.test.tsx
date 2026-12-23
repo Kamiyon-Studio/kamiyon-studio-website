@@ -31,13 +31,31 @@ const baseCaseStudy: CaseStudyType = {
 };
 
 describe("CaseStudy", () => {
+  it("offers the first store as a single action before the case study", () => {
+    render(<CaseStudy caseStudy={{ ...baseCaseStudy, externalLinks: [
+      { label: "Play on itch.io", url: "https://kamiyon-studio.itch.io/eclipse", kind: "store" },
+      { label: "More info", url: "https://example.org/details", kind: "website" },
+    ] }} />);
+    const action = screen.getByRole("link", { name: "Play on itch.io" });
+    expect(action.closest("header")).not.toBeNull();
+    expect(action).toHaveAttribute("href", "https://kamiyon-studio.itch.io/eclipse");
+    expect(screen.getByRole("link", { name: "More info" })).toHaveAttribute("href", "https://example.org/details");
+  });
+
   it("renders challenge, solution, and impact sections", () => {
     render(<CaseStudy caseStudy={baseCaseStudy} />);
 
+    expect(screen.getByText(baseCaseStudy.shortDescription).closest("header")).toBeNull();
     expect(screen.getByRole("heading", { name: "Challenge" })).toBeInTheDocument();
     expect(screen.getByText("A generic challenge.")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Solution" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Impact" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "All projects" })).toHaveAttribute("href", "/portfolio");
+  });
+
+  it("keeps the challenge once when there is no separate project description", () => {
+    render(<CaseStudy caseStudy={{ ...baseCaseStudy, shortDescription: "" }} />);
+    expect(screen.getByText(baseCaseStudy.challenge)).toBeInTheDocument();
   });
 
   it("only renders a lessons-learned section when provided", () => {
@@ -57,10 +75,12 @@ describe("CaseStudy", () => {
     expect(screen.getByText("Placeholder case study")).toBeInTheDocument();
   });
 
-  it("renders the gallery empty state when there are no gallery images", () => {
-    render(<CaseStudy caseStudy={baseCaseStudy} />);
+  it("reserves the gallery empty state for demo projects", () => {
+    const { rerender } = render(<CaseStudy caseStudy={baseCaseStudy} />);
 
     expect(screen.getByText("Gallery coming soon.")).toBeInTheDocument();
+    rerender(<CaseStudy caseStudy={{ ...baseCaseStudy, isPlaceholder: false }} />);
+    expect(screen.queryByRole("heading", { name: "Gallery" })).not.toBeInTheDocument();
   });
 
   it("hides the placeholder badge when isPlaceholder is false", () => {

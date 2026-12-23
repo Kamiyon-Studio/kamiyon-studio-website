@@ -14,7 +14,7 @@ import {
 
 describe("contact channels", () => {
   it("exposes operator-provided public contact values", () => {
-    expect(PUBLIC_EMAIL).toBe("kamiyonstudio@gmail.com");
+    expect(PUBLIC_EMAIL).toBe("contact@kamiyonstudio.com");
     expect(FACEBOOK_PAGE_URL).toBe("https://www.facebook.com/kamiyonstudio");
     expect(LINKEDIN_COMPANY_URL).toBe(
       "https://www.linkedin.com/company/105066188/"
