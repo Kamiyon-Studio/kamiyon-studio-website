@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 
 import { Blossoms, Flowers, GardenHills } from "./Blossoms";
+import { homeCopy } from "@/lib/cms/page-copy";
+import { externalTarget } from "@/lib/cms/editor-link";
 import styles from "./Garden.module.css";
 
 function PixelHeart() {
@@ -19,9 +21,8 @@ function PixelHeart() {
   );
 }
 
-const greetings = ["Let’s play!", "Hi there!", "Yay!"];
-
-function KamiChan() {
+function KamiChan({copy}: {copy: typeof homeCopy}) {
+  const {greetings, mascot, greetingLabel} = copy;
   const [wave, setWave] = useState(0);
   useEffect(() => {
     if (!wave) return;
@@ -34,12 +35,12 @@ function KamiChan() {
       <button
         type="button"
         className={styles.kami}
-        aria-label="Say hi to Kami-chan"
+        aria-label={greetingLabel}
         onClick={() => setWave(n => n + 1)}
       >
         <Image
-          src="/assets/characters/kami-chan.webp"
-          alt="Kami-chan, Kamiyon Studio’s mascot, waving with a game controller"
+          src={mascot.url}
+          alt={mascot.alt}
           width={1254}
           height={1254}
           preload
@@ -62,7 +63,7 @@ function KamiChan() {
   );
 }
 
-export function HeroBrand() {
+export function HeroBrand({copy = homeCopy}: {copy?: typeof homeCopy}) {
   return (
     <section id="home-hero" className={styles.garden} aria-label="Studio opening">
       <div className={styles.scene}>
@@ -70,17 +71,14 @@ export function HeroBrand() {
         <Blossoms branches petalCount={10} />
         <div className={styles.content}>
           <div className={styles.copy}>
-            <h1>Games with <br /><em className="hand">heart.</em> <PixelHeart /></h1>
-            <p>
-              We’re Kamiyon Studio, an indie team in the Philippines making
-              original games and creating playful experiences for clients.
-            </p>
+            <h1>{copy.heroTitle} <br /><em className="hand">{copy.heroAccent}</em> <PixelHeart /></h1>
+            <p>{copy.intro}</p>
             <div className={styles.actions}>
-              <Link href="/games" className="studio-button studio-button--primary">
-                <Gamepad2 aria-hidden /> Explore games
+              <Link href={copy.explore.href} {...externalTarget(copy.explore.href)} className="studio-button studio-button--primary">
+                <Gamepad2 aria-hidden /> {copy.explore.label}
               </Link>
-              <Link href="/services" className="studio-link">
-                Our services <ArrowRight size={18} aria-hidden />
+              <Link href={copy.servicesLink.href} {...externalTarget(copy.servicesLink.href)} className="studio-link">
+                {copy.servicesLink.label} <ArrowRight size={18} aria-hidden />
               </Link>
             </div>
           </div>
@@ -95,7 +93,7 @@ export function HeroBrand() {
             </svg>
             <Sparkle className={styles.star} aria-hidden />
             <Sparkle className={styles.star} aria-hidden />
-            <KamiChan />
+            <KamiChan copy={copy} />
           </div>
         </div>
       </div>

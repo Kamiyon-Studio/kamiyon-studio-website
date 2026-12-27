@@ -6,11 +6,8 @@ import { usePathname } from "next/navigation";
 
 import { Blossoms, Flowers } from "@/components/sections/Blossoms";
 import { SameRouteLink } from "@/components/ui/SameRouteLink";
-import {
-  SocialPlatformIcon,
-  SOCIAL_PLATFORM_LABELS,
-} from "@/components/ui/social-platform-icons";
-import type { NavItem, NavSocialLink } from "@/lib/config/navigation";
+import { SocialPlatformIcon } from "@/components/ui/social-platform-icons";
+import { FOOTER_LEGAL_LINKS, type NavItem, type NavSocialLink } from "@/lib/config/navigation";
 import { prefersReducedMotion } from "@/lib/motion/reduced-motion";
 import {
   DEFAULT_FOOTER_COPYRIGHT_SUFFIX,
@@ -26,6 +23,8 @@ import "./motion-footer.css";
 const currentYear = new Date().getFullYear();
 
 export type CinematicFooterProps = {
+  logoSrc?: string;
+  legalLinks?: readonly NavItem[];
   siteName: string;
   footerMotto: string;
   navItems: readonly NavItem[];
@@ -41,7 +40,7 @@ export type CinematicFooterProps = {
 
 function SocialLink({ link }: { link: NavSocialLink }) {
   const platform = link.platform;
-  const label = platform ? SOCIAL_PLATFORM_LABELS[platform] : link.label;
+  const label = link.label;
   const icon = platform ? <SocialPlatformIcon platform={platform} /> : link.label;
   if (link.comingSoon) {
     return (
@@ -50,17 +49,14 @@ function SocialLink({ link }: { link: NavSocialLink }) {
       </span>
     );
   }
-  const email = platform === "email";
   return (
-    <a
+    <SameRouteLink
       className="footer-social-icon"
-      href={email && !link.href.startsWith("mailto:") ? `mailto:${link.href}` : link.href}
+      href={link.href}
       aria-label={label}
-      rel={email ? undefined : "noopener noreferrer"}
-      target={email ? undefined : "_blank"}
     >
       {icon}
-    </a>
+    </SameRouteLink>
   );
 }
 
@@ -70,6 +66,8 @@ function scrollToTop() {
 }
 
 export function CinematicFooter({
+  logoSrc = "/logo.svg",
+  legalLinks = FOOTER_LEGAL_LINKS,
   siteName,
   footerMotto,
   navItems,
@@ -101,13 +99,13 @@ export function CinematicFooter({
       <div className="footer-details">
         <div>
           <SameRouteLink className="footer-signature" href="/">
-            <Image width={52} height={52} src="/logo.svg" unoptimized alt="" />
+            <Image width={52} height={52} src={logoSrc} unoptimized alt="" className="aspect-square object-contain" />
             {siteName}
           </SameRouteLink>
           <p className="footer-motto">{footerMotto}</p>
           {socialLinks.length > 0 && (
             <nav aria-label="Connect" className="footer-socials">
-              {socialLinks.map(link => <SocialLink key={link.label} link={link} />)}
+              {socialLinks.map(link => <SocialLink key={link.platform ?? link.label} link={link} />)}
             </nav>
           )}
         </div>
@@ -138,8 +136,9 @@ export function CinematicFooter({
           <p>© {currentYear} {siteName}. {footerCopyrightSuffix}</p>
           <p>{footerLocationPrefix}{footerLocation}</p>
         </div>
-        <SameRouteLink href="/privacy">Privacy</SameRouteLink>
-        <SameRouteLink href="/terms">Website terms</SameRouteLink>
+        {legalLinks.map(({ label, href }) => (
+          <SameRouteLink key={href} href={href}>{label}</SameRouteLink>
+        ))}
         <button type="button" onClick={scrollToTop} aria-label="Back to top">
           <ArrowUp size={21} aria-hidden />
         </button>

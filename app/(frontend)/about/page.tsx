@@ -13,7 +13,7 @@ import { getCmsImageUrl } from "@/lib/cms/image";
 import { getAboutPage, getTeamMembers } from "@/lib/cms/queries";
 import type { StoryTimelineEntry } from "@/lib/cms/types";
 import type { TimelineEntryV2, TimelineImage } from "@/lib/timeline";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSitePageMetadata as buildPageMetadata } from "@/lib/site-settings/metadata";
 
 async function getAboutPageContent() {
   const [aboutPage, teamMembers] = await Promise.all([
@@ -95,23 +95,18 @@ export default async function AboutPage() {
   const timelineEntries = toTimelineEntries(aboutPage.timelineEntries, asOf);
   const timelineHeading =
     aboutPage.timelineHeading.trim() || aboutPageFallback.timelineHeading;
-  const timelineSummary =
-    aboutPage.timelineSummary.trim() || aboutPageFallback.timelineSummary;
-  const storySections =
-    aboutPage.storySections.length > 0
-      ? aboutPage.storySections
-      : aboutPageFallback.storySections;
 
   return (
     <>
       <AboutHero aboutPage={aboutPage} hasTeam={teamMembers.length > 0} />
-      <OurStory storySections={storySections} />
+      <OurStory storySections={aboutPage.storySections} heading={aboutPage.storyHeading} />
       <StoryTimeline
         heading={timelineHeading}
-        summary={timelineSummary}
+        summary={aboutPage.timelineSummary}
+        labels={aboutPage.timelineLabels}
         entries={timelineEntries}
       />
-      <TeamGrid teamMembers={teamMembers} />
+      <TeamGrid teamMembers={teamMembers} heading={aboutPage.teamHeading} profileLabel={aboutPage.profileLabel} />
     </>
   );
 }

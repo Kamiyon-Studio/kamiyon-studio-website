@@ -6,11 +6,13 @@ import { useState, type JSX } from "react";
 import { Flowers } from "@/components/sections/Blossoms";
 import type { TimelineEntryV2 } from "@/lib/timeline";
 import { cn } from "@/lib/utils";
+import { timelineDefaults } from "@/lib/cms/people-pages";
 
 import { TimelineEntryMedia } from "./timeline-entry-media";
 
 export type TimelineEntryCardProps = {
   entry: TimelineEntryV2;
+  labels?: typeof timelineDefaults;
   side: "left" | "right";
   /** WS-D scrolls to this id; WS-E supplies it. */
   anchorId?: string;
@@ -19,6 +21,7 @@ export type TimelineEntryCardProps = {
 
 export function TimelineEntryCard({
   entry,
+  labels = timelineDefaults,
   side,
   anchorId,
   className,
@@ -62,7 +65,7 @@ export function TimelineEntryCard({
 
           {entry.planned ? (
             <p className="mt-2 text-sm font-semibold text-sakura-ink">
-              Planned milestone
+              {labels.plannedLabel}
             </p>
           ) : null}
           {isJoin && entry.rosterMember?.role ? (
@@ -98,12 +101,12 @@ export function TimelineEntryCard({
             aria-expanded={expanded}
             aria-label={
               expanded
-                ? `Read less about ${entry.title}`
-                : `Read more about ${entry.title}`
+                ? `${labels.collapseLabel} about ${entry.title}`
+                : `${labels.expandLabel} about ${entry.title}`
             }
             onClick={() => setExpanded((value) => !value)}
           >
-            {expanded ? "Read less" : "Read more"}
+            {expanded ? labels.collapseLabel : labels.expandLabel}
             <ChevronDown size={17} strokeWidth={3} aria-hidden="true" />
           </button>
         </article>

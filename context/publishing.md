@@ -1,20 +1,35 @@
 # Publish a project or studio update
 
-Sign in at [Kamiyon Studio](https://kamiyonstudio.com/studio).
-New fields appear after the hosted Studio is deployed.
-Staging and production use the same published dataset.
+Use the [staging editor](https://kamiyon-web-staging.sanity.studio/) to try changes on the [test website](https://kamiyon-studio-website-staging.limosnerosherwin.workers.dev).
+Use the [live editor](https://kamiyon-web.sanity.studio/) to change [kamiyonstudio.com](https://kamiyonstudio.com).
+Publishing on staging only updates staging.
+Repeat approved changes in the live editor, including uploads.
+Allow a minute for the cache to refresh, then reload the page.
 Keep unreleased work in drafts and confidential files out of public media storage.
+
+## Where to make changes
+
+- **Site Settings** controls navigation, shared contact details, footer and default search previews.
+- **Home Page**, **Games Page** and **Portfolio Page** each have their own ordered cards.
+  Drag cards to reorder them.
+  Choose a project to inherit its details, then fill in only the fields you want to change for this page.
+  A cover is the first frame and extra slides follow it.
+  Keep Chainy’s account name hidden when replacing its cover.
+- **Services Page** introduces the services.
+  Choose **Service details** to edit a service, its capabilities and gallery.
+- Choose **About Page**, **Contact Page**, **Blog Page**, **Privacy Notice** or **Website Terms** for the corresponding page.
+  Edit team members, awards and partners in their own collections.
+- After publishing, check both desktop and mobile, including links, image crops and the search preview.
+  Fonts, animations and page layouts are managed by the website.
 
 ## For editors
 
-1. Choose **Portfolio** for games, products and client work, or **Blog & news** for articles, events and devlogs.
+1. Choose **Project details** for games, products and client work, or **Blog & news** for articles, events and devlogs.
    Generate a page address from the title once and keep it stable after publishing.
 2. For a project, select the service, project type, status and client.
    Describe your contribution and use **Media** → **External links** → **Store** for a play or download button.
    The first Store link appears under the project introduction.
    Check all destinations signed out.
-   The four original game records have [verified itch.io destinations](https://kamiyon-studio.itch.io/) until their links are supplied in Studio.
-   Include the game link when adding a press kit or other links to those records.
    For a story, add a byline and body.
    Add a cover, useful image descriptions, a factual search title and a short summary.
    Check rights to the artwork and client names.
@@ -23,7 +38,7 @@ Keep unreleased work in drafts and confidential files out of public media storag
    Search exclusion still allows direct visits and listing links.
    Publish at launch, then check the listing, detail page and [RSS feed](https://kamiyonstudio.com/feed.xml).
    Leave `coming-soon` and `studio-notes-july-update` reserved for the retired samples.
-   To feature a project, add its reference to **Home Page** and publish that document too.
+   To list a project, add a card to each relevant page and publish those pages too.
 4. After connecting Buffer, check **Share on social channels** for an approved launch.
    For projects this is under **SEO**.
    You can check it on first publication or republish after verifying the link.

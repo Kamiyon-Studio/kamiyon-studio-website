@@ -135,6 +135,25 @@ describe("TeamGrid", () => {
 });
 
 describe("mapTeamProfiles", () => {
+  it("keeps edited roles and portraits for legacy IDs, and skips unavailable or unsafe profile links", () => {
+    const person = {
+      ...members[0]!,
+      _id: "0bb2c854-592f-45ed-98c9-973d406252ec",
+      name: "Luis Cabrido III",
+      role: "Studio artist",
+      photo: { url: "/assets/photo.webp" },
+      inkPortrait: { url: "/assets/ink.webp", alt: "A portrait" },
+      socialLinks: [
+        { platform: "x" as const, label: "X", url: "javascript:alert(1)" },
+        { platform: "github" as const, label: "GitHub", url: "https://example.com", isPlaceholder: true },
+      ],
+    };
+    const [portrait, photo] = mapTeamProfiles([person, { ...person, usePhoto: true }]);
+    expect(portrait).toMatchObject({ meta: "Studio artist", imageSrc: "/assets/ink.webp", imageAlt: "A portrait" });
+    expect(portrait?.href).toBeUndefined();
+    expect(photo?.imageSrc).toBe("/assets/photo.webp");
+  });
+
   it("uses the ink portrait only for the matching CMS id, even with duplicate names", () => {
     const member = {
       ...members[0]!,

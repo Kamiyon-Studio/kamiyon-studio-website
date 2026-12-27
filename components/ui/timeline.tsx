@@ -19,6 +19,7 @@ import {
 } from "@/lib/gsap";
 import { SCROLL_SCRUB_UI } from "@/lib/motion/constants";
 import { cn } from "@/lib/utils";
+import { timelineDefaults } from "@/lib/cms/people-pages";
 
 import { WordPullUp } from "./WordPullUp";
 import { TimelineAside } from "./timeline-aside";
@@ -29,6 +30,7 @@ export type TimelineProps = {
   heading: string;
   summary: string;
   entries: TimelineEntryV2[];
+  labels?: typeof timelineDefaults;
   className?: string;
   id?: string;
 };
@@ -41,6 +43,7 @@ export function Timeline({
   heading,
   summary,
   entries,
+  labels = timelineDefaults,
   className,
   id = "timeline",
 }: TimelineProps): JSX.Element {
@@ -154,7 +157,7 @@ export function Timeline({
             data-testid="timeline-empty"
             className="mx-auto mt-12 max-w-xl text-center text-sm text-[var(--text-muted)]"
           >
-            Milestones will appear here as they are published.
+            {labels.emptyMessage}
           </div>
         ) : (
           <>
@@ -194,6 +197,7 @@ export function Timeline({
                       <TimelineEntryCard
                         key={entry.key}
                         entry={entry}
+                        labels={labels}
                         side={side}
                         anchorId={entryAnchorId(id, entry.key)}
                       />
@@ -206,6 +210,7 @@ export function Timeline({
                 rail={rail}
                 activeYear={activeYear}
                 roster={roster}
+                labels={labels}
                 onYearSelect={onYearSelect}
               />
             </div>

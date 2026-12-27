@@ -6,7 +6,7 @@ import { ContactHero } from "@/components/sections/ContactHero";
 import { contactPageFallback, resolveWithFallback } from "@/lib/cms/fallbacks";
 import { getContactPage } from "@/lib/cms/queries";
 import { getFaqJsonLd } from "@/lib/seo/faq-jsonld";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSitePageMetadata as buildPageMetadata } from "@/lib/site-settings/metadata";
 
 async function getContactContent() {
   const cmsContactPage = await getContactPage();
@@ -40,7 +40,7 @@ export default async function ContactPage() {
         />
       ) : null}
       <ContactHero contactPage={contactPage} />
-      <ContactFAQ faq={contactPage.faq} />
+      <ContactFAQ faq={contactPage.faq} heading={contactPage.faqHeading} accent={contactPage.faqAccent} />
     </>
   );
 }

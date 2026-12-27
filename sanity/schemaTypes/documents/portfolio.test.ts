@@ -51,8 +51,15 @@ describe("portfolio schema (lean case study)", () => {
       "development",
       "credits",
       "media",
+      "labels",
       "seo",
     ]);
+
+    expect(fieldByName(portfolio, "detailLabels")).toMatchObject({
+      type: "object",
+      group: "labels",
+      initialValue: { challenge: "Challenge", backHref: "/portfolio" },
+    });
 
     const projectType = fieldByName(portfolio, "projectType");
     expect(projectType).toMatchObject({

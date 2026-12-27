@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { PARTNER_PLACEHOLDERS } from "@/lib/home/partner-placeholders";
@@ -21,7 +21,7 @@ describe("PartnersMarquee", () => {
   it("renders each partner placeholder slot in the continuous logo marquee", () => {
     render(<PartnersMarquee />);
 
-    expect(screen.getAllByText("Partner placeholder")).toHaveLength(
+    expect(within(screen.getByRole("list")).getAllByText("Partner placeholder")).toHaveLength(
       PARTNER_PLACEHOLDERS.length,
     );
   });
@@ -104,10 +104,10 @@ describe("PartnersMarquee", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Studio partners." })).toBeVisible();
     expect(screen.getByText("partners.")).toHaveClass("hand");
     expect(screen.getByTestId("partners-marquee-track")).toBeInTheDocument();
-    expect(screen.getByTestId("logo-marquee")).toHaveClass("studio-marquee");
+    expect(screen.getByTestId("logo-marquee")).toHaveClass("logo-marquee--loop");
   });
 
-  it("keeps the heading padded and the track full width", () => {
+  it("keeps the padded heading separate from the logo track", () => {
     render(<PartnersMarquee eyebrow="Clients" />);
 
     const section = screen.getByRole("region", { name: "Clients" });
@@ -119,15 +119,14 @@ describe("PartnersMarquee", () => {
     expect(screen.getByTestId("partners-marquee-track").parentElement).toBe(section);
   });
 
-  it("defaults to section layout: secondary background, homepage padding, dark nav theme", () => {
+  it("defaults to a section with responsive padding and dark navigation", () => {
     render(<PartnersMarquee />);
 
     const section = screen.getByRole("region", { name: "Partner logos" });
     expect(section.id).toBe("home-partners");
     expect(section.getAttribute("data-nav-theme")).toBe("dark");
     expect(section.className).toMatch(/bg-\[var\(--bg-secondary\)\]/);
-    expect(section.className).toMatch(/py-16/);
-    expect(section.className).toMatch(/md:py-24/);
+    expect(section).toHaveClass("py-[clamp(2rem,4vw,4rem)]");
   });
 
   it("band layout uses compact dark band without secondary background or large padding", () => {

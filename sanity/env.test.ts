@@ -14,8 +14,8 @@ describe("isSanityConfigured", () => {
 
     const { isSanityConfigured, projectId, dataset } = await import("./env");
     expect(isSanityConfigured()).toBe(true);
-    expect(projectId).toBe("c6ej1xoj");
-    expect(dataset).toBe("kamiyon");
+    expect(projectId).toBe("6kfi9wl4");
+    expect(dataset).toBe("staging");
   });
 
   it("prefers SANITY_STUDIO_ vars over NEXT_PUBLIC_", async () => {
@@ -48,11 +48,11 @@ describe("dataset default", () => {
     vi.resetModules();
   });
 
-  it("defaults dataset to kamiyon when unset", async () => {
+  it("defaults dataset to staging when unset", async () => {
     vi.stubEnv("SANITY_STUDIO_DATASET", undefined);
     vi.stubEnv("NEXT_PUBLIC_SANITY_DATASET", undefined);
 
     const { dataset } = await import("./env");
-    expect(dataset).toBe("kamiyon");
+    expect(dataset).toBe("staging");
   });
 });

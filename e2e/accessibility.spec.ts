@@ -207,13 +207,21 @@ test("the garden is still and both rows stay readable with reduced motion", asyn
   await expect(page.locator("#home-hero video")).toHaveCount(0);
   await expect(page.locator(".sb-route path").first()).toHaveCSS("animation-name", "none");
   await expect(page.locator("#games article")).toHaveCount(3);
+  await expect(page.locator("#games .game-preview img")).toHaveCount(3);
   const projects = page.locator('#home-projects a[href^="/portfolio/"]');
   await expect(projects.first()).toBeVisible();
   for (const project of await projects.all()) {
     await expect(project).toHaveAccessibleName(/View project.+(Flappy Awie|VOCABU)/);
   }
-  const logos = page.getByTestId("logo-marquee");
+  const logos = page.getByTestId("logo-marquee").getByRole("list");
   await logos.scrollIntoViewIfNeeded();
+  await expect(page.getByTestId("logo-marquee").locator("ul[aria-hidden]")).toBeHidden();
+  const partners = logos.getByRole("listitem");
+  if (await partners.count() === 5) {
+    await expect.poll(() => partners.evaluateAll(items =>
+      new Set(items.map(item => item.getBoundingClientRect().top)).size,
+    )).toBe(2);
+  }
   for (const row of [logos, page.getByTestId("recognition-grid")]) {
     await expect(row).toHaveCSS("flex-wrap", "wrap");
     await expect(row.locator("li").first()).toHaveCSS("animation-name", "none");
@@ -273,6 +281,40 @@ test("home presents the studio's collaboration, original and commission in order
   await expect(page.getByRole("main")).not.toContainText(/Flappy Awie|Chapter \d/i);
 });
 
+test("game covers cycle through two more frames and pause for a closer look", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const cover = page.getByRole("link", { name: "View project: Chainy" });
+  await cover.scrollIntoViewIfNeeded();
+  const frames = cover.locator("img");
+  await expect(frames).toHaveCount(3);
+  await expect(frames.first()).toHaveAttribute("src", /\/assets\/game-previews\/chainy\.webp$/);
+  await expect.poll(() => frames.evaluateAll(images =>
+    images.every(img => (img as HTMLImageElement).naturalWidth > 0),
+  )).toBe(true);
+  const crop = await frames.first().evaluate((img: HTMLImageElement) =>
+    Math.abs(img.clientWidth / img.clientHeight - img.naturalWidth / img.naturalHeight),
+  );
+  expect(crop).toBeLessThan(0.02);
+  await expect(frames.nth(1)).toHaveCSS("animation-play-state", "running");
+  await cover.hover();
+  await expect(frames.nth(1)).toHaveCSS("animation-play-state", "paused");
+  await page.mouse.move(0, 0);
+  await cover.focus();
+  await expect(frames.nth(2)).toHaveCSS("animation-play-state", "paused");
+  for (const [time, middle, last] of [[6000, "1", "0"], [12000, "0", "1"], [15000, "0", "0"]] as const) {
+    await frames.evaluateAll((images, ms) => {
+      for (const image of images) {
+        for (const animation of image.getAnimations()) animation.currentTime = ms;
+      }
+    }, time);
+    await expect(frames.nth(1)).toHaveCSS("opacity", middle);
+    await expect(frames.nth(2)).toHaveCSS("opacity", last);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(frames).toHaveCount(1);
+});
+
 test("partners precede games and both scrolling rows pause on focus", async ({ page }) => {
   await page.goto("/");
   const services = page.locator('#home-services a[href^="/services/"]');
@@ -284,15 +326,38 @@ test("partners precede games and both scrolling rows pause on focus", async ({ p
   await expect(page.getByRole("button", { name: /pause|resume/i })).toHaveCount(0);
   await expect(page.locator("#home-hero + #home-partners + #home-projects")).toHaveCount(1);
   await expect(page.locator("#home-projects ~ #home-services ~ #home-recognition")).toHaveCount(1);
-  for (const section of ["#home-partners", "#home-recognition"]) {
-    const row = page.locator(section);
-    const item = row.locator(".studio-marquee > li").first();
-    if (await row.locator("li").count() < 4) {
+  const partners = page.locator("#home-partners");
+  const awards = page.locator("#home-recognition");
+  for (const [row, item, animation] of [
+    [partners, partners.getByRole("list"), "logo-scroll"],
+    [awards, awards.getByRole("listitem").first(), "studio-scroll"],
+  ] as const) {
+    if (await row.getByRole("listitem").count() < 4) {
       await expect(item).toHaveCSS("animation-name", "none");
       continue;
     }
-    await expect(item).toHaveCSS("animation-name", "studio-scroll");
+    await expect(item).toHaveCSS("animation-name", animation);
     await row.focus();
     await expect(item).toHaveCSS("animation-play-state", "paused");
   }
+});
+
+test("partner gaps stay compact and even across the scrolling loop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const viewport = page.getByTestId("logo-marquee");
+  await viewport.hover();
+  const logos = viewport.getByRole("list");
+  await expect(logos).toHaveCSS("animation-play-state", "paused");
+  await expect(viewport.locator("ul[aria-hidden]")).toHaveCSS("animation-play-state", "paused");
+  const gaps = await viewport.locator("li").evaluateAll(items => {
+    const boxes = items.map(item => {
+      const { left, right } = item.getBoundingClientRect();
+      const { marginLeft, marginRight } = getComputedStyle(item);
+      return { left: left - parseFloat(marginLeft), right: right + parseFloat(marginRight) };
+    });
+    return boxes.slice(1).map((box, i) => box.left - boxes[i].right);
+  });
+  for (const gap of gaps) expect(gap).toBeCloseTo(1440 * 0.04, 0);
 });

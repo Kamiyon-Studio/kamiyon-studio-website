@@ -27,13 +27,14 @@ describe("Cloudflare publishing configuration", () => {
     });
   });
 
-  it("keeps staging cache and media isolated and shared content read-only", () => {
+  it("isolates staging content, Studio, cache and media from the live website", () => {
     const { staging, production } = configuration.config.env;
     expect(staging.name).not.toBe(production.name);
     const productionBuckets = production.r2_buckets.map((bucket: { bucket_name: string }) => bucket.bucket_name);
     for (const bucket of staging.r2_buckets) expect(productionBuckets).not.toContain(bucket.bucket_name);
-    if (staging.vars.NEXT_PUBLIC_SANITY_DATASET === production.vars.NEXT_PUBLIC_SANITY_DATASET) {
-      expect(staging.vars.CMS_CONTENT_MODE).toBe("read-only");
-    }
+    expect(staging.vars.NEXT_PUBLIC_SANITY_DATASET).toBe("staging");
+    expect(production.vars.NEXT_PUBLIC_SANITY_DATASET).toBe("production");
+    expect(staging.vars.NEXT_PUBLIC_SANITY_STUDIO_URL).not.toBe(production.vars.NEXT_PUBLIC_SANITY_STUDIO_URL);
+    expect(staging.vars.NEXT_PUBLIC_SANITY_PROJECT_ID).toBe(production.vars.NEXT_PUBLIC_SANITY_PROJECT_ID);
   });
 });
