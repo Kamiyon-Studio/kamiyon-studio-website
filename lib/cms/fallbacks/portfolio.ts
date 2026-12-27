@@ -1,4 +1,5 @@
 import type { PortableTextBlock, Portfolio } from "../types";
+import { originalStoreLinks } from "./project-links";
 
 function paragraph(text: string): PortableTextBlock {
   return {
@@ -132,8 +133,37 @@ const eclipseItem: Portfolio = {
   },
 };
 
-/** Eclipse first so home bento large slots prefer the real original IP. */
+/** Seed builders use only these two records. */
 export const portfolioItemsFallback: Portfolio[] = [eclipseItem, placeholderItem];
+
+/** Local previews exercise the same browser, Windows and client paths as the public site. */
+export const demoPortfolio: Portfolio[] = [
+  { ...eclipseItem, externalLinks: originalStoreLinks("portfolio-eclipse") },
+  {
+    _type: "portfolio", title: "VOCABU: Wildlife Edition",
+    slug: { current: "vocabu-wildlife-edition" }, projectType: "original-ip",
+    serviceType: "game-development", clientName: "Kamiyon Studio", industry: "Education",
+    shortDescription: "A wildlife card game that teaches vocabulary and animal diets.",
+    challenge: "Connect spelling practice with wildlife facts.",
+    solution: "Players fill in animal names and sort the cards by diet.",
+    impact: "VOCABU won Best Game Philippines at GameJamPlus 2025/26.",
+    externalLinks: originalStoreLinks("portfolio-vocabu-wildlife-edition"),
+    credits: [], recognition: [], videos: [], gallery: [], featured: false, isPlaceholder: false,
+    seo: { title: "VOCABU: Wildlife Edition", description: "A wildlife word game for Windows." },
+  },
+  {
+    _type: "portfolio", title: "Flappy Awie",
+    slug: { current: "flappy-awie" }, projectType: "client-work",
+    serviceType: "game-development", clientName: "AWS Student Builder Group - UPHSL", industry: "Education",
+    shortDescription: "A one-button arcade game for a student organization.",
+    challenge: "Give students a way to play with the group's mascot.",
+    solution: "Players tap to guide Awie past obstacles.",
+    impact: "The group has a branded demo that runs in the browser.",
+    externalLinks: originalStoreLinks("portfolio-flappy-awie"),
+    credits: [], recognition: [], videos: [], gallery: [], featured: false, isPlaceholder: false,
+    seo: { title: "Flappy Awie", description: "A branded browser game for a student organization." },
+  },
+];
 
 /** @deprecated Use portfolioItemsFallback. */
 export const caseStudiesFallback = portfolioItemsFallback;

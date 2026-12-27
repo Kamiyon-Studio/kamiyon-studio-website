@@ -10,7 +10,9 @@ import {
 } from "@/lib/cms/fallbacks";
 import { getServiceBySlug, getServices } from "@/lib/cms/queries";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
+import { getContentJsonLd } from "@/lib/seo/content-jsonld";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { getServicePresentation } from "../service-content";
 
 type ServiceDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -20,13 +22,11 @@ async function getServiceContent(slug: string) {
   const cmsService = await getServiceBySlug(slug);
 
   if (cmsService) {
-    return cmsService;
+    return getServicePresentation(cmsService);
   }
 
-  return canUseDemoContent()
-    ? (servicesFallback.find((service) => service.slug.current === slug) ??
-        null)
-    : null;
+  const demo = canUseDemoContent() && servicesFallback.find((service) => service.slug.current === slug);
+  return demo ? getServicePresentation(demo) : null;
 }
 
 export async function generateStaticParams() {
@@ -46,8 +46,8 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: service.seo.title,
-    description: service.seo.description,
+    title: service.seo.title || service.title,
+    description: service.seo.description || service.summary,
     path: `/services/${service.slug.current}`,
     ogImage: service.seo.ogImage,
     noIndex: service.seo.noIndex,
@@ -75,6 +75,10 @@ export default async function ServiceDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(getContentJsonLd(service)) }}
       />
       <ServiceDetail service={service} />
     </>

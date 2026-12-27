@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { isPublicSlug } from "@/lib/cms/public-slug";
 import { isServiceCategoryValue } from "@/lib/cms/taxonomies";
 
 import {
@@ -11,9 +12,12 @@ import {
 const STATIC_ROUTES = [
   "",
   "/about",
+  "/games",
   "/services",
   "/portfolio",
   "/contact",
+  "/privacy",
+  "/terms",
   "/blog",
 ] as const;
 
@@ -23,6 +27,7 @@ type SitemapSeo = {
 
 type SitemapSlugDoc = {
   slug: { current: string };
+  isPlaceholder?: boolean;
   seo?: SitemapSeo;
   publishedAt?: string;
   updatedAt?: string;
@@ -36,6 +41,7 @@ export type BuildPublicSitemapEntriesInput = {
   posts?: SitemapSlugDoc[];
   /** Deployment env (`APP_ENV`); staging/preview/development always fail-closed. */
   appEnv?: string | null;
+  excludedPages?: string[];
 };
 
 export function isSitemapIndexable(doc: { seo?: SitemapSeo }): boolean {
@@ -58,7 +64,7 @@ function entryForSlug(
   doc: SitemapSlugDoc,
   options?: { requireCanonicalServiceSlug?: boolean },
 ): MetadataRoute.Sitemap[number] | null {
-  if (!isSitemapIndexable(doc) || !doc.slug.current) {
+  if (!isSitemapIndexable(doc) || !isPublicSlug(doc.slug.current)) {
     return null;
   }
 
@@ -94,9 +100,9 @@ export function buildPublicSitemapEntries(
     return [];
   }
 
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((path) => ({
-    url: toAbsoluteUrl(path),
-  }));
+  const staticEntries = STATIC_ROUTES
+    .filter((path) => !input.excludedPages?.includes(path || "/"))
+    .map((path) => ({ url: toAbsoluteUrl(path) }));
 
   const serviceEntries = input.services
     .map((service) =>
@@ -105,6 +111,7 @@ export function buildPublicSitemapEntries(
     .filter((entry): entry is MetadataRoute.Sitemap[number] => entry !== null);
 
   const portfolioEntries = input.portfolioItems
+    .filter((item) => !item.isPlaceholder)
     .map((item) => entryForSlug("/portfolio", item))
     .filter((entry): entry is MetadataRoute.Sitemap[number] => entry !== null);
 
@@ -112,10 +119,11 @@ export function buildPublicSitemapEntries(
     .map((post) => entryForSlug("/blog", post))
     .filter((entry): entry is MetadataRoute.Sitemap[number] => entry !== null);
 
-  return [
+  const entries = [
     ...staticEntries,
     ...serviceEntries,
     ...portfolioEntries,
     ...postEntries,
   ];
+  return [...new Map(entries.map((entry) => [entry.url, entry])).values()];
 }

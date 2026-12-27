@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { aboutPageQuery, serviceBySlugQuery, servicesQuery } from "./groq";
+import { aboutPageQuery, announcementQuery, serviceBySlugQuery, servicesQuery } from "./groq";
 import { SERVICE_CATEGORIES } from "./taxonomies";
 
 const safeFetchMock = vi.fn();
@@ -57,6 +57,32 @@ describe("CMS query functions (Sanity + fallbacks)", () => {
   afterEach(() => {
     vi.clearAllMocks();
     vi.resetModules();
+  });
+
+  it("skips invalid text blocks without losing other articles or paragraphs", async () => {
+    const { getPosts } = await import("./queries");
+    const paragraph = { _type: "block", children: [{ _type: "span", text: "Keep this." }] };
+    const article = { title: "News", slug: { current: "news" }, publishedAt: "2026-01-01" };
+    safeFetchMock.mockResolvedValueOnce([
+      { ...article, body: [{ _type: "block" }, { _type: "block", children: [null] }, paragraph] },
+      { ...article, title: "Second", slug: { current: "second" } },
+    ]);
+    expect(await getPosts()).toMatchObject([{ body: [paragraph] }, { title: "Second" }]);
+  });
+
+  it("loads only the latest published announcement from Sanity", async () => {
+    const { getAnnouncement } = await import("./queries");
+    for (const _type of ["post", "portfolio"]) {
+      const doc = {
+        _type, _id: "one", slug: { current: "one" }, title: "One",
+        publishedAt: "2026-01-01", shareOnSocial: true, socialCaption: "Read this.",
+      };
+      safeFetchMock.mockResolvedValueOnce(doc);
+      expect(await getAnnouncement("one")).toMatchObject(doc);
+      expect(safeFetchMock).toHaveBeenLastCalledWith(announcementQuery, { id: "one" }, { revalidate: 0 });
+    }
+    safeFetchMock.mockResolvedValueOnce(null);
+    expect(await getAnnouncement("missing")).toBeNull();
   });
 
   it("returns null for every getter when Sanity yields nothing", async () => {

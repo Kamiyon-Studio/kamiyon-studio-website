@@ -24,14 +24,15 @@ export function buildPageMetadata({
   type = "website",
 }: BuildPageMetadataOptions): Metadata {
   const cmsOgImageUrl = getCmsImageUrl(ogImage) ?? "/social-image";
-  const suffix = ` | ${SITE_NAME}`;
-  const pageTitle =
-    title.endsWith(suffix) || title === SITE_NAME ? title : `${title}${suffix}`;
+  const cleanTitle = title.trim() || SITE_NAME;
+  const pageTitle = cleanTitle.toLowerCase().includes(SITE_NAME.toLowerCase())
+    ? cleanTitle
+    : `${cleanTitle} | ${SITE_NAME}`;
 
   return {
     title: { absolute: pageTitle },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: { "application/rss+xml": "/feed.xml" } },
     robots: noIndex ? { index: false, follow: false } : undefined,
     openGraph: {
       title: pageTitle,

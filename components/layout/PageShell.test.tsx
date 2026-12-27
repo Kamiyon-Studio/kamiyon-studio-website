@@ -3,6 +3,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PageShell } from "./PageShell";
 
+vi.mock("@/lib/cms/queries", () => ({
+  getServices: vi.fn(async () => []),
+}));
+
 vi.mock("@/lib/cms/site-settings-content", () => ({
   getSiteSettingsContent: vi.fn(async () => ({
     _type: "siteSettings",
@@ -41,15 +45,14 @@ describe("PageShell", () => {
     expect(main).toContainElement(screen.getByText("Page content"));
   });
 
-  it("stacks main above the curtain footer reveal", async () => {
+  it("keeps the garden backdrop inside main and the footer after it", async () => {
     render(await PageShell({ children: <p>Page content</p> }));
 
-    const main = document.getElementById("main-content");
-    expect(main).toHaveClass("relative", "z-10");
-    expect(main?.className).toContain("bg-[var(--bg-primary)]");
+    const main = screen.getByRole("main");
+    expect(main).toHaveClass("relative");
+    expect(main.querySelector(".garden-breeze")).toBeInTheDocument();
+    expect(main.nextElementSibling).toBe(screen.getByRole("contentinfo"));
   });
-
-
 
   it("renders the site header and footer around the content", async () => {
     render(await PageShell({ children: <p>Page content</p> }));

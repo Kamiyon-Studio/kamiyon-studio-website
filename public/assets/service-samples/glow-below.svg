@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#14ede3"/><stop offset=".45" stop-color="#196ed4"/><stop offset="1" stop-color="#231261"/></linearGradient>
+    <linearGradient id="jelly" x2="0" y2="1"><stop stop-color="#fff8c0"/><stop offset=".48" stop-color="#ff9dc8"/><stop offset="1" stop-color="#f53a9d"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffabe3"/><stop offset="1" stop-color="#ff9cde" stop-opacity="0"/></radialGradient>
+    <g id="bubble" stroke="#83fffa" stroke-width="2">
+      <circle r="12" fill="#72ecff" fill-opacity=".3"/><path stroke="#fff" d="M-6-3q1-4 6-4"/>
+    </g>
+    <path id="coral" d="M0 0q4-41-5-95M-1-30q-28-4-31-27m27-6q25-8 29-33m-58 71q-19-45-32-38m66 48q35 1 40-37m-5 20 24-13"/>
+  </defs>
+  <path fill="url(#sea)" d="M0 0h360v360H0z"/>
+  <path fill="#b8ffff" opacity=".23" d="M0 15q40-19 115-2 36 6 64-8 62-16 116 4 29 8 65 3V0H0ZM147 0h38L0 268Zm83 0h17L68 360Z"/>
+  <circle fill="url(#glow)" cx="177" cy="150" r="152"/>
+  <use href="#bubble" x="85" y="67"/><use href="#bubble" transform="translate(69 108) scale(.5)"/>
+  <use href="#bubble" x="275" y="212"/><use href="#bubble" transform="translate(295 129) scale(.8)"/>
+  <use href="#bubble" transform="translate(278 169) scale(.4)"/><use href="#bubble" x="84" y="243"/>
+  <g transform="translate(179 132) rotate(-13)">
+    <path stroke="#ff8ece" stroke-width="12" d="M-47 9c-19 44 21 52-13 85M-9 10c-3 41 45 42 14 117M49 9c-40 53 20 87-12 105"/>
+    <path stroke="#ffe2bb" stroke-width="9" d="M-26 8c-24 38 39 47-12 100M23 15c-18 22 18 42-4 74M59 17c-17 34 35 38 11 67"/>
+    <path fill="url(#jelly)" stroke="#ffe1db" stroke-width="5" d="M-78 11C-79-106 76-111 78 11q9 22-15 25-13 4-22-7-19 17-40 3-18 18-41 0-16 12-34 0-9-9-4-21Z"/>
+    <path stroke="white" stroke-width="9" d="M-44-32q7-12 27-18"/>
+    <path stroke="#632568" stroke-width="10" d="M-35-1v7M26-1v7"/>
+    <path stroke="#632568" stroke-width="5" d="M-12 7q8 9 16 0"/>
+    <path stroke="#ffe1df" stroke-width="7" d="M-55 13h9m83 0h9"/>
+  </g>
+  <use href="#coral" transform="translate(331 349) rotate(8) scale(1.1)" stroke="#d954c8" stroke-width="14"/>
+  <use href="#coral" transform="translate(32 320) rotate(-7)" stroke="#48f1ce" stroke-width="13"/>
+  <path fill="#26154e" d="M0 240q72 25 67 63 44-26 66 16 40-20 71 16 60-52 90-24 8-56 66-48v97H0Z"/>
+  <path fill="#a74ccf" stroke="#f69dff" stroke-width="4" d="M96 321q-39-43-6-42 4-19 21-8 15-6 16 12 16 11-11 38Z"/>
+  <circle cx="105" cy="312" r="14" fill="#71fff8"/><circle cx="102" cy="307" r="7" fill="white"/>
+  <path fill="#ff8bc1" d="M75 317q28-8 58 0-23 31-58 0Z"/>
+  <use href="#coral" transform="translate(263 378) rotate(-12) scale(.72)" stroke="#2368ad" stroke-width="16"/>
+</svg>

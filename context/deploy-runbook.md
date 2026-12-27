@@ -2,7 +2,10 @@
 
 # Deploy runbook (Phase E / OpenNext)
 
-> Cloudflare OpenNext + R2 + webhooks. Staging and prod Workers are live on `*.workers.dev`. Apex DNS cutover (WS4b) is operator-led — see **WS4b** below and [`dns-cutover-guide.md`](./dns-cutover-guide.md). Secrets are never committed.
+> The apex is live on [kamiyonstudio.com](https://kamiyonstudio.com).
+> Start with the [current release gates and rollback checklist](./production-launch.md).
+> Sections on initial DNS cutover, shared credentials and direct deployments below are historical background.
+> Read [publishing and Buffer](./publishing.md) before configuring webhooks or clearing cache storage.
 
 ## Branch → environment
 
@@ -10,16 +13,19 @@
 | --- | --- | --- | --- |
 | `staging` | staging (`wrangler --env staging`) | `kamiyon-studio-website-staging` | `pnpm deploy:staging` |
 | `main` | production (default) | `kamiyon-studio-website` | `pnpm deploy:prod` |
-| `test` (feature) | — | — | no auto-deploy; merge → `staging` / `main` |
+| `codex/**` | none | none | Quality checks, then a pull request to `staging` |
 
-CI: [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) on push to `staging` / `main` (also `workflow_dispatch`). The repo is `owenlim225/kamiyon-studio-website` (the `Kamiyon-Studio/…` remote URL is a rename redirect) and it is **public**, so every workflow log is world-readable — never `echo` a secret in a step.
+The [deployment workflow](../.github/workflows/deploy.yml) runs on pushes to `staging` and `main`.
+Manual dispatch must use the matching protected branch.
+The repository `Kamiyon-Studio/kamiyon-studio-website` is public.
+Keep secrets out of workflow logs.
 
 ### GitHub Environments (deploy credentials live here, not on the repo)
 
 | Environment | Gate | Branches | Job |
 | --- | --- | --- | --- |
-| `staging` | none — auto-deploys | `staging` only | `deploy-staging` |
-| `Production` | **required reviewer** (`owenlim225`) | `main` only | `deploy-production` |
+| `staging` | Required reviewer | `staging` only | `deploy-staging` |
+| `production` | Required reviewer | `main` only | `deploy-production` |
 
 Repository-level secrets are deliberately empty. Each environment holds its own copy of:
 
@@ -31,8 +37,8 @@ Repository-level secrets are deliberately empty. Each environment holds its own 
 A run can only read the environment it was approved for, so a `main` build cannot reach staging credentials and a production deploy pauses for approval before the token is ever injected. Set or rotate a value with (never pass `--body`, it lands in shell history and the process list):
 
 ```powershell
-gh secret set CLOUDFLARE_API_TOKEN --env Production --repo owenlim225/kamiyon-studio-website
-gh secret set CLOUDFLARE_API_TOKEN --env staging    --repo owenlim225/kamiyon-studio-website
+gh secret set CLOUDFLARE_API_TOKEN --env production --repo Kamiyon-Studio/kamiyon-studio-website
+gh secret set CLOUDFLARE_API_TOKEN --env staging    --repo Kamiyon-Studio/kamiyon-studio-website
 ```
 
 **Cloudflare API token scope** (Dashboard → My Profile → API Tokens → Create Custom Token), least privilege for `pnpm deploy:*`:

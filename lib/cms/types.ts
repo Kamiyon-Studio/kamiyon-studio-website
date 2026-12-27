@@ -413,7 +413,13 @@ export type PortfolioExternalLink = {
   kind: PortfolioLinkKind;
 };
 
-export type Portfolio = {
+type Publication = {
+  _id?: string;
+  shareOnSocial?: boolean;
+  socialCaption?: string;
+};
+
+export type Portfolio = Publication & {
   _type: "portfolio";
   title: string;
   slug: Slug;
@@ -547,7 +553,7 @@ export type BlogTag = {
   slug: Slug;
 };
 
-export type Post = {
+export type Post = Publication & {
   _type: "post";
   title: string;
   slug: Slug;

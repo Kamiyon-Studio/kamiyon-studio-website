@@ -1,24 +1,14 @@
 import Link from "next/link";
+import { ArrowUpRight, Rss } from "lucide-react";
 
 import { Container } from "@/components/ui/Container";
+import { formatPublishedAt } from "@/lib/cms/publication";
 import type { Post } from "@/lib/cms/types";
+import { PageOpeningHero } from "./PageOpeningHero";
 
 type BlogListingProps = {
   posts: Post[];
 };
-
-function formatPublishedAt(publishedAt: string): string | null {
-  const parsed = new Date(publishedAt);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-
-  return parsed.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
 
 export function BlogListing({ posts }: BlogListingProps) {
   const ordered = [...posts].sort(
@@ -27,51 +17,63 @@ export function BlogListing({ posts }: BlogListingProps) {
   );
 
   return (
-    <section className="bg-[var(--bg-primary)] pb-16 md:pb-24">
-      <Container>
-        <header className="studio-page-intro">
-          <h1 className="studio-page-title">
-            Blog
-          </h1>
-          <p className="studio-lead mt-6">
-            Studio updates, announcements, and notes from Kamiyon Studio.
-          </p>
-        </header>
+    <>
+      <PageOpeningHero
+        id="blog-hero"
+        title={<>Studio <span className="hand">blog.</span></>}
+        ariaLabel="Blog"
+        illustration="journal"
+        description="Studio news, game development stories, and notes from our team."
+      >
+        <a href="/feed.xml" className="studio-link mt-3">
+          <Rss aria-hidden size={18} /> Subscribe via RSS
+        </a>
+      </PageOpeningHero>
+      <section className="studio-news studio-shelf pb-16 md:pb-24">
+        <Container>
+          {ordered.length > 0 ? (
+            <ol className="divide-y-2 divide-dashed divide-[var(--border-default)]">
+              {ordered.map((post) => {
+                const dateLabel = formatPublishedAt(post.publishedAt);
+                const href = `/blog/${post.slug.current}`;
 
-        {ordered.length > 0 ? (
-          <ol className="mt-12 divide-y divide-[var(--border-default)] border-y border-[var(--border-default)]">
-            {ordered.map((post) => {
-              const dateLabel = formatPublishedAt(post.publishedAt);
-              const href = `/blog/${post.slug.current}`;
-
-              return (
-                <li key={post.slug.current}>
-                  <Link
-                    href={href}
-                    className="group flex flex-col gap-2 py-6 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sakura sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-                  >
-                    <h2 className="font-display text-xl font-semibold text-[var(--text-primary)] md:text-2xl">
-                      {post.title}
-                    </h2>
-                    {dateLabel ? (
-                      <time
-                        dateTime={post.publishedAt}
-                        className="shrink-0 text-sm text-[var(--text-muted)]"
-                      >
-                        {dateLabel}
-                      </time>
-                    ) : null}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        ) : (
-          <p className="mt-10 text-base text-[var(--text-secondary)]">
-            Posts coming soon.
-          </p>
-        )}
-      </Container>
-    </section>
+                return (
+                  <li key={post.slug.current}>
+                    <Link
+                      href={href}
+                      className="group flex items-start justify-between gap-4 sm:items-center sm:gap-8"
+                    >
+                      <div className="wrap-anywhere">
+                        {dateLabel ? (
+                          <time dateTime={post.publishedAt} className="mb-2 block text-sm">
+                            {dateLabel}
+                          </time>
+                        ) : null}
+                        <h2 className="max-w-[40ch] text-[var(--text-primary)]">
+                          {post.title}
+                        </h2>
+                        {post.seo.description ? (
+                          <p className="mt-2 max-w-[65ch] leading-relaxed text-[var(--text-secondary)]">
+                            {post.seo.description}
+                          </p>
+                        ) : null}
+                      </div>
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-9 shrink-0 rounded-full bg-[var(--bg-secondary)] p-2 text-sakura-ink transition-colors group-hover:bg-sakura group-hover:text-white group-focus-visible:bg-sakura group-focus-visible:text-white sm:size-14 sm:p-3"
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p className="mt-10 text-base text-[var(--text-secondary)]">
+              Posts coming soon.
+            </p>
+          )}
+        </Container>
+      </section>
+    </>
   );
 }

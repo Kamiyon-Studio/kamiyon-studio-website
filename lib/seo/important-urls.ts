@@ -4,6 +4,7 @@ import { PRODUCTION_CANONICAL_ORIGIN } from "./site-url";
 const IMPORTANT_PATHS = [
   "/",
   "/about",
+  "/games",
   "/services",
   "/services/game-development",
   "/services/product-development",

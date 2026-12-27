@@ -4,8 +4,6 @@
   "entry": [
     "open-next.config.ts",
     "sanity/lib/client.ts",
-    "sanity/lib/image.ts",
-    "sanity/lib/live.ts",
     "scripts/sanity/migrate-services/index.ts",
     "scripts/sanity/migrate-services/inspect-inventory.ts"
   ],

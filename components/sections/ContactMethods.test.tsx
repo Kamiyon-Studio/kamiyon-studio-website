@@ -20,19 +20,20 @@ const channels: ContactChannel[] = [
   {
     type: "email",
     label: "Email",
-    value: "kamiyonstudio@gmail.com",
+    value: "contact@kamiyonstudio.com",
     isPlaceholder: false,
   },
 ];
 
 describe("ContactMethods", () => {
-  it("renders one ContactCard per channel and points to channels or the form", () => {
+  it("puts email first and preserves the order of the published profiles", () => {
     render(<ContactMethods channels={channels} />);
 
-    expect(screen.getByText("Facebook")).toBeInTheDocument();
-    expect(screen.getByText("LinkedIn")).toBeInTheDocument();
-    expect(screen.getByText("Email")).toBeInTheDocument();
-    expect(screen.getByText(/message form on this page/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+      "mailto:contact@kamiyonstudio.com",
+      "https://www.facebook.com/kamiyonstudio",
+      "https://www.linkedin.com/company/105066188/",
+    ]);
   });
 
   it("renders the ctaNote only when provided", () => {

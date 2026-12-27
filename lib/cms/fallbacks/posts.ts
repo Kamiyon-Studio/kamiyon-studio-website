@@ -177,3 +177,20 @@ export const postsFallback: Post[] = [
     publishedAt: "2025-09-18T12:00:00.000Z",
   },
 ];
+
+// Older seed documents lack the placeholder flag. Keep edited articles
+// eligible even when their original Sanity document ID has not changed.
+function opening(body: BlogBodyBlock[]) {
+  const first = body[0];
+  return first?._type === "block"
+    ? first.children.map((span) => span.text).join("").trim()
+    : undefined;
+}
+
+const sampleOpenings = new Map<string, string | undefined>(postsFallback.map((post) =>
+  [`post-${post.slug.current}`, opening(post.body)] as const,
+));
+
+export function isSamplePost(id: string, body: BlogBodyBlock[]) {
+  return sampleOpenings.has(id) && opening(body) === sampleOpenings.get(id);
+}

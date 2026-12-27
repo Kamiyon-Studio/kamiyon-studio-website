@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
   "name": "kamiyon-studio-website",
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_date": "2026-07-23",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -56,6 +58,7 @@
         ]
       },
       "workers_dev": true,
+      "preview_urls": false,
       "vars": {
         "APP_ENV": "staging",
         "CMS_CONTENT_MODE": "read-only",
@@ -97,7 +100,8 @@
       },
 
       "name": "kamiyon-studio-website",
-      "workers_dev": true,
+      "workers_dev": false,
+      "preview_urls": false,
       "vars": {
         "APP_ENV": "production",
         "NEXT_PUBLIC_SITE_URL": "https://kamiyonstudio.com",

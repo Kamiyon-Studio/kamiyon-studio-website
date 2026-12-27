@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { CinematicFooter } from "@/components/ui/motion-footer";
+import { Blossoms } from "@/components/sections/Blossoms";
 import { resolveWithFallback, servicesFallback } from "@/lib/cms/fallbacks";
 import { getServices } from "@/lib/cms/queries";
 import { getSiteSettingsContent } from "@/lib/cms/site-settings-content";
@@ -44,6 +45,7 @@ export async function PageShell({ children }: PageShellProps) {
         tabIndex={-1}
         className="relative z-10 flex-1 bg-[var(--bg-primary)] outline-none"
       >
+        <div className="garden-breeze" aria-hidden><Blossoms branches /></div>
         {children}
       </main>
       <CinematicFooter
@@ -52,7 +54,6 @@ export async function PageShell({ children }: PageShellProps) {
         siteName={shellProps.siteName}
         footerMotto={shellProps.footerMotto}
         contactCta={shellProps.contactCta}
-        footerMarqueeKeywords={shellProps.footerMarqueeKeywords}
         footerCtaHeading={shellProps.footerCtaHeading}
         footerSecondaryCtaLabel={shellProps.footerSecondaryCtaLabel}
         footerSecondaryCtaHref={shellProps.footerSecondaryCtaHref}

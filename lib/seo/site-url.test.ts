@@ -41,6 +41,16 @@ describe("SITE_URL", () => {
 });
 
 describe("isProductionCanonicalSiteUrl", () => {
+  it("rejects non-origin values, credentials and alternate ports", async () => {
+    const { isProductionCanonicalSiteUrl } = await import("./site-url");
+    for (const value of [
+      "https://kamiyonstudio.com:8443",
+      "https://kamiyonstudio.com/staging",
+      "https://user@kamiyonstudio.com",
+      "https://kamiyonstudio.com?preview=1",
+    ]) expect(isProductionCanonicalSiteUrl(value)).toBe(false);
+  });
+
   afterEach(() => {
     vi.resetModules();
   });

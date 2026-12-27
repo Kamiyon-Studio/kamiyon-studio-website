@@ -25,10 +25,6 @@ import { TimelineAside } from "./timeline-aside";
 import { TimelineEntryCard } from "./timeline-entry-card";
 import "./timeline.css";
 
-/** Ivory fill for WordPullUp on charcoal timeline band. */
-const IVORY_DISPLAY_HEADING =
-  "text-[var(--color-ivory)] [background:none] [filter:none] [-webkit-text-fill-color:var(--color-ivory)] [&_.word-pull-up-word]:[background:none] [&_.word-pull-up-word]:[filter:none] [&_.word-pull-up-word]:[-webkit-text-fill-color:var(--color-ivory)]";
-
 export type TimelineProps = {
   heading: string;
   summary: string;
@@ -133,7 +129,7 @@ export function Timeline({
       ref={rootRef}
       id={id}
       className={cn(
-        "timeline-section bg-[var(--color-charcoal)] py-16 text-[var(--color-ivory)] md:py-24",
+        "timeline-section py-16 text-[var(--text-primary)] md:py-24",
         className,
       )}
       aria-labelledby={`${id}-heading`}
@@ -144,10 +140,10 @@ export function Timeline({
             as="h2"
             id={`${id}-heading`}
             words={heading}
-            className={cn(IVORY_DISPLAY_HEADING, "text-center")}
+            className="text-center"
           />
           {summary ? (
-            <p className="mt-4 text-base leading-relaxed text-[var(--color-ivory)]/70 md:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)] md:text-lg">
               {summary}
             </p>
           ) : null}
@@ -156,7 +152,7 @@ export function Timeline({
         {!hasEntries ? (
           <div
             data-testid="timeline-empty"
-            className="mx-auto mt-12 max-w-xl text-center text-sm text-[var(--color-ivory)]/50"
+            className="mx-auto mt-12 max-w-xl text-center text-sm text-[var(--text-muted)]"
           >
             Milestones will appear here as they are published.
           </div>
@@ -164,18 +160,13 @@ export function Timeline({
           <>
             <nav
               aria-label="Timeline years"
-              className="mt-8 flex flex-wrap justify-center gap-2 xl:hidden"
+              className="timeline-years mt-8 flex flex-wrap justify-center gap-2 xl:hidden"
               data-testid="timeline-year-chips"
             >
               {rail.map((item) => (
                 <button
                   key={item.year}
                   type="button"
-                  className={cn(
-                    "min-h-11 rounded-md border border-[var(--color-ivory)]/20 px-3 font-display text-sm font-semibold tracking-wide text-[var(--color-ivory)]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]",
-                    item.year === activeYear &&
-                      "border-[var(--color-sakura)] text-[var(--color-ivory)] underline decoration-[var(--color-sakura)] underline-offset-4",
-                  )}
                   aria-current={item.year === activeYear ? "true" : undefined}
                   onClick={() => onYearSelect(item)}
                 >
@@ -187,12 +178,12 @@ export function Timeline({
             <div className="relative mt-10 grid grid-cols-1 gap-10 xl:mt-16 xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-14 lg:mt-14">
               <div ref={trackRef} data-timeline-track className="relative min-w-0">
                 <div
-                  className="pointer-events-none absolute top-0 bottom-0 left-4 w-px bg-[var(--color-ivory)]/15 md:left-1/2 md:-translate-x-1/2"
+                  className="timeline-spine pointer-events-none absolute inset-y-0 left-4 -translate-x-1/2 md:left-1/2"
                   aria-hidden="true"
                 >
                   <div
                     data-timeline-progress
-                    className="h-full w-full origin-top scale-y-0 bg-[var(--color-ivory)]/55"
+                    className="h-full w-full origin-top bg-[var(--color-sakura)]"
                   />
                 </div>
 

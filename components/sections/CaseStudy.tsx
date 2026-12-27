@@ -1,6 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { PortableText } from "@/components/ui/PortableText";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { getCmsImageUrl } from "@/lib/cms/image";
 import type {
@@ -9,11 +12,11 @@ import type {
   PortfolioTechnicalDevelopment,
 } from "@/lib/cms/types";
 import {
-  getPortfolioCardDescription,
   hasGameplay,
   hasPortableText,
   hasTechnicalDevelopment,
 } from "@/lib/portfolio/case-study";
+import { EclipseCover } from "./GameChapters";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectSidebar } from "./ProjectSidebar";
 
@@ -43,10 +46,11 @@ function GameplaySection({ gameplay }: { gameplay: PortfolioGameplay }) {
       ) : null}
       {table && table.rows.length > 0 ? (
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[20rem] border-collapse text-left text-sm text-[var(--text-secondary)]">
+          <table className="w-full table-fixed border-collapse text-left text-sm wrap-anywhere text-[var(--text-secondary)]">
+            <caption className="sr-only">Gameplay comparison</caption>
             <thead>
               <tr className="border-b border-[var(--border-default)]">
-                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]"> </th>
+                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]">Aspect</th>
                 <th className="py-2 pr-4 font-medium text-[var(--text-primary)]">
                   {table.leftLabel}
                 </th>
@@ -135,7 +139,8 @@ type CaseStudyProps = {
 
 export function CaseStudy({ caseStudy }: CaseStudyProps) {
   const coverImageUrl = getCmsImageUrl(caseStudy.coverImage);
-  const description = getPortfolioCardDescription(caseStudy);
+  const hasCover = Boolean(coverImageUrl) || caseStudy.slug.current === "eclipse";
+  const description = caseStudy.shortDescription.trim();
   const showGameplay = hasGameplay(caseStudy.gameplay);
   const showTechnical = hasTechnicalDevelopment(caseStudy.technicalDevelopment);
   const showNarrative = hasPortableText(caseStudy.narrative);
@@ -144,44 +149,53 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
   const showCredits = caseStudy.credits.length > 0;
   const showRecognition = caseStudy.recognition.length > 0;
   const showVideos = caseStudy.videos.length > 0;
-  const showLinks = caseStudy.externalLinks.length > 0;
+  const store = caseStudy.externalLinks.find((link) => link.kind === "store");
+  const otherLinks = caseStudy.externalLinks.filter((link) => link !== store);
 
   return (
-    <>
-      <Container className="pb-16 md:pb-24">
-        <header className="studio-page-intro">
-          {caseStudy.isPlaceholder ? (
-            <Badge variant="placeholder" className="mb-4">
-              Placeholder case study
-            </Badge>
-          ) : null}
-          <h1 className="studio-page-title">
-            {caseStudy.title}
-          </h1>
-          {caseStudy.positioning ? (
-            <p className="mt-3 text-lg text-[var(--text-primary)]">{caseStudy.positioning}</p>
-          ) : null}
-          {description ? (
-            <p className="studio-lead mt-6">
-              {description}
-            </p>
-          ) : null}
-
-        </header>
-        {coverImageUrl ? (
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] bg-[var(--bg-accent)] md:aspect-[16/7]">
-            <Image
-              src={coverImageUrl}
-              alt={caseStudy.coverImage?.alt ?? caseStudy.title}
-              fill
-              priority
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="object-cover"
-            />
+    <article className="studio-case">
+      <header className="studio-page-intro">
+        <div className={hasCover ? "studio-wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-14 lg:text-left" : "studio-wrap"}>
+          <div>
+            {caseStudy.isPlaceholder ? (
+              <Badge variant="placeholder" className="mb-4">
+                Placeholder case study
+              </Badge>
+            ) : null}
+            <h1 className="studio-page-title">{caseStudy.title}</h1>
+            {caseStudy.positioning ? (
+              <p className="studio-lead mt-4">{caseStudy.positioning}</p>
+            ) : null}
+            {store ? (
+              <Button href={store.url} className="mt-6">{store.label}</Button>
+            ) : null}
           </div>
-        ) : null}
-        <div className="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
-          <div className="space-y-10">
+          {hasCover ? (
+            <div className="studio-photo relative mx-auto mb-4 aspect-video w-full max-w-xl overflow-hidden rounded-2xl lg:rotate-2">
+              {coverImageUrl ? (
+                <Image
+                  src={coverImageUrl}
+                  alt={caseStudy.coverImage?.alt ?? caseStudy.title}
+                  fill
+                  preload
+                  sizes="(max-width: 640px) 90vw, 576px"
+                  className="bg-white object-contain"
+                />
+              ) : (
+                <EclipseCover />
+              )}
+            </div>
+          ) : null}
+        </div>
+      </header>
+      <div className="studio-shelf pt-10 pb-16 md:pt-16 md:pb-24">
+        <Container className="grid items-start gap-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
+          <div className="min-w-0 space-y-10 wrap-anywhere">
+            {description && description !== caseStudy.challenge && description !== caseStudy.positioning ? (
+              <p className="studio-lead border-b-2 border-dashed border-[var(--border-default)] pb-8">
+                {description}
+              </p>
+            ) : null}
             <ProseSection heading="Challenge" body={caseStudy.challenge} />
             <ProseSection heading="Solution" body={caseStudy.solution} />
             {showCreative ? (
@@ -258,7 +272,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                         <a
                           href={entry.url}
                           className="text-sakura-ink underline-offset-2 hover:underline"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           target="_blank"
                         >
                           {entry.url}
@@ -280,7 +294,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                       <a
                         href={video.url}
                         className="text-sakura-ink underline-offset-2 hover:underline"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         target="_blank"
                       >
                         {video.title || video.url}
@@ -290,18 +304,18 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                 </ul>
               </div>
             ) : null}
-            {showLinks ? (
+            {otherLinks.length > 0 ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                   Links
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm">
-                  {caseStudy.externalLinks.map((link, index) => (
+                  {otherLinks.map((link, index) => (
                     <li key={link._key ?? `${link.url}-${index}`}>
                       <a
                         href={link.url}
                         className="text-sakura-ink underline-offset-2 hover:underline"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         target="_blank"
                       >
                         {link.label}
@@ -312,19 +326,24 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               </div>
             ) : null}
 
-            <div>
-              <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                Gallery
-              </h2>
-              <div className="mt-3">
-                <ProjectGallery gallery={caseStudy.gallery} />
+            {(caseStudy.isPlaceholder || caseStudy.gallery.some((item) => getCmsImageUrl(item))) && (
+              <div>
+                <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                  Gallery
+                </h2>
+                <div className="mt-3">
+                  <ProjectGallery gallery={caseStudy.gallery} />
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           <ProjectSidebar caseStudy={caseStudy} />
-        </div>
-      </Container>
-    </>
+          <Link href="/portfolio" className="studio-link lg:col-span-2">
+            <ArrowLeft aria-hidden size={18} /> All projects
+          </Link>
+        </Container>
+      </div>
+    </article>
   );
 }

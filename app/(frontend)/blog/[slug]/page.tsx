@@ -1,5 +1,7 @@
 import { serializeJsonLd } from "@/lib/seo/serialize-jsonld";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
@@ -10,6 +12,7 @@ import {
   resolveWithFallback,
 } from "@/lib/cms/fallbacks";
 import { getPostBySlug, getPosts } from "@/lib/cms/queries";
+import { formatPublishedAt } from "@/lib/cms/publication";
 import type { Post } from "@/lib/cms/types";
 import { getBlogPostingJsonLd } from "@/lib/seo/blog-posting-jsonld";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
@@ -27,19 +30,6 @@ function resolvePost(slug: string, cmsPost: Post | null): Post | null {
   return canUseDemoContent()
     ? (postsFallback.find((post) => post.slug.current === slug) ?? null)
     : null;
-}
-
-function formatPublishedAt(publishedAt: string): string | null {
-  const parsed = new Date(publishedAt);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-
-  return parsed.toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
 }
 
 export async function generateStaticParams() {
@@ -97,29 +87,31 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(blogPostingJsonLd) }}
       />
-      <article className="bg-[var(--bg-primary)] pb-16 md:pb-24">
+      <article className="studio-post pb-16 md:pb-24">
         <Container>
-          <div className="mx-auto max-w-[72ch]">
-            <header className="studio-page-intro">
-              <h1 className="studio-page-title">{post.title}</h1>
+          <header className="studio-page-intro">
+            <h1 className="studio-page-title">{post.title}</h1>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm font-semibold text-[var(--text-secondary)]">
+              {post.authors.length > 0 ? (
+                <span>{post.authors.map((author) => author.name).filter(Boolean).join(", ")}</span>
+              ) : null}
               {dateLabel ? (
-                <time
-                  dateTime={post.publishedAt}
-                  className="mt-6 block text-sm text-[var(--text-muted)]"
-                >
+                <time dateTime={post.publishedAt} className="text-sakura-ink">
                   {dateLabel}
                 </time>
               ) : null}
-
-              {post.authors[0]?.name ? (
-                <p className="mt-3 text-sm text-[var(--text-secondary)]">
-                  {post.authors[0].name}
-                </p>
-              ) : null}
-            </header>
-            <div className="mt-10">
-              <PortableText blocks={post.body} />
             </div>
+          </header>
+          <div className="mx-auto max-w-2xl wrap-anywhere">
+            <PortableText blocks={post.body} />
+            <nav aria-label="More from the studio" className="mt-12 flex flex-wrap justify-between gap-x-8 border-t-2 border-dashed border-[var(--border-default)] pt-4">
+              <Link className="studio-link" href="/blog">
+                <ArrowLeft aria-hidden size={18} /> All studio news
+              </Link>
+              <Link className="studio-link" href="/portfolio">
+                Explore our projects <ArrowUpRight aria-hidden size={18} />
+              </Link>
+            </nav>
           </div>
         </Container>
       </article>

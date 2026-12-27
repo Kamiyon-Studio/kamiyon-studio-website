@@ -155,7 +155,7 @@ function TimelineEntryCarousel({
                   "block h-2.5 w-2.5 rounded-full",
                   selectedIndex === index
                     ? "bg-[var(--color-sakura)]"
-                    : "bg-[var(--color-ivory)]/40",
+                    : "bg-[var(--text-muted)]",
                 )}
                 aria-hidden="true"
               />

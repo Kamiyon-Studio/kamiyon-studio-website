@@ -1,65 +1,25 @@
-# Architecture Context
+# Website architecture
 
-> **Target architecture:** [`WEBSITE-ESSENTIAL-CONTEXT.md`](./WEBSITE-ESSENTIAL-CONTEXT.md) (Sanity + OpenNext + R2 + Resend).  
-> **Decision log:** [`DECISIONS.md`](./DECISIONS.md).
+See the [build guide](WEBSITE-ESSENTIAL-CONTEXT.md) for the current stack and routes, and the [decision log](DECISIONS.md) for their history.
 
-This file describes the **current repo** after cleanup. Do not treat Payload or Vercel as targets.
+## Request paths
 
----
-
-## Current stack (post Phase C data layer)
-
-| Layer | Technology | Role |
-| --- | --- | --- |
-| Framework | Next.js 16 (App Router) + TypeScript + React 19 | SSR, metadata, routes |
-| UI | Tailwind CSS 4 + design tokens | Presentation |
-| Content | Sanity GROQ via `lib/cms` + typed fallbacks | Live CMS when configured; fallbacks otherwise |
-| CMS | Hosted Sanity Studio (`/studio` → redirect) | ADR-007 / ADR-009 |
-| Media | Cloudflare R2 (`r2Asset` / `getMediaUrl` / upload API) | T4 done |
-| Hosting | OpenNext on Cloudflare Workers (staging + prod) | Phase E / ADR-022 |
-| Chrome | Kinetic overlay nav (`SiteHeader`) | ADR-008 |
-| Motion | GSAP + ScrollTrigger (main site) | See `lib/gsap`, `lib/motion` |
-| Tests | Vitest + Playwright | Unit + smoke E2E |
-
-```
-Visitors → Cloudflare CDN → OpenNext Worker → lib/cms GROQ → Sanity (or null) → resolveWithFallback → fallbacks
-Editors → kamiyon.sanity.studio → webhook → /api/revalidate → revalidateTag → cached GROQ → pages
-Media → R2 CDN (media*.kamiyonstudio.com) ← Studio upload → /api/media/upload
-```
-
----
-
-## Boundaries
-
-| Path | Responsibility |
-| --- | --- |
-| `app/(frontend)/` | Public marketing routes |
-| `components/` | Sections, layout, UI — props in, no CMS imports in leaves |
-| `lib/cms/` | Public getters, types, fallbacks; Sanity swap keeps exports |
-| `lib/seo/` | Metadata, JSON-LD, sitemap, robots |
-| `docs/` | Company canon (read-only for agents unless asked) |
-| `context/` | Build instructions, ADRs, progress |
-
----
+- Cloudflare serves the Next.js site through OpenNext.
+  Public pages in `app/(frontend)` use [CMS queries](../lib/cms/queries.ts) and pass mapped records to the components.
+  [SEO helpers](../lib/seo/) build metadata, structured data, the sitemap and the feed.
+- Editors use the hosted Sanity Studio.
+  Its upload input sends approved images to [the media endpoint](../app/api/media/upload/route.ts) for storage in R2.
+  Publishing invokes [cache revalidation](../app/api/revalidate/route.ts).
+  The [social webhook](../app/api/share/route.ts) runs separately.
+- The [contact endpoint](../app/api/contact/route.ts) validates and forwards inquiries through Resend.
 
 ## Content resolution
 
-Every page loader follows:
+The [fetch layer](../lib/cms/fetch.ts) propagates outages and configuration errors in deployed environments.
+A missing document can return `null`.
+An explicitly empty collection stays empty.
+Keep [demo fallbacks](../lib/cms/fallbacks/resolve.ts) limited to local demos and tests.
 
-```typescript
-const data = resolveWithFallback(await getHomePage(), homePageFallback);
-```
-
-CMS getters return `null` when Sanity is unset, empty, or errors. Never throw for missing CMS content.
-
----
-
-## Generated artifacts
-
-- **graphify-out/** — not committed. Regenerate: `graphify update .` (see ADR-004).
-
----
-
-## Next architecture step
-
-**Phase F:** Apex DNS cutover (WS4b operator), Resend domain live (T8 ops), blog UI (T9), expanded E2E (T15).
+The [demo portfolio](../lib/cms/fallbacks/portfolio.ts) includes a browser prototype, a Windows download and a client commission.
+Sanity seed builders keep their original records.
+Use the [editor guide](publishing.md) for live changes.

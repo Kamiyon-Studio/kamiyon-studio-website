@@ -9,7 +9,7 @@ import {
   DEFAULT_FOOTER_SECONDARY_CTA_LABEL,
   type FooterSettingsFields,
 } from "@/lib/cms/fallbacks/site-settings";
-import { INTERIM_CONTACT_FORM_URL } from "@/lib/contact/channels";
+import { INTERIM_CONTACT_FORM_URL, PUBLIC_EMAIL } from "@/lib/contact/channels";
 import {
   CONTACT_CTA,
   PRIMARY_NAV_ITEMS,
@@ -70,7 +70,8 @@ export function getContactCtaFromSettings(globalCtas: Cta[]): NavItem {
 export function mapSocialLinksForShell(socialLinks: SocialLink[]): NavSocialLink[] {
   return socialLinks.map((link) => ({
     label: PLATFORM_LABELS[link.platform] ?? link.label,
-    href: link.url,
+    href: link.platform === "email" && link.url === "mailto:kamiyonstudio@gmail.com"
+      ? `mailto:${PUBLIC_EMAIL}` : link.url,
     comingSoon: Boolean(link.isPlaceholder),
     platform: link.platform,
   }));

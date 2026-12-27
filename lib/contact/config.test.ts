@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { PUBLIC_EMAIL } from "./channels";
-
 describe("contact email config", () => {
   const original = {
     RESEND_API_KEY: process.env.RESEND_API_KEY,
@@ -26,13 +24,13 @@ describe("contact email config", () => {
     );
   });
 
-  it("defaults CONTACT_TO_EMAIL to PUBLIC_EMAIL when unset", async () => {
+  it("delivers to the original inbox independently of the public alias", async () => {
     delete process.env.CONTACT_TO_EMAIL;
     delete process.env.RESEND_API_KEY;
     delete process.env.CONTACT_FROM_EMAIL;
     const { getContactEmailConfig } = await import("./config");
     const config = getContactEmailConfig();
-    expect(config.toEmail).toBe(PUBLIC_EMAIL);
+    expect(config.toEmail).toBe("kamiyonstudio@gmail.com");
     expect(config.fromEmail).toBe(
       "Kamiyon Studio <noreply@send.kamiyonstudio.com>",
     );

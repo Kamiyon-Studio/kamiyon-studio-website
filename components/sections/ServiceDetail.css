@@ -1,0 +1,146 @@
+.service-capabilities {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(9.5rem, 1fr);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  margin-top: 1.35rem;
+  padding-block: 1.15rem;
+  border-block: 2px dashed var(--border-default);
+  font-weight: 700;
+  font-size: clamp(.875rem, 1.3vw, 1.05rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.service-capabilities li {
+  display: grid;
+  place-items: center;
+  padding: .25rem .5rem;
+  overflow-wrap: anywhere;
+  scroll-snap-align: start;
+}
+.service-capabilities li + li { border-left: 2px dotted var(--border-default); }
+.service-capabilities:focus-visible { scroll-snap-type: none; }
+/* Leave the next item partly visible so the phone row invites a swipe. */
+@media (max-width: 440px) {
+  .service-capabilities { grid-auto-columns: minmax(clamp(8rem, 40%, 10rem), 1fr); }
+}
+@media (min-width: 761px) {
+  .service-capabilities:has(li:nth-child(7)) {
+    grid-auto-columns: minmax(7.5rem, 1fr);
+    font-size: .875rem;
+  }
+}
+
+.service-gallery {
+  --gap: clamp(.6rem, 1.3vw, 1rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: var(--gap);
+  aspect-ratio: 12 / 7;
+  margin-top: 2rem;
+  isolation: isolate;
+}
+.service-game {
+  position: relative;
+  grid-row: span 3;
+}
+.service-game:first-child { grid-area: 1 / 1 / span 4 / span 2; }
+.service-game:last-child { grid-area: 4 / 3 / span 4 / span 2; }
+.service-game button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--bg-secondary);
+  box-shadow: 0 3px 0 #7a27412e;
+  cursor: pointer;
+  font: 800 clamp(1rem, 2vw, 2rem)/1.1 var(--font-display);
+}
+.service-game img { object-fit: cover; }
+.service-game button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #1b102dab;
+  opacity: 0;
+}
+.service-gallery:has([aria-expanded="true"]) button[aria-expanded="false"]::after { opacity: 1; }
+.service-game:has([aria-expanded="true"]) { z-index: 1; }
+.service-game button[aria-expanded="true"] {
+  box-shadow: 0 0 0 4px white, 0 12px 24px #3d0b3359;
+}
+.service-game-details {
+  position: absolute;
+  scroll-margin-block: 6rem 1.5rem;
+  top: 50%;
+  left: calc(100% + var(--gap));
+  translate: 0 -50%;
+  width: min(18rem, 38vw);
+  padding: 1.25rem;
+  border-radius: 1rem;
+  background: var(--bg-primary);
+  box-shadow: 0 5px 0 #ff9fb9, 0 12px 24px #250a3680;
+  text-align: left;
+  line-height: 1.45;
+}
+.service-game-details strong {
+  display: block;
+  font: 850 clamp(1.25rem, 2.1vw, 1.6rem)/1.15 var(--font-display);
+  letter-spacing: -.035em;
+}
+.service-game-details b {
+  font-size: .875rem;
+  color: var(--color-sakura-ink);
+}
+.service-game-details p { margin-top: .5rem; color: var(--text-secondary); }
+@media (min-width: 761px) {
+  .service-game:is(:nth-child(2), :nth-child(3), :last-child) .service-game-details {
+    left: auto;
+    right: calc(100% + var(--gap));
+  }
+  /* Place the wider tiles’ notes across the join between neighboring scenes. */
+  .service-game:first-child .service-game-details { top: 75%; }
+  .service-game:last-child .service-game-details { top: 25%; }
+}
+@media (max-width: 760px) {
+  .service-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 4fr 3fr 3fr 4fr;
+    aspect-ratio: 3 / 7;
+  }
+  .service-game { grid-row: auto; }
+  .service-game:is(:first-child, :last-child) { grid-area: auto / span 2; }
+  .service-game-details {
+    left: 0;
+    top: calc(100% + var(--gap));
+    translate: none;
+    width: min(100% + 100% + var(--gap), 21rem);
+    padding: 1rem;
+    font-size: .9375rem;
+  }
+  .service-game:is(:first-child, :last-child) .service-game-details {
+    width: min(100%, 21rem);
+    margin-inline: auto;
+    right: 0;
+  }
+  .service-game:is(:nth-child(3), :nth-child(5)) .service-game-details {
+    left: auto;
+    right: 0;
+  }
+  .service-game:nth-child(n+4) .service-game-details {
+    top: auto;
+    bottom: calc(100% + var(--gap));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-game button { transition: transform .2s ease, box-shadow .2s ease; }
+  .service-game button::after { transition: opacity .2s ease; }
+  .service-game button[aria-expanded="true"] { transform: translateY(-5px) scale(1.025); }
+}

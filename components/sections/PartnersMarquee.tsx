@@ -1,5 +1,3 @@
-"use client";
-
 import { LogoMarquee } from "@/components/ui/logo-marquee";
 import { Container } from "@/components/ui/Container";
 import {
@@ -8,7 +6,7 @@ import {
 } from "@/lib/home/partner-placeholders";
 import { cn } from "@/lib/utils";
 
-type PartnersMarqueeEyebrow = "Trusted by" | "Clients";
+type PartnersMarqueeEyebrow = "Trusted by" | "Clients" | "Studio partners";
 
 type PartnersMarqueeProps = {
   eyebrow?: PartnersMarqueeEyebrow;
@@ -23,18 +21,29 @@ type PartnersMarqueeProps = {
 const PARTNER_LOGO_IMAGE_CLASS =
   "h-8 w-auto max-w-[6rem] md:h-9 md:max-w-[7rem]";
 
+// Match only the two current light-on-dark uploads. A new CMS upload takes precedence.
+function logoOnIvory(src: PartnerPlaceholder["logoUrl"]) {
+  if (src?.endsWith("/d5782ac9-8a35-4c47-a74c-46a4079dc6fa-devcon-laguna-white.png")) {
+    return "/assets/partners/devcon-laguna-black.png";
+  }
+  if (src?.endsWith("/55df50c8-0bdc-4786-af50-1789c1195584-avax-t1-logo.png")) {
+    return "/assets/partners/avalanche-team1-ph-red.png";
+  }
+  return src;
+}
+
 export function PartnersMarquee({
   eyebrow,
   partners = PARTNER_PLACEHOLDERS,
-  tone: _tone = "onLight",
   layout = "section",
 }: PartnersMarqueeProps) {
   const isBand = layout === "band";
+  const Heading = isBand ? "h3" : "h2";
   const showEyebrow = Boolean(eyebrow);
   const sectionLabel = eyebrow ?? "Partner logos";
   const logos = partners.map((partner) => ({
     id: partner.id,
-    src: partner.logoUrl,
+    src: isBand ? partner.logoUrl : logoOnIvory(partner.logoUrl),
     alt: partner.logoAlt?.trim() || partner.label,
     label: partner.label,
   }));
@@ -50,28 +59,23 @@ export function PartnersMarquee({
           : "bg-[var(--bg-secondary)] py-16 md:py-24",
       )}
       aria-label={sectionLabel}
+      tabIndex={logos.length >= 4 ? 0 : undefined}
     >
-      <Container>
-        {showEyebrow ? (
-          <h3
+      {showEyebrow && (
+        <Container>
+          <Heading
             id="partners-marquee-eyebrow"
             className="text-center text-sm font-semibold uppercase tracking-wide text-sakura-ink"
           >
-            {eyebrow}
-          </h3>
-        ) : null}
-
-        <div
-          className={showEyebrow ? "mt-6" : undefined}
-          data-testid="partners-marquee-track"
-        >
-          <LogoMarquee
-            logos={logos}
-            speed={40}
-            logoImageClassName={PARTNER_LOGO_IMAGE_CLASS}
-          />
-        </div>
-      </Container>
+            {eyebrow === "Studio partners" ? (
+              <>Studio <span className="hand">partners.</span></>
+            ) : eyebrow}
+          </Heading>
+        </Container>
+      )}
+      <div data-testid="partners-marquee-track">
+        <LogoMarquee logos={logos} speed={30} logoImageClassName={PARTNER_LOGO_IMAGE_CLASS} />
+      </div>
     </section>
   );
 }

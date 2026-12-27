@@ -1,283 +1,101 @@
-# UI Context
+# UI context
 
-## Theme
+Kamiyon makes original games and offers game development and creative design services.
+Give players and prospective clients equally clear routes from the first screen.
+The [project overview](project-overview.md#visitor-journeys) covers the visitor journeys.
+Use the [build guide](WEBSITE-ESSENTIAL-CONTEXT.md) for publishing, integrations and performance targets.
 
-Kamiyon Studio's website is a **warm, premium marketing site** — not a dark technical workspace. The visual language balances playful creativity with professional craftsmanship: bright White (`#F8F8F8`) backgrounds, Black (`#201013`) typography, Primary pink (`#FF7998`) accents, and Secondary gold (`#E9C080`) used sparingly.
+## Visual system
 
-### Skeleton Labs + Kamiyon tokens
+Use Blossom Garden’s pink sky across public pages.
+Keep animated branches and falling petals on the homepage, including petals in its footer.
+On inner pages, confine the static garden to the opening so it cannot cover the footer.
+Use [PageOpeningHero](../components/sections/PageOpeningHero.tsx) for the illustrated introductions and [inside.css](../app/%28frontend%29/inside.css) for their shared layout.
+Keep the introduction brief and use motion for interaction feedback after it settles.
+The [team carousel](../components/ui/TeamMarquee.tsx) on About holds each arrangement for two seconds before advancing one portrait.
+It pauses for hover, focus, touch and open bios.
+Keep manual controls available when reduced motion disables automatic changes.
+Give Storybook chapters a cream background so gameplay, credits and actions stand out.
+Keep illustrations clear of text, especially in articles, forms and legal pages.
 
-- **Skeleton** (`@skeletonlabs/skeleton` / `skeleton-react`) is the **primitive layer** (Tailwind utilities + React compounds such as Accordion).
-- **Kamiyon tokens** in `app/globals.css` remain the **brand source of truth** (`--color-sakura`, `--bg-*`, `--text-*`, radii).
-- Active theme: `data-theme="kamiyon"` on `<html>` (custom theme in `app/themes/kamiyon.css`). Light-only; no theme switcher.
-- New UI: prefer Skeleton primitives wrapped in `components/ui/*` adapters so call sites keep consuming `var(--token)` and public APIs stay stable.
-- **Exception (ADR-020):** Contact FAQ uses `components/ui/InteractiveAccordion` (own state + `motion/react` springs) instead of the Skeleton Accordion wrapper — numbered interactive pattern on `/contact#faq` only.
+- The [global tokens](../app/globals.css) define the palette, type scale, shadows and radii.
+  Use the [Kamiyon theme](../app/themes/kamiyon.css) with Tailwind and Skeleton, and keep shared page styles in [studio.css](../app/%28frontend%29/studio.css).
+- Use `--bg-primary` for the page, `--bg-secondary` for alternating bands and `--bg-surface` for raised surfaces.
+  Pair `--text-primary` with `--text-secondary` for supporting copy.
+- Use `--color-sakura-ink` for accents on light backgrounds and `--text-on-accent` for text on sakura fills.
+  Reserve gold for details such as the award laurels.
+  Check contrast against the lightest and darkest parts of each gradient.
+- Headings, controls and body copy share the system sans-serif stack.
+  Use `--font-display` and `--font-body`, both backed by `--font-sans`.
+  Apply `.hand` to one accent word in the main headings to use the local Pacifico font.
+  Express hierarchy through weight, size and spacing.
+- Use the shared Button and Container components.
+  Keep controls rounded, touch targets at least 44 × 44 CSS pixels and icon-only actions accessible by name.
 
-> **Locked website tokens:** see [`WEBSITE-ESSENTIAL-CONTEXT.md`](./WEBSITE-ESSENTIAL-CONTEXT.md) §8 — that file wins on conflicts.
+## Navigation
 
-Visitors should feel: professional, creative, approachable, trustworthy, innovative, educational.
+[PageShell](../components/layout/PageShell.tsx) provides the skip link, header, main content and footer.
+Link the [sakura logo](../public/logo.svg) and studio name to Home.
+Preserve the artwork’s proportions and clear space.
 
-> **Source:** [`docs/branding/visual-identity.md`](../docs/branding/visual-identity.md), [`docs/design-system/color-palette.md`](../docs/design-system/color-palette.md), [`docs/marketing/website-guidelines.md`](../docs/marketing/website-guidelines.md)
+The desktop header links to **Explore games**, **Services**, **Work** and **About**.
+**Work** opens Portfolio, and **Start a project** opens Contact.
+Keep the project link visible when the other links move into the menu on narrow screens.
+The [full-screen menu](../components/ui/sterling-gate-kinetic-navigation.tsx) remains available at every width.
+It uses the [primary navigation](../lib/config/navigation.ts) and expands Services to show published offerings.
+Portfolio stays a single link.
+Keep keyboard focus inside the open menu and return it to the trigger on Escape.
+Open external websites in a new tab, including game artwork that leads off-site.
+Leave internal navigation in the current tab and let email links open the visitor’s mail app.
 
-**Design pillars for this site:** Clarity first, simplicity over density, accessibility by default, playful structure without chaos.
+## Page patterns
 
-> **Source:** [`docs/design-system/design-philosophy.md`](../docs/design-system/design-philosophy.md)
-
----
-
-## Colors
-
-Use CSS custom properties for all colors. Components must reference tokens — no ad-hoc hex in components.
-
-### Brand palette (locked 2026-07-21)
-
-| Role | CSS Variable | Value | Usage |
-| --- | --- | --- | --- |
-| Primary | `--color-primary` / `--color-sakura` | `#FF7998` | Brand, CTAs, highlights, fills |
-| Secondary | `--color-secondary` / `--color-gold` | `#E9C080` | Sparse premium accents |
-| Black | `--color-black` / `--color-charcoal` | `#201013` | Body text, navigation |
-| White | `--color-white` / `--color-ivory` | `#F8F8F8` | Primary page background |
-
-**Accessibility tint:** `--color-primary-ink` / `--color-sakura-ink` — darkened primary for text/icons on light backgrounds (raw `#FF7998` fails AA as text on white). Derived UI utility, not a fifth brand color. Pair primary **fills** with `--text-on-accent` → `#201013`.
-
-### Semantic UI tokens (map to brand palette)
-
-| Role | CSS Variable | Maps to |
-| --- | --- | --- |
-| Page background | `--bg-base` | `--color-white` |
-| Surface / card | `--bg-surface` | slightly elevated white |
-| Primary text | `--text-primary` | `--color-black` |
-| Muted text | `--text-muted` | black at reduced opacity |
-| Primary accent | `--accent-primary` | `--color-primary` |
-| Border | `--border-default` | black ~10–15% opacity |
-| Premium highlight | `--accent-premium` | `--color-secondary` |
-| Text/icon on accent fill | `--text-on-accent` | `--color-black` |
-
-### Color hierarchy (emphasis order)
-
-1. Primary `#FF7998` → 2. Black `#201013` → 3. White `#F8F8F8` → 4. Secondary `#E9C080`
-
-> **Source of truth for website:** [`WEBSITE-ESSENTIAL-CONTEXT.md`](./WEBSITE-ESSENTIAL-CONTEXT.md) §8. Canon `docs/design-system/color-palette.md` may still mention Deep Indigo — ignore for this site unless re-locked.
-
-### Accessibility
-
-- Maintain sufficient contrast for all text/background pairs (WCAG AA minimum).
-- Never use color as the only indicator of state or meaning.
-- Raw primary `#FF7998` is ~2.6:1 on white — use `--color-primary-ink` for text/icons/focus rings; use `--text-on-accent` on primary fills.
-
----
-
-## Typography
-
-| Role | Font | CSS Variable | Usage |
-| --- | --- | --- | --- |
-| Display / UI (primary) | **Geologica** | `--font-display` / `--font-sans` | Navigation, buttons, headings, UI labels |
-| Body / supporting (secondary) | **Montserrat** | `--font-body` | Body copy, captions, supporting text |
-
-Load via `next/font/google` with `display: swap`. **Do not use** Beaufort or Poppins in production.
-
-> **Source of truth:** [`WEBSITE-ESSENTIAL-CONTEXT.md`](./WEBSITE-ESSENTIAL-CONTEXT.md) §8 (wins over older visual-identity font lists).
-
-### Type scale (marketing site)
-
-| Element | Font | Weight guidance |
-| --- | --- | --- |
-| Page title (h1) | Geologica | 600–700 |
-| Section title (h2) | Geologica | 600–700 |
-| Subsection (h3) | Geologica | 600 |
-| Body | Montserrat | 400 |
-| Small / caption | Montserrat | 400, muted color |
-| Button / nav | Geologica | 500–600 |
-
----
-
-## Border Radius
-
-Rounded, friendly geometry — not sharp corporate corners.
-
-| Context | Class / token |
+| Surface | What visitors should find |
 | --- | --- |
-| Buttons, inputs | `rounded-lg` (~8px) |
-| Cards, panels | `rounded-xl` (~12px) |
-| Large hero cards | `rounded-2xl` (~16px) |
-| Pills / tags | `rounded-full` |
+| Home | **Explore games** and **Our services** in the garden hero. Show studio partners immediately after the hero, then feature Chainy, VOCABU and Flappy Awie. Follow with services, awards and the project invitation. |
+| Games | Chainy and original titles with platform, build status, play or download links when supplied, and links to project details. Keep the full itch.io catalog accessible even when no original games are listed. |
+| Services | The [five offerings](gate0-services-taxonomy.md), process, a published commission when available and a link to send a brief. Detail pages show a short process summary, a single row of capabilities and a gallery of illustrated samples. |
+| Portfolio | Distinguish original titles from commissions, name the client where applicable and link each project to its own case study. |
+| About | Kami-chan sketch, studio story, milestone timeline and a level row of ink portraits under one shrine roof. Each portrait opens a profile. |
+| Contact | Lead with **Ways to reach us**. Show the studio’s channels and **Send a message** before the FAQ. This action and **Send a brief** use the same Google Form as **Get in touch**. |
+| Blog, privacy and terms | Readable text columns with clear headings, descriptive links and room for long titles. |
 
-> **Source:** visual-identity "Personality Through Detail" — rounded corners, gentle curves
+Keep the hidden About and testimonials sections available under [ADR-034 and ADR-035](DECISIONS.md).
+Use published material for partner logos, client names, screenshots, quotes and awards.
+Show a useful alternative when artwork is missing, such as game controls or team initials.
+Follow the [studio voice](../docs/branding/tone-of-voice.md) and describe concrete actions in labels, errors and empty states.
 
----
+## Characters and motion
 
-## Logo
+Use the [local character artwork](../public/assets/characters/) for the studio and its collaboration.
+[Kami-chan](../docs/branding/mascot-kami-chan.md) welcomes visitors among the blossoms in [HeroBrand](../components/sections/HeroBrand.tsx).
+Keep her entire silhouette clear of the header, title and buttons as she moves.
+Visitors can activate her greeting by keyboard or touch.
 
-**Primary mark:** Stylized sakura blossom + "Kamiyon Studio" wordmark.
+Use [GameChapters](../components/sections/GameChapters.tsx) on Home and Games.
+Alternate artwork and text on wide screens and stack each chapter on phones.
+Show Chainy and Cryptita Plays together beside the Android beta and hosted playtest links.
+Credit AWS Student Builder Group - UPHSL in the Flappy Awie chapter on Home.
+Use gameplay screenshots where available and label concept art clearly.
 
-| Rule | Detail |
-| --- | --- |
-| Use primary logo when space allows | Icon + wordmark in brand colors |
-| Minimum size | Switch to icon-only if wordmark illegible |
-| Clear space | Preserve empty space around logo; no overlapping elements |
-| Backgrounds | Warm ivory, white, deep indigo, charcoal — maintain contrast |
-| Prohibited | Stretch, rotate, skew, unofficial colors, heavy shadows/glows |
-| Assets | [`docs/assets/logo.png`](../docs/assets/logo.png), [`docs/assets/logo-frame.png`](../docs/assets/logo-frame.png), [`docs/assets/svg.svg`](../docs/assets/svg.svg) |
+- Keep GSAP for scroll effects and existing Motion components for local transitions.
+  The About timeline owns its scroll animation.
+  Avoid a second reveal around it.
+- For markup that depends on motion preferences, use [useReducedMotion](../hooks/useReducedMotion.ts) so server and client renders agree.
+  Use [prefersReducedMotion](../lib/motion/reduced-motion.ts) inside effects or event handlers.
+- Honor reduced motion on first load and show static lists for the two homepage marquees.
+  Keep games and services between partners and recognition, and pause each row on hover or keyboard focus.
 
-> **Source:** [`docs/design-system/logo-guidelines.md`](../docs/design-system/logo-guidelines.md)
+## Before shipping
 
-**Header placement:** Logo links to Home; visible on all pages.
-
----
-
-## Kami-chan (Mascot)
-
-| Attribute | Canon |
-| --- | --- |
-| Role | Official mascot and brand ambassador — not the company logo |
-| Personality | Curious, creative, playful, intelligent |
-| Symbol | Sakura blossom |
-| Usage | Marketing accents, community tone, optional homepage illustration — complements logo, never replaces it |
-
-Do not use Kami-chan as the sole site identifier. Reference asset: [`docs/assets/kami-chan-concept-art.png`](../docs/assets/kami-chan-concept-art.png)
-
-> **Source:** [`docs/branding/mascot-kami-chan.md`](../docs/branding/mascot-kami-chan.md)
-
----
-
-## Tone of Voice (UI Copy)
-
-Website tone: **confident, clear, welcoming.**
-
-- Prefer: build, explore, learn, create, discover, collaborate
-- Avoid overuse: revolutionary, disruptive, game-changing, best-in-class, cutting-edge
-- CTAs invite participation: "Explore our services", "Learn more", "Get in touch" — not aggressive sales language
-- Educate before selling; honest communication; no exaggerated claims
-
-> **Source:** [`docs/branding/tone-of-voice.md`](../docs/branding/tone-of-voice.md)
-
-Microcopy (buttons, empty states, errors) follows the same voice.
-
----
-
-## Visual Motifs (use sparingly)
-
-- Sakura petals, rounded geometric shapes, soft gradients
-- Subtle Filipino textile / sampaguita accents
-- Layered paper-inspired compositions
-- Motifs complement content — they do not overpower readability
-
-> **Source:** [`docs/branding/visual-identity.md`](../docs/branding/visual-identity.md)
-
----
-
-## Layout Patterns
-
-Marketing site patterns — full-width heroes, constrained content columns.
-
-### Global shell
-
-- **Header:** Fixed CardNav chrome — closed: logo left + 2-bar burger right (no route links / CTA hidden); open: top-right stacked About / Work / Contact cards with X | logo | Get in touch; ghost/transparent over home hero
-- **Footer:** Logo, nav repeat, social links (Facebook, LinkedIn, email), copyright, optional motto
-- **Content width:** `max-w-6xl` or `max-w-7xl` centered; generous horizontal padding
-
-### Per page type
-
-| Page | Layout |
-| --- | --- |
-| Home | Combined full-bleed opening stage — **2-plate layered parallax** from R2 (`v3`: opaque landscape `homepage.mp4` with `fallback.avif` freeze-frame, planted `foreground.avif`; ADR-029 + ADR-033) with the original single-plate hero as fallback; brand + motto (`/#home-hero`) → **recent projects** on the earth plate (`ground.avif`, `#home-projects`) → **partners logo marquee** as a standalone section (`/#home-partners`, Trusted by eyebrow, grayscale→color on hover, ADR-026 + ADR-036) → **recognition awards** (unbounded CMS `awards` refs; LaurelBadge `placeholderLabel`) → **services vertical marquee** (`/#home-services`, ADR-021; CMS `services` refs) → contact CTA (`contactCta`). **TestimonialsMarquee is hidden** on Home (ADR-035; component + CMS `testimonials[]` kept). Home CMS is named fields — not `blocks[]` (ADR-030). Empty refs = nothing; CMS null = placeholders. |
-| About | Full-viewport `ABOUT US` hero (`data-nav-theme="dark"`, homepage-like bg/parallax/opening) → two-column `OUR STORY` editorial intro → **Kamiyon milestone timeline** (`/#timeline`, ADR-025) → team **FocusRail** 3D carousel with click-to-expand card modal (`/#team`, ADR-028) — important section titles use **WordPullUp** / `DISPLAY_HEADING_CLASS` (Projects-style). **WhoWeAreBand is hidden** on `/about` (ADR-034; component + CMS fields kept). Archived VisionBand / ValuesGrid / CultureClosing **not restored** (ADR-027 archive + ADR-030) |
-| Services | Intro → category groups → service card grid → industries callout → CTA |
-| Products | Intro → product card grid → detail: hero media + features + goals |
-| Portfolio | Intro → case study cards (story-focused) → detail: challenge / solution / impact |
-| Community | Intro → filtered item feed (type tags) → detail optional |
-| Contact | Centered intro → channel cards (icon + label + link) — no form |
-
-### Spacing
-
-- Section vertical padding: `py-16` to `py-24` on desktop; `py-12` mobile
-- Card internal padding: `p-6` to `p-8`
-- Prefer whitespace over density (simplicity first)
-
----
-
-## Motion
-
-Animations should communicate delight, not distraction:
-
-- Soft fades, gentle page section reveals
-- Elastic button hover states (subtle)
-- Optional floating sakura petal decoration on hero (performance-safe, `prefers-reduced-motion` respected)
-- Avoid fast, harsh, or decorative-only animation
-
-### Typography motion standard
-
-| Element | Pattern | Component |
-| --- | --- | --- |
-| Section / page headings (`h1`–`h2`) | Word pull-up stagger on scroll into view | `components/ui/WordPullUp` |
-| Body copy, eyebrows, supporting text | Fade + slight rise on scroll | `AnimatedSection` / `useFadeIn` |
-| Full-bleed opening hero brand | Character split (GSAP) — special case | `components/ui/SplitText` in `HeroOpening` / `AboutHero` |
-| About story timeline | Centre progress line via GSAP ScrollTrigger scrub; sticky year rail + cumulative roster aside (`xl+`); bordered frames + optional Embla; static / full roster under reduced motion | `components/ui/timeline` (+ entry card / media / aside) via `StoryTimeline` — do **not** wrap in outer `AnimatedSection` (ADR-025) |
-| Contact FAQ accordion | Numbered spring height reveal (`motion/react`); single-open | `components/ui/InteractiveAccordion` (ADR-020) |
-| Home services discovery | Vertical text marquee (JS loop, pointer-draggable); each row is a link to `/services/{slug}`; hover reveal uses portfolio photos tagged with that service; static list under reduced motion | `components/ui/cta-with-text-marquee` via `ServicesStack` (ADR-021) |
-| Home testimonials | **Hidden on Home** (ADR-035). Component kept: four-column 3D CSS marquee (`perspective` + `animate-marquee-vertical`); static unique cards under reduced motion | `components/ui/testimonial-marquee` via `TestimonialsMarquee` (ADR-031) |
-| Home hero layered parallax | 2 plates (landscape plays MP4 over `fallback.avif`; foreground planted at `yPercent` 0); plates pin `object-top` to the viewport; brand sits between them with a subtle primary glyph glow (0-offset wrapper filter; no charcoal drop-shadow scrim); hanging soil dissolves to charcoal over `18svh` only (first viewport stays solid); fine-pointer + motion-allowed only; reduced-motion hides the video | `hooks/useLayeredParallax` via `HeroParallaxOpening` (ADR-029, ADR-033) |
-
-Do not wrap an entire section in `AnimatedSection` when the heading should pull up independently — animate the heading with `WordPullUp` and fade the remaining copy/content separately.
-
-> **Source:** visual-identity Motion Design
-
-Always honor `prefers-reduced-motion: reduce`.
-
-**Reading the preference:** inside effects, GSAP handlers, and event handlers call `prefersReducedMotion()` directly — those are client-only. When the value affects **rendered markup** (classes, inline styles, element structure), use `hooks/useReducedMotion` instead. Calling `prefersReducedMotion()` in a render body makes the server render the motion variant and the client render the reduced variant, and React throws away the whole tree on hydration.
-
----
-
-## Placeholder Media Guidelines
-
-Until real CMS media exists:
-
-- Use neutral branded placeholders (ivory background, sakura accent, generic illustration silhouette)
-- **Never** use fake client logos, stock photos implying specific partnerships, or fabricated award badges
-- Product screenshots: "Media coming soon" state with product title and genre
-- Team photos: initials avatar or generic silhouette with canon name/role
-- Optimize all images via `next/image` with explicit width/height and alt text
-
----
-
-## Icons
-
-- Stroke-based icon set (e.g. Lucide React) consistent with clean, friendly UI
-- Sizes: `h-4 w-4` inline, `h-5 w-5` buttons, `h-6 w-6` feature icons
-- Icon color: charcoal default; sakura for interactive emphasis
-
----
-
-## Responsive Baseline
-
-- Mobile-first breakpoints (Tailwind defaults)
-- Touch targets minimum 44×44px
-- Navigation collapses to drawer/menu below `md`
-- Typography scales down one step on mobile
-- Images fluid width; no horizontal scroll
-
----
-
-## Accessibility Baseline
-
-- Semantic HTML (`header`, `nav`, `main`, `footer`, heading hierarchy)
-- Skip-to-content link
-- Focus visible styles on all interactive elements
-- Alt text on all meaningful images; decorative images `alt=""`
-- External links: `rel="noopener noreferrer"` when `target="_blank"`
-- Color contrast verified when TBD hex values are finalized
-
----
-
-## Visual Consistency Checklist
-
-Before shipping a page, verify:
-
-- [ ] Feels unmistakably Kamiyon (warm, playful, professional)
-- [ ] Uses design tokens, not hardcoded colors
-- [ ] Typography hierarchy is clear
-- [ ] Logo and mascot follow usage rules
-- [ ] Copy matches tone of voice
-- [ ] Placeholders are honest (no fake achievements)
-- [ ] Accessible and responsive
-
-> **Source:** visual-identity Visual Consistency Checklist
+Check [accessibility](../e2e/accessibility.spec.ts) and [both journeys](../e2e/publication.spec.ts) at phone and desktop widths.
+Verify the header and mascot at 320 px, 390 px and tablet widths, including long labels and the still opening.
+Check semantic headings, the skip link, visible focus, menu dismissal and modal focus restoration.
+Scroll to the footer and confirm its links are visible on a phone and on desktop.
+The [smoke tests](../e2e/smoke.spec.ts) check that the backdrop ends before the footer and that inner pages avoid continuously looping animations.
+Check that the partner marks remain legible on ivory.
+The supplied dark DEVCON Laguna and red Avalanche Team1 variants replace only the two original white uploads in the standalone row.
+An editor can replace either logo by publishing a new asset.
+Use descriptive alternatives for meaningful images and empty alt text for decoration.
+Use `rel="noopener noreferrer"` on links that open a new tab.
+Keep text at WCAG AA contrast and convey state through more than color.

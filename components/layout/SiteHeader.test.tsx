@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { SiteHeader } from "./SiteHeader";
 import { testShellProps } from "./test-shell-props";
@@ -9,64 +9,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/",
 }));
 
-vi.mock("@/lib/gsap", () => {
-  const timeline = {
-    set: vi.fn().mockReturnThis(),
-    to: vi.fn().mockReturnThis(),
-    fromTo: vi.fn().mockReturnThis(),
-    play: vi.fn().mockReturnThis(),
-    reverse: vi.fn().mockReturnThis(),
-    kill: vi.fn(),
-  };
-
-  const context = {
-    revert: vi.fn(),
-  };
-
-  return {
-    gsap: {
-      set: vi.fn(),
-      to: vi.fn(),
-      fromTo: vi.fn(),
-      defaults: vi.fn(),
-      parseEase: vi.fn(() => null),
-      registerPlugin: vi.fn(),
-      timeline: vi.fn(() => timeline),
-      context: vi.fn((fn: () => void) => {
-        fn();
-        return context;
-      }),
-    },
-  };
-});
-
-vi.mock("gsap/CustomEase", () => ({
-  CustomEase: {
-    create: vi.fn(),
-  },
-}));
-
 describe("SiteHeader", () => {
-  beforeEach(() => {
-    Object.defineProperty(window, "matchMedia", {
-      writable: true,
-      value: vi.fn().mockImplementation((query: string) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
-    });
-  });
-
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
   it("renders the logo and a primary nav landmark", () => {
     render(
       <SiteHeader

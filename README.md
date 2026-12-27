@@ -33,13 +33,15 @@ Staging and production never use demo fallbacks.
 | Editing | Hosted Sanity Studio; /studio redirects there |
 | Media | Cloudflare R2 references stored in Sanity |
 | Hosting | OpenNext on Cloudflare Workers |
-| Contact | Resend-backed form plus established external channels |
+| Contact | Direct channels and the studio Google Form |
 | Motion | Existing GSAP and Motion components; see current website decisions |
 | Verification | Vitest and Playwright |
 
-The chrome Get in touch CTA retains the external Google Form.
-The Contact page sends through Resend when its server-side configuration is present.
-See context/deploy-runbook.md for environment and deployment setup.
+Send a message, Send a brief and Get in touch open the same Google Form in a new tab.
+The separate Resend API remains available for existing integrations.
+Use the [editor guide](context/publishing.md) to publish projects and news and send selected releases to Buffer.
+See the [launch audit and checklist](context/production-launch.md) for evidence, owner actions and deployment checks.
+The [deployment runbook](context/deploy-runbook.md) covers the Worker environments.
 
 ## Agent reading order
 

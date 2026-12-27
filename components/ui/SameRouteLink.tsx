@@ -69,6 +69,7 @@ export const SameRouteLink = forwardRef<HTMLAnchorElement, SameRouteLinkProps>(
       <Link
         ref={ref}
         href={href}
+        aria-current={pathname === href ? "page" : href !== "/" && pathname.startsWith(href + "/") ? "location" : undefined}
         className={className}
         tabIndex={tabIndex}
         aria-label={ariaLabel}

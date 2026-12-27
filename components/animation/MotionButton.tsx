@@ -10,7 +10,6 @@ type MotionButtonProps = ButtonProps & {
   children: ReactNode;
 };
 
-/** Thin wrapper around the design-system Button (hover motion lives on SpecularButton). */
 export function MotionButton({ children, className = "", ...props }: MotionButtonProps) {
   return (
     <Button className={className} {...props}>

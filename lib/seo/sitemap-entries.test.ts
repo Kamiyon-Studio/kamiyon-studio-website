@@ -33,6 +33,25 @@ describe("isSitemapServiceSlug", () => {
 describe("buildPublicSitemapEntries", () => {
   const siteUrl = "https://kamiyonstudio.com";
 
+  it("lists privacy and only unique, valid public documents", () => {
+    const entries = buildPublicSitemapEntries({
+      siteUrl,
+      services: [],
+      portfolioItems: [
+        { slug: { current: "project" } },
+        { slug: { current: "project" } },
+        { slug: { current: "example" }, isPlaceholder: true },
+        { slug: { current: "../contact" } },
+      ],
+      posts: [{ slug: { current: "bad?slug" } }],
+    });
+    const urls = entries.map(({ url }) => url);
+    expect(urls).toContain("https://kamiyonstudio.com/privacy");
+    expect(urls.filter((url) => /\/(portfolio|blog)\//.test(url))).toEqual([
+      "https://kamiyonstudio.com/portfolio/project",
+    ]);
+  });
+
   it("returns an empty list for non-production hosts", () => {
     expect(
       buildPublicSitemapEntries({
@@ -65,7 +84,7 @@ describe("buildPublicSitemapEntries", () => {
     ).toEqual([]);
   });
 
-  it("includes six-page static routes and excludes products/community/motion-lab", () => {
+  it("includes public static routes and excludes products/community/motion-lab", () => {
     const entries = buildPublicSitemapEntries({
       siteUrl,
       services: [],
@@ -78,6 +97,7 @@ describe("buildPublicSitemapEntries", () => {
       expect.arrayContaining([
         "https://kamiyonstudio.com",
         "https://kamiyonstudio.com/about",
+        "https://kamiyonstudio.com/games",
         "https://kamiyonstudio.com/services",
         "https://kamiyonstudio.com/portfolio",
         "https://kamiyonstudio.com/contact",

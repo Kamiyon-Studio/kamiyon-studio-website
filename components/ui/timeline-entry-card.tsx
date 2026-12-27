@@ -1,7 +1,9 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { useState, type JSX } from "react";
 
+import { Flowers } from "@/components/sections/Blossoms";
 import type { TimelineEntryV2 } from "@/lib/timeline";
 import { cn } from "@/lib/utils";
 
@@ -36,53 +38,36 @@ export function TimelineEntryCard({
       data-timeline-side={side}
       className={cn("relative pl-10 md:pl-0", className)}
     >
-      <span className="timeline-spine-node" aria-hidden="true" />
+      <svg className="timeline-spine-node" viewBox="0 0 40 40" aria-hidden="true">
+        <Flowers blooms={[[20, 20, 20, entry.planned ? "#ffcfdf" : "#ff82aa"]]} />
+      </svg>
 
-      <p
-        data-testid={`timeline-year-inline-${entry.key}`}
-        className="mb-3 font-display text-sm font-semibold tracking-[0.18em] text-[var(--color-ivory)]/55 uppercase xl:hidden"
-      >
-        {entry.year}
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 md:gap-10">
+      <div className="grid grid-cols-1 items-center gap-7 md:grid-cols-2 md:gap-20">
         <article
           className={cn(
             "min-w-0",
             side === "left"
-              ? "md:col-start-1 timeline-zone-gutter-left md:text-right"
-              : "md:col-start-2 timeline-zone-gutter-right md:text-left",
+              ? "md:col-start-1 md:text-right"
+              : "md:col-start-2 md:row-start-1 md:text-left",
           )}
         >
-          <div
-            className={cn(
-              "hidden xl:block",
-              side === "left"
-                ? "md:float-right md:ml-4"
-                : "md:float-left md:mr-4",
-            )}
-          >
-            <p className="timeline-date-vertical font-display text-xs font-semibold uppercase text-[var(--color-ivory)]/45">
-              {entry.dateLabel}
-            </p>
-          </div>
-
-          <p className="text-sm font-medium tracking-wide text-[var(--color-ivory)]/60">
+          <p className="timeline-date" data-testid={`timeline-year-inline-${entry.key}`}>
             {entry.date ? (
               <time dateTime={entry.date}>{entry.dateLabel}</time>
             ) : (
               <span>{entry.dateLabel}</span>
             )}
+            {!entry.dateLabel.includes(entry.year) && ` ${entry.year}`}
           </p>
 
           {entry.planned ? (
-            <p className="mt-2 text-sm font-semibold text-[var(--color-sakura)]">
+            <p className="mt-2 text-sm font-semibold text-sakura-ink">
               Planned milestone
             </p>
           ) : null}
           {isJoin && entry.rosterMember?.role ? (
             <p
-              className="mt-2 text-xs font-semibold tracking-[0.14em] text-[var(--color-sakura)] uppercase"
+              className="mt-2 text-xs font-semibold tracking-[0.14em] text-sakura-ink uppercase"
               data-testid={`timeline-role-eyebrow-${entry.key}`}
             >
               {entry.rosterMember.role}
@@ -91,7 +76,7 @@ export function TimelineEntryCard({
 
           <h3
             className={cn(
-              "mt-2 font-display text-xl font-semibold md:text-2xl",
+              "mt-4 font-display text-2xl leading-tight font-extrabold md:text-3xl",
               isJoin && "uppercase",
             )}
           >
@@ -100,7 +85,7 @@ export function TimelineEntryCard({
 
           <p
             className={cn(
-              "mt-3 text-base leading-relaxed text-[var(--color-ivory)]/75",
+              "mt-3 text-base leading-relaxed text-[var(--text-secondary)]",
               !expanded && "line-clamp-3",
             )}
           >
@@ -109,7 +94,7 @@ export function TimelineEntryCard({
 
           <button
             type="button"
-            className="mt-2 min-h-11 text-sm font-medium text-[var(--color-ivory)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-sakura)]"
+            className="timeline-expand mt-3"
             aria-expanded={expanded}
             aria-label={
               expanded
@@ -119,14 +104,14 @@ export function TimelineEntryCard({
             onClick={() => setExpanded((value) => !value)}
           >
             {expanded ? "Read less" : "Read more"}
+            <ChevronDown size={17} strokeWidth={3} aria-hidden="true" />
           </button>
-
-          <TimelineEntryMedia
-            images={entry.images}
-            entryKey={entry.key}
-            className={cn("mt-5", side === "left" && "md:ml-auto")}
-          />
         </article>
+        <TimelineEntryMedia
+          images={entry.images}
+          entryKey={entry.key}
+          className={side === "right" ? "md:col-start-1 md:row-start-1 md:ml-auto" : undefined}
+        />
       </div>
     </li>
   );

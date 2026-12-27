@@ -22,7 +22,6 @@ export function SiteHeader({
   navItems,
   contactCta,
   siteName,
-  socialLinks: _socialLinks,
 }: SiteHeaderProps) {
   return (
     <div className="relative z-50">

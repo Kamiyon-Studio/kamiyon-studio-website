@@ -30,6 +30,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm seo:check
+      - run: pnpm exec sanity build
       - run: pnpm test --maxWorkers=2
         env:
           CMS_DEMO_CONTENT: "false"

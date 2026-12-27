@@ -1,4 +1,9 @@
+import { canUseDemoContent } from "./fallbacks/resolve";
+import { isSamplePost } from "./fallbacks/posts";
+import { originalStoreLinks } from "./fallbacks/project-links";
+import { PUBLIC_EMAIL } from "@/lib/contact/channels";
 import { getCmsImageUrl } from "./image";
+import { isPublicSlug } from "./public-slug";
 import { mapR2AssetToCmsImage, type R2AssetRef } from "./media";
 import {
   isPortfolioLinkKind,
@@ -116,11 +121,20 @@ function mapCtas(value: unknown): Cta[] {
   });
 }
 
+function isTextBlock(value: unknown): value is PortableTextBlock {
+  const block = asRecord(value);
+  return block?._type === "block" && Array.isArray(block.children) &&
+    block.children.every((child) => {
+      const span = asRecord(child);
+      return span?._type === "span" && typeof span.text === "string";
+    });
+}
+
 function mapPortableBody(value: unknown): PortableTextBlock[] {
   if (!Array.isArray(value)) {
     return [];
   }
-  return value.filter((block) => asRecord(block)?._type === "block") as PortableTextBlock[];
+  return value.filter(isTextBlock);
 }
 
 function mapBlogBody(value: unknown): BlogBodyBlock[] {
@@ -135,9 +149,7 @@ function mapBlogBody(value: unknown): BlogBodyBlock[] {
         return null;
       }
 
-      if (row._type === "block") {
-        return block as PortableTextBlock;
-      }
+      if (isTextBlock(block)) return block;
 
       if (row._type === "inlineImage") {
         return {
@@ -638,7 +650,8 @@ export function mapContactPage(doc: unknown): ContactPage | null {
       return {
         type: item.type as ContactPage["channels"][number]["type"],
         label: asString(item.label),
-        value: asString(item.value),
+        value: item.type === "email" && item.value === "kamiyonstudio@gmail.com"
+          ? PUBLIC_EMAIL : asString(item.value),
         isPlaceholder: asBoolean(item.isPlaceholder),
       };
     }),
@@ -763,7 +776,9 @@ export function mapProduct(doc: unknown): Product | null {
 
 export function mapPortfolio(doc: unknown): Portfolio | null {
   const row = asRecord(doc);
-  if (!row || typeof row.title !== "string") {
+  if (!row || typeof row.title !== "string" || !row.title.trim() ||
+      !isPublicSlug(mapSlug(row.slug).current) ||
+      (row.isPlaceholder === true && !canUseDemoContent())) {
     return null;
   }
 
@@ -772,6 +787,7 @@ export function mapPortfolio(doc: unknown): Portfolio | null {
 
   return {
     _type: "portfolio",
+    ...publicationFields(row),
     title: row.title,
     slug: mapSlug(row.slug),
     projectType: mapPortfolioProjectType(row.projectType),
@@ -794,7 +810,9 @@ export function mapPortfolio(doc: unknown): Portfolio | null {
     credits: mapPortfolioCredits(row.credits),
     recognition: mapPortfolioRecognition(row.recognition),
     videos: mapPortfolioVideos(row.videos),
-    externalLinks: mapPortfolioExternalLinks(row.externalLinks),
+    externalLinks: row.externalLinks == null
+      ? originalStoreLinks(asString(row._id))
+      : mapPortfolioExternalLinks(row.externalLinks),
     coverImage: mapR2AssetToCmsImage(row.coverImage as R2AssetRef | null | undefined),
     gallery: (Array.isArray(row.gallery) ? row.gallery : [])
       .map((item, index) =>
@@ -968,21 +986,35 @@ export function mapTestimonialToMarqueeItem(item: Testimonial): {
   };
 }
 
+function publicationFields(row: Record<string, unknown>) {
+  return {
+    _id: mapOptionalString(row._id),
+    shareOnSocial: row.shareOnSocial === true,
+    socialCaption: mapOptionalString(row.socialCaption),
+  };
+}
+
 export function mapPost(doc: unknown): Post | null {
   const row = asRecord(doc);
-  if (!row || typeof row.title !== "string" || typeof row.publishedAt !== "string") {
+  if (!row || typeof row.title !== "string" || !row.title.trim() ||
+      !isPublicSlug(mapSlug(row.slug).current) || row.isPlaceholder === true ||
+      typeof row.publishedAt !== "string" || !Number.isFinite(Date.parse(row.publishedAt))) {
     return null;
   }
 
+  const body = mapBlogBody(row.body);
+  if (isSamplePost(asString(row._id), body)) return null;
+
   return {
     _type: "post",
+    ...publicationFields(row),
     title: row.title,
     slug: mapSlug(row.slug),
     authors: (Array.isArray(row.authors) ? row.authors : [])
       .map(mapTeamMember)
       .filter((author): author is TeamMember => Boolean(author)),
     featuredImage: mapR2AssetToCmsImage(row.featuredImage as R2AssetRef | null | undefined),
-    body: mapBlogBody(row.body),
+    body,
     seo: mapSeo(row.seo),
     publishedAt: row.publishedAt,
     updatedAt: typeof row.updatedAt === "string" ? row.updatedAt : undefined,

@@ -298,6 +298,7 @@ export const SliderBtn: FC<SliderBtnProps> = ({
   return (
     <button
       type="button"
+      aria-pressed={active === value}
       className={cn(
         `relative ${active === value ? "opacity-100" : "opacity-50"}`,
         className,

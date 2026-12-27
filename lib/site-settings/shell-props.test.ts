@@ -49,12 +49,12 @@ describe("buildShellNavProps", () => {
       comingSoon: false,
       platform: "facebook",
     });
-    expect(props.navItems).toHaveLength(6);
     expect(props.navItems.map((item) => item.label)).toEqual([
       "Home",
-      "About",
+      "Games",
       "Services",
       "Portfolio",
+      "About",
       "Blog",
       "Contact",
     ]);
