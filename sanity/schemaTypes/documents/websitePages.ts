@@ -28,14 +28,33 @@ export const opening = defineField({
   ],
 });
 
+export function validateCardProjects(cards?: readonly unknown[]) {
+  const seen = new Set<string>();
+  for (const card of cards ?? []) {
+    const id = (card as { project?: { _ref?: string } } | null)?.project?._ref;
+    if (!id) continue;
+    if (seen.has(id)) return "Use each project only once on this page. Remove the duplicate card.";
+    seen.add(id);
+  }
+  return true;
+}
+
 export const pageCards = (portfolio = false) => defineField({
   name:"cards",title:portfolio ? "Project cards" : "Game cards",type:"array",
   description:"Drag to reorder. Edits here affect this page only. Clear the list to hide all cards.",
+  validation: rule => rule.custom(validateCardProjects),
   of:[defineArrayMember({
     type:"object",name:"pageCard",title:"Card",
     fields:[
       defineField({name:"project",title:"Use project details",type:"reference",to:[{type:"portfolio"}],
-        description:"Leave other fields blank to keep this project's content.",
+        options: {
+          filter: portfolio
+            ? "coalesce(isPlaceholder, false) == false"
+            : "coalesce(isPlaceholder, false) == false && serviceType == 'game-development'",
+        },
+        description: portfolio
+          ? "Choose a project. Leave other fields blank to keep its content."
+          : "Choose a game, or leave this blank and add your own title and destination.",
         validation:rule => portfolio ? rule.required() : rule}),
       line("title","Display title"),copy("description","Introduction"),
       line("credit","Credit line"),

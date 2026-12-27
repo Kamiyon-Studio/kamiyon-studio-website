@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { useClient, type ObjectInputProps, PatchEvent, set, unset } from "sanity";
+import { useClient, type ObjectInputProps, PatchEvent, set, setIfMissing, unset } from "sanity";
 
 import { getMediaUploadUrl } from "../studio-url";
 
@@ -97,7 +97,8 @@ export function R2AssetInput(props: ObjectInputProps<R2AssetValue>) {
         const { key, url, mimeType, width, height } = json.data;
         onChange(
           PatchEvent.from([
-            set({ _type: "r2Asset", ...value }),
+            // Leave the current array key, alt text and caption intact during an upload.
+            setIfMissing({ _type: "r2Asset" }),
             set(key, ["key"]),
             set(url, ["url"]),
             set(mimeType, ["mimeType"]),

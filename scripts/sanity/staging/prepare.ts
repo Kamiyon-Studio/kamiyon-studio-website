@@ -14,6 +14,27 @@ const fixed = new Set(["homePage","siteSettings","contactPage","aboutPage"]);
 const services = new Set<string>(CANONICAL_SERVICES.map(service=>service.documentId));
 const ref = (id:string) => ({_type:"reference",_ref:id});
 
+function normalizeLegacyFields(doc: Document) {
+  if (doc._type === "post") {
+    // The new blog uses the article body and author. Keep retired fields in the source only.
+    for (const key of ["categories", "tags", "readingTimeMinutes"]) delete doc[key];
+  }
+  if (doc.seo && typeof doc.seo === "object") {
+    doc.seo = { _type: "seoMetadata", ...doc.seo };
+  }
+  if (doc._type !== "portfolio") return;
+  const gameplay = doc.gameplay as {controls?: unknown; dualStateTable?: {rows?: unknown}} | undefined;
+  function typeMembers(members: unknown, type: string) {
+    if (Array.isArray(members)) {
+      for (const member of members) member._type ??= type;
+    }
+  }
+  typeMembers(doc.credits, "portfolioCredit");
+  typeMembers(doc.recognition, "portfolioRecognition");
+  typeMembers(gameplay?.controls, "gameplayControl");
+  typeMembers(gameplay?.dualStateTable?.rows, "gameplayDualStateRow");
+}
+
 function prepare(source: Document[]) {
   const docs = source.filter(doc=>{
     if (fixed.has(doc._type)) return doc._id===doc._type;
@@ -83,6 +104,7 @@ function prepare(source: Document[]) {
   preparePeoplePages(docs);
   prepareServices(docs);
   for (const doc of docs) {
+    normalizeLegacyFields(doc);
     for (const key of ["_rev","_createdAt","_updatedAt","_system","shareOnSocial","socialCaption"]) delete doc[key];
   }
   const ids = new Set(docs.map(doc=>doc._id));

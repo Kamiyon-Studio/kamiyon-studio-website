@@ -15,6 +15,9 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 export default defineCliConfig({
   api: { projectId, dataset },
   studioHost,
+  deployment: {
+    appId: dataset === "production" ? "mcsutwxuosqmqhehsvntyx3i" : "n8xe9lvgsevsyotlps8ql2qd",
+  },
   // Studio Vite does not read tsconfig paths; schema imports use `@/lib/...`.
   vite: {
     resolve: {
