@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getCmsImageUrl } from "@/lib/cms/image";
 import type { CmsImage } from "@/lib/cms/types";
-import { SITE_NAME } from "./constants";
+import { DEFAULT_SOCIAL_IMAGE, SITE_NAME } from "./constants";
 
 type BuildPageMetadataOptions = {
   title: string;
@@ -23,7 +23,7 @@ export function buildPageMetadata({
   noIndex,
   type = "website",
 }: BuildPageMetadataOptions): Metadata {
-  const cmsOgImageUrl = getCmsImageUrl(ogImage) ?? "/social-image";
+  const cmsOgImageUrl = getCmsImageUrl(ogImage);
   const cleanTitle = title.trim() || SITE_NAME;
   const pageTitle = cleanTitle.toLowerCase().includes(SITE_NAME.toLowerCase())
     ? cleanTitle
@@ -40,13 +40,13 @@ export function buildPageMetadata({
       url: path,
       siteName: SITE_NAME,
       type,
-      images: [{ url: cmsOgImageUrl }],
+      images: [cmsOgImageUrl ? { url: cmsOgImageUrl } : DEFAULT_SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description,
-      images: [cmsOgImageUrl],
+      images: [cmsOgImageUrl ?? DEFAULT_SOCIAL_IMAGE],
     },
   };
 }

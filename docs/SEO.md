@@ -178,8 +178,12 @@ Schemas only use facts present in CMS/canon (`docs/`, `lib/seo/constants.ts`, co
 
 ### Images
 
-- Prefer CMS `seo.ogImage` for nested routes.
-- Home uses generated `opengraph-image.tsx` / `twitter-image.tsx`.
+- In Sanity, use **Home Page → SEO → Open Graph image** for a homepage-specific thumbnail.
+  The [shared metadata helper](../lib/seo/metadata.ts) uses `/social-image` when no usable image is supplied.
+- The [default PNG](../lib/seo/kamiyon-studio.png) is shared by the social, Open Graph and Twitter image routes.
+  To refresh it, run `node scripts/media/social-image.mjs` after a local Next.js build with Playwright Chromium installed.
+  The [generator](../scripts/media/social-image.mjs) reuses the rendered homepage SVGs, the local logo, Kami-chan and Pacifico.
+  Inspect the PNG at 1200 × 630 and 200 × 105 before rebuilding the site to include it.
 - Decorative UI images intentionally use empty `alt=""`; content images use CMS alt or title fallbacks.
 
 ---

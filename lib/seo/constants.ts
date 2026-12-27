@@ -6,6 +6,14 @@ export const DEFAULT_DESCRIPTION =
 
 export const SITE_MOTTO = "Create. Play. Inspire.";
 
+export const DEFAULT_SOCIAL_IMAGE = {
+  url: "/social-image",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Kamiyon Studio logo beside Kami-chan waving with a game controller in a pink blossom garden.",
+};
+
 /** Source: docs/company/overview.md */
 export const STUDIO_FOUNDED_YEAR = "2024";
 export const STUDIO_LOCATION = "Biñan City, Laguna, Philippines";

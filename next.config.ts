@@ -105,12 +105,6 @@ const nextConfig: NextConfig = {
       ".mjs": [".mts", ".mjs"],
     };
 
-    // next/og ships Geist as `*.ttf.bin`; default webpack has no loader for `.bin`.
-    webpackConfig.module.rules.push({
-      test: /\.ttf\.bin$/,
-      type: "asset/resource",
-    });
-
     return webpackConfig;
   },
   turbopack: {
