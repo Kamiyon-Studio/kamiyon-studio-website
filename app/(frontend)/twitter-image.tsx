@@ -1,8 +1,9 @@
-import { ogImageContentType, ogImageSize, renderDefaultOgImage } from "@/lib/seo/og-image";
+import { DEFAULT_SOCIAL_IMAGE } from "@/lib/seo/constants";
+import { renderDefaultOgImage } from "@/lib/seo/og-image";
 
-/** Node runtime — see opengraph-image.tsx (OpenNext + next/og compatibility). */
-export const size = ogImageSize;
-export const contentType = ogImageContentType;
+export const size = { width: DEFAULT_SOCIAL_IMAGE.width, height: DEFAULT_SOCIAL_IMAGE.height };
+export const contentType = DEFAULT_SOCIAL_IMAGE.type;
+export const alt = DEFAULT_SOCIAL_IMAGE.alt;
 
 export default function TwitterImage() {
   return renderDefaultOgImage();

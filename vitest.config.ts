@@ -45,9 +45,6 @@ export default defineConfig({
       exclude: [
         "lib/cms/types.ts",
         "lib/cms/fallbacks/**",
-        // Satori/next-og asset renderer: no branch logic, requires a real
-        // font-fetch/WASM runtime that isn't available under jsdom.
-        "lib/seo/og-image.tsx",
         "**/*.test.{ts,tsx}",
       ],
       thresholds: {

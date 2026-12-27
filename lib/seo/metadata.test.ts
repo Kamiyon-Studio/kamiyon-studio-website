@@ -1,5 +1,7 @@
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
+import { GET as getSocialImage } from "@/app/(frontend)/social-image/route";
 import { buildPageMetadata } from "./metadata";
 
 describe("buildPageMetadata", () => {
@@ -41,15 +43,25 @@ describe("buildPageMetadata", () => {
     });
   });
 
-  it("provides a stable generated sharing image when CMS has none", () => {
+  it("describes the same branded PNG served by /social-image when CMS has none", async () => {
     const metadata = buildPageMetadata({
       title: "Home",
       description: "Home page.",
       path: "/",
     });
 
-    expect(metadata.openGraph?.images).toEqual([{ url: "/social-image" }]);
-    expect(metadata.twitter?.images).toEqual(["/social-image"]);
+    const response = await getSocialImage();
+    expect(response.headers.get("content-type")).toBe("image/png");
+    const { format, width, height } = await sharp(await response.arrayBuffer()).metadata();
+    expect({ format, width, height }).toEqual({ format: "png", width: 1200, height: 630 });
+    expect(metadata.openGraph?.images).toEqual([{
+      url: "/social-image",
+      type: "image/png",
+      width,
+      height,
+      alt: expect.stringContaining("Kami-chan"),
+    }]);
+    expect(metadata.twitter?.images).toEqual(metadata.openGraph?.images);
   });
 
   it("sets robots noindex when noIndex is true (e.g. the 404 page)", () => {
