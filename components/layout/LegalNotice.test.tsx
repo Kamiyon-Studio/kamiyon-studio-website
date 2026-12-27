@@ -14,7 +14,8 @@ describe("legal notices", () => {
     vi.mocked(safeSanityFetch).mockResolvedValueOnce(null);
     render(<LegalNotice page={await getLegalPage("privacyPage")} privacy />);
     expect(screen.getByRole("heading", { level: 1, name: "Website privacy notice" })).toBeVisible();
-    expect(screen.getByText("21 December 2026")).toHaveAttribute("datetime", "2026-12-21");
+    expect(screen.getByText("28 December 2026")).toHaveAttribute("datetime", "2026-12-28");
+    expect(screen.getByRole("heading", { name: "Newsletter signup" })).toBeVisible();
     expect(screen.getByRole("article")).toHaveTextContent(`up to ${INQUIRY_RETENTION_MONTHS} months`);
     const email = screen.getByRole("link", { name: PUBLIC_EMAIL });
     expect(email).toHaveAttribute("href", `mailto:${PUBLIC_EMAIL}`);
@@ -24,6 +25,17 @@ describe("legal notices", () => {
     expect(commission).toHaveAttribute("rel", "noopener noreferrer");
   });
 
+  it("keeps the signup disclosure alongside published privacy content and honors newer edits", async () => {
+    vi.mocked(safeSanityFetch).mockResolvedValueOnce({
+      updated: "2027-01-10",
+      body: [{ _type: "block", children: [{ _type: "span", text: "Published notice." }] }],
+    });
+    render(<LegalNotice page={await getLegalPage("privacyPage")} privacy />);
+    expect(screen.getByText("Published notice.")).toBeVisible();
+    expect(screen.getByText("10 January 2027")).toBeVisible();
+    expect(screen.getByRole("article")).toHaveTextContent("We use Kit");
+  });
+
   it("keeps the internal privacy link in this tab on the terms page", async () => {
     vi.mocked(safeSanityFetch).mockResolvedValueOnce(null);
     render(<LegalNotice page={await getLegalPage("termsPage")} />);
@@ -31,6 +43,7 @@ describe("legal notices", () => {
     expect(privacy).toHaveAttribute("href", "/privacy");
     expect(privacy).not.toHaveAttribute("target");
     expect(screen.getByText("14 December 2026")).toHaveAttribute("datetime", "2026-12-14");
+    expect(screen.queryByRole("heading", { name: "Newsletter signup" })).not.toBeInTheDocument();
   });
 
   it("loads the exact singleton and renders its preview, body, heading and date", async () => {

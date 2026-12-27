@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 
 const staticRoutes = ["/", "/games", "/about", "/services", "/portfolio", "/blog", "/contact", "/privacy", "/terms"];
 

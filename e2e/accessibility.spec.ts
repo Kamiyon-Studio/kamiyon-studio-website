@@ -1,4 +1,43 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
+
+test("Kit loads once and waits for the menu before taking keyboard focus", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto("/");
+  const embed = page.locator('script[data-uid="e34fadb1bb"]');
+  await expect(embed).toHaveAttribute("src", "https://kamiyon-studio.kit.com/e34fadb1bb/index.js");
+  await page.getByRole("link", { name: "See all games" }).click();
+  await expect(page).toHaveURL(/\/games$/);
+  await expect(embed).toHaveCount(1);
+
+  // Reproduce the DOM Kit adds and its timer without a live subscriber list.
+  await page.evaluate(() => {
+    const overlay = document.createElement("div");
+    overlay.className = "formkit-overlay";
+    overlay.style.cssText = "position: fixed; inset: 0; display: none";
+    overlay.innerHTML = `<div class="formkit-modal">
+      <form data-uid="e34fadb1bb"><input type="email" aria-label="Email Address"></form>
+      <button data-formkit-close>Close</button>
+    </div>`;
+    overlay.querySelector("button")!.onclick = () => { overlay.style.display = "none"; };
+    document.body.appendChild(overlay);
+  });
+  const menu = page.getByRole("button", { name: "Open menu" });
+  await menu.click();
+  await expect(page.getByRole("dialog", { name: "Site navigation" })).toBeVisible();
+  await page.locator(".formkit-overlay").evaluate((el) => { el.style.display = "flex"; });
+  const email = page.getByRole("textbox", { name: "Email Address" });
+  await expect(page.locator(".formkit-overlay")).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Newsletter signup" })).toBeVisible();
+  await expect(email).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(page.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(email).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(email).toBeHidden();
+  await expect(menu).toBeFocused();
+});
 
 test("desktop shortcuts navigate after closing the burger panel", async ({ page }) => {
   await page.goto("/");

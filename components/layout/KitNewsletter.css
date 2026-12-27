@@ -1,0 +1,37 @@
+/* Kit's timer can expire while the site menu or a team profile has focus. */
+body:has(.sterling-gate[aria-modal="true"], dialog[open]) > .formkit-overlay {
+  display: none !important;
+}
+
+body:has(> .formkit-overlay[data-active="true"]) {
+  overflow: hidden;
+}
+
+.formkit-modal[aria-modal="true"] {
+  .formkit-close {
+    color: white;
+    background: #201013;
+    border-radius: 50%;
+    margin: 4px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .formkit-close:hover {
+    background: var(--color-sakura-ink);
+  }
+
+  .formkit-submit span {
+    color: #201013;
+  }
+
+  .formkit-image img {
+    cursor: default;
+  }
+
+  :focus-visible {
+    /* The embedded form resets outlines on its inputs and buttons. */
+    outline: 3px solid var(--color-sakura-ink) !important;
+    outline-offset: 2px;
+  }
+}
