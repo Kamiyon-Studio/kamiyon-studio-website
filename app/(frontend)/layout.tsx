@@ -2,6 +2,7 @@ import { serializeJsonLd } from "@/lib/seo/serialize-jsonld";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
+import { KitNewsletter } from "@/components/layout/KitNewsletter";
 import { PageShell } from "@/components/layout/PageShell";
 import { AnimationProviders } from "@/components/providers/AnimationProviders";
 import { getSiteSettingsContent } from "@/lib/cms/site-settings-content";
@@ -77,6 +78,7 @@ export default async function RootLayout({
           <PageShell>{children}</PageShell>
         </AnimationProviders>
         <CloudflareWebAnalytics />
+        <KitNewsletter />
       </body>
     </html>
   );
