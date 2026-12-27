@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import type { CaseStudy as CaseStudyType } from "@/lib/cms/types";
+import { mapPortfolio } from "@/lib/cms/mappers";
 import { CaseStudy } from "./CaseStudy";
 
 vi.mock("@/lib/cms/image", () => ({
@@ -31,6 +32,30 @@ const baseCaseStudy: CaseStudyType = {
 };
 
 describe("CaseStudy", () => {
+  it("uses edited project labels and links and restores defaults for blank or unsafe values", () => {
+    const item = mapPortfolio({
+      ...baseCaseStudy, isPlaceholder: false, slug: { current: "studio-project" },
+      technicalDevelopment: { engine: "Custom engine" },
+      detailLabels: {
+        challenge: "The brief", solution: "  ", technical: "Development", engine: "Technology",
+        industry: "Audience", industryHref: "javascript:alert(1)",
+        serviceName: "Our work", serviceHref: "/services",
+        contactClient: "Request an estimate", contactHref: "/contact#brief",
+        back: "More work", backHref: "https://example.com/work",
+      },
+    })!;
+    render(<CaseStudy caseStudy={item} />);
+    expect(screen.getByRole("heading", { name: "The brief" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Solution" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Development" })).toBeVisible();
+    expect(screen.getByText("Technology")).toBeVisible();
+    expect(screen.getByText("Audience")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Education" })).toHaveAttribute("href", "/portfolio");
+    expect(screen.getByRole("link", { name: "Our work" })).toHaveAttribute("href", "/services");
+    expect(screen.getByRole("link", { name: "Request an estimate" })).toHaveAttribute("href", "/contact#brief");
+    expect(screen.getByRole("link", { name: "More work" })).toHaveAttribute("href", "https://example.com/work");
+  });
+
   it("offers the first store as a single action before the case study", () => {
     render(<CaseStudy caseStudy={{ ...baseCaseStudy, externalLinks: [
       { label: "Play on itch.io", url: "https://kamiyon-studio.itch.io/eclipse", kind: "store" },

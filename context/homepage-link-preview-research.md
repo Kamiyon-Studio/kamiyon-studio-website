@@ -23,7 +23,7 @@ The matching image strongly suggests the dialog used the site's preview, though 
 The [new PNG](../lib/seo/kamiyon-studio.png) uses the [production logo](https://kamiyonstudio.com/logo.svg) and [Kami-chan](https://kamiyonstudio.com/assets/characters/kami-chan.webp).
 The [generator](../scripts/media/social-image.mjs) combines them with the [homepage garden illustrations](../components/sections/HeroBrand.tsx).
 The [updated image helper](../lib/seo/og-image.ts) serves this PNG through the [static route](../app/(frontend)/social-image/route.ts).
-The [metadata helper](../lib/seo/metadata.ts) keeps a usable custom image in preference to the default PNG.
+The local [site settings helper](../lib/site-settings/metadata.ts) checks the page image, then the [site's default sharing image](../sanity/schemaTypes/documents/siteSettings.ts), before the [metadata helper](../lib/seo/metadata.ts) falls back to the PNG.
 
 The artwork was checked at full size and at the screenshot's 200 × 105 preview size.
 [LinkedIn's sharing guidelines](https://www.linkedin.com/help/linkedin/answer/a521928) specify at least 1200 × 627 pixels, a recommended 1.91:1 ratio and a 5 MB limit.

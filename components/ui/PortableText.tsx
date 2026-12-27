@@ -85,7 +85,7 @@ function renderList(
   ];
 }
 
-export function PortableText({ blocks }: { blocks: BlogBodyBlock[] }) {
+export function PortableText({ blocks, variant }: { blocks: BlogBodyBlock[]; variant?: "notice" }) {
   const nodes: ReactNode[] = [];
   for (let index = 0; index < blocks.length; index++) {
     const block = blocks[index];
@@ -134,9 +134,11 @@ export function PortableText({ blocks }: { blocks: BlogBodyBlock[] }) {
         <Tag
           key={block._key ?? index}
           className={
-            Tag.startsWith("h")
-              ? "font-display font-semibold text-[var(--text-primary)]"
-              : undefined
+            Tag === "h2" && variant === "notice"
+              ? "font-display text-2xl font-semibold"
+              : Tag.startsWith("h")
+                ? "font-display font-semibold text-[var(--text-primary)]"
+                : undefined
           }
         >
           {spans(block)}
@@ -144,6 +146,7 @@ export function PortableText({ blocks }: { blocks: BlogBodyBlock[] }) {
       );
     }
   }
+  if (variant === "notice") return <>{nodes}</>;
   return (
     <div className="space-y-4 text-base text-[var(--text-secondary)]">
       {nodes}

@@ -11,7 +11,7 @@ import {
 import { getServiceBySlug, getServices } from "@/lib/cms/queries";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { getContentJsonLd } from "@/lib/seo/content-jsonld";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSitePageMetadata as buildPageMetadata } from "@/lib/site-settings/metadata";
 import { getServicePresentation } from "../service-content";
 
 type ServiceDetailPageProps = {

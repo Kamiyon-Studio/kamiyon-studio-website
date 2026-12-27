@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 import { Flowers } from "@/components/sections/Blossoms";
 import { SameRouteLink } from "@/components/ui/SameRouteLink";
+import { HEADER_CTA, HEADER_LINKS, type NavItem } from "@/lib/config/navigation";
 
 import "./sterling-gate-kinetic-navigation.css";
 
@@ -16,6 +17,8 @@ type SterlingGateNavItem = {
 };
 
 export type SterlingGateKineticNavigationProps = {
+  headerLinks?: readonly NavItem[];
+  headerCta?: NavItem;
   navItems: readonly SterlingGateNavItem[];
   contactCta?: SterlingGateNavItem;
   siteName: string;
@@ -23,6 +26,8 @@ export type SterlingGateKineticNavigationProps = {
 };
 
 export function SterlingGateKineticNavigation({
+  headerLinks = HEADER_LINKS,
+  headerCta = HEADER_CTA,
   navItems,
   contactCta,
   siteName,
@@ -133,21 +138,20 @@ export function SterlingGateKineticNavigation({
             aria-label={`${siteName} — Home`}
             onNavigate={closeMenu}
           >
-            <Image src={logoSrc} alt="" width={44} height={44} unoptimized />
+            <Image src={logoSrc} alt="" width={44} height={44} unoptimized className="object-contain" />
             <span>{siteName}</span>
           </SameRouteLink>
           {!isMenuOpen && (
             <div className="studio-links">
-              <SameRouteLink href="/games">Explore games</SameRouteLink>
-              <SameRouteLink href="/services">Services</SameRouteLink>
-              <SameRouteLink href="/portfolio">Work</SameRouteLink>
-              <SameRouteLink href="/about">About</SameRouteLink>
+              {headerLinks.map(({ label, href }) => (
+                <SameRouteLink key={href} href={href}>{label}</SameRouteLink>
+              ))}
             </div>
           )}
           <div className="nav-row__right">
             {!isMenuOpen && (
-              <SameRouteLink href="/contact" className="studio-contact-link">
-                Start a project <ArrowUpRight size={18} aria-hidden />
+              <SameRouteLink href={headerCta.href} className="studio-contact-link">
+                {headerCta.label} <ArrowUpRight size={18} aria-hidden />
               </SameRouteLink>
             )}
             <button

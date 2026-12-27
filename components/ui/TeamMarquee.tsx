@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { aboutDefaults } from "@/lib/cms/people-pages";
 
 import "./TeamMarquee.css";
 
@@ -14,13 +15,18 @@ export type TeamProfile = {
   title: string;
   description?: string;
   imageSrc: string;
+  imageAlt?: string;
   href?: string;
   meta?: string;
 };
 
 const HOLD_MS = 2_000;
 
-export function TeamMarquee({ items, children }: { items: TeamProfile[]; children?: ReactNode }) {
+export function TeamMarquee({ items, children, profileLabel = aboutDefaults.profileLabel }: {
+  items: TeamProfile[];
+  children?: ReactNode;
+  profileLabel?: string;
+}) {
   const [profile, setProfile] = useState<TeamProfile | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [viewport, carousel] = useEmblaCarousel({
@@ -177,14 +183,14 @@ export function TeamMarquee({ items, children }: { items: TeamProfile[]; childre
           </button>
           {profile && (
             <>
-              <Image src={profile.imageSrc} width={337} height={508} alt="" unoptimized />
+              <Image src={profile.imageSrc} width={337} height={508} alt={profile.imageAlt ?? ""} unoptimized />
               <div>
                 <p className="team-role">{profile.meta}</p>
                 <h3 id="team-name">{profile.title}</h3>
                 {profile.description && <p>{profile.description}</p>}
                 {profile.href && (
                   <a href={profile.href} target="_blank" rel="noopener noreferrer" className="studio-button studio-button--primary">
-                    View profile <ArrowUpRight aria-hidden />
+                    {profileLabel} <ArrowUpRight aria-hidden />
                   </a>
                 )}
               </div>

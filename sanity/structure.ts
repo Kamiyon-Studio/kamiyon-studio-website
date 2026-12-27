@@ -9,6 +9,12 @@ import {
 const SINGLETON_TITLES: Record<(typeof SANITY_SINGLETON_TYPES)[number], string> = {
   siteSettings: "Site Settings",
   homePage: "Home Page",
+  gamesPage: "Games Page",
+  portfolioPage: "Portfolio Page",
+  servicesPage: "Services Page",
+  blogPage: "Blog Page",
+  privacyPage: "Privacy Notice",
+  termsPage: "Website Terms",
   aboutPage: "About Page",
   contactPage: "Contact Page",
 };
@@ -40,14 +46,12 @@ export const structure: StructureResolver = (S) =>
           .title(SINGLETON_TITLES[type])
           .id(type)
           .child(
-            // homePage field order comes from schema: title → Partners →
-            // Portfolio → Awards → Testimonials → Services → Contact CTA → SEO
             S.document().schemaType(type).documentId(type),
           ),
       ),
       S.divider(),
       S.listItem()
-        .title("Services")
+          .title("Service details")
         .id("services")
         .child(
           S.list()
@@ -66,7 +70,9 @@ export const structure: StructureResolver = (S) =>
               ),
             ),
         ),
-      ...COLLECTION_TYPES.map((type) => S.documentTypeListItem(type)),
+      ...COLLECTION_TYPES.map((type) => type === "portfolio"
+        ? S.documentTypeListItem(type).title("Project details")
+        : S.documentTypeListItem(type)),
       S.listItem()
         .title("Archive")
         .id("archive")

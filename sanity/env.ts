@@ -8,10 +8,10 @@
  */
 
 /** Public project id — safe to ship in Studio/client bundles. */
-const DEFAULT_PROJECT_ID = "c6ej1xoj";
+const DEFAULT_PROJECT_ID = "6kfi9wl4";
 
-/** Default dataset for this site (staging + Studio). */
-const DEFAULT_DATASET = "kamiyon";
+/** Local development defaults to staging. */
+const DEFAULT_DATASET = "staging";
 
 // Keep each process.env.* as a static identifier so Vite/Sanity can inline it.
 const studioProjectId = process.env.SANITY_STUDIO_PROJECT_ID;

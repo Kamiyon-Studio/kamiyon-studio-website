@@ -4,11 +4,15 @@ import { Container } from "@/components/ui/Container";
 import { TeamMarquee, type TeamProfile } from "@/components/ui/TeamMarquee";
 import { WordPullUp } from "@/components/ui/WordPullUp";
 import { getCmsImageUrl } from "@/lib/cms/image";
+import { editorLink } from "@/lib/cms/editor-link";
+import { aboutDefaults, originalTeamCard } from "@/lib/cms/people-pages";
 import type { TeamMember } from "@/lib/cms/types";
 import { Blossoms, Flowers } from "./Blossoms";
 
 type TeamGridProps = {
   teamMembers: TeamMember[];
+  heading?: string;
+  profileLabel?: string;
 };
 
 /**
@@ -24,18 +28,6 @@ const TEAM_PLACEHOLDER_IMAGES = [
   "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1000&auto=format&fit=crop",
 ] as const;
 
-const portraits: Record<string, string> = {
-  "b87273e4-9c93-481b-b053-43f043b4fb57": "sherwin",
-  "c4d1f20f-400e-4491-a1f6-f47f42644bf2": "christian",
-  "0bb2c854-592f-45ed-98c9-973d406252ec": "luis",
-  "27eb3ae1-b771-4331-bd0d-cb87311884c1": "prince",
-  "ebcc4b8e-892c-48a1-9d42-2cd2c8711ecc": "ken",
-  "423de59b-1552-404b-b83f-1000ada30d1a": "lucky",
-  "a7d86b9d-51b9-47e0-ba8a-fcadcbe43b0b": "danielle",
-  "d1f63d33-155f-4dcf-a56e-917947f72b51": "paul",
-  "a8e1b907-431d-4c3a-9af3-3676177ad7b9": "kien",
-};
-
 function isUsefulBio(bio: string | undefined): boolean {
   const trimmed = bio?.trim() ?? "";
   if (!trimmed || trimmed === ".") return false;
@@ -46,25 +38,25 @@ export function mapTeamProfiles(
   members: TeamMember[],
 ): TeamProfile[] {
   return members.map((member, index) => {
-    const portrait = member._id && portraits[member._id];
-    const photoUrl = portrait ? `/assets/team/${portrait}.webp` : getCmsImageUrl(member.photo);
+    const original = member.usePhoto === undefined && !member.inkPortrait
+      ? originalTeamCard(member._id, member.role) : undefined;
+    const ink = member.usePhoto ? null : getCmsImageUrl(member.inkPortrait);
+    const photoUrl = ink ?? original?.url ?? getCmsImageUrl(member.photo);
+    const href = member.socialLinks
+      .filter((link) => !link.isPlaceholder)
+      .map((link) => editorLink(link.url))
+      .find(Boolean);
     const placeholder =
       TEAM_PLACEHOLDER_IMAGES[index % TEAM_PLACEHOLDER_IMAGES.length]!;
 
     return {
       id: member._id ?? `${member.name}-${member.order}`,
       title: member.name,
-      meta: ({
-        "Luis Cabrido III": "Production and 3D art",
-        "Ken Cabingas": "Marketing",
-        "Lucky Guevarra": "Community growth",
-        "Paul Yushua Dapilaga": "Programming",
-      } as Record<string, string>)[member.name] ?? member.role,
+      meta: original?.role ?? member.role,
       imageSrc: photoUrl ?? placeholder,
+      imageAlt: (ink ? member.inkPortrait : member.photo)?.alt ?? "",
       ...(isUsefulBio(member.bio) ? { description: member.bio.trim() } : {}),
-      ...(member.socialLinks[0]?.url
-        ? { href: member.socialLinks[0].url }
-        : {}),
+      ...(href ? { href } : {}),
     };
   });
 }
@@ -130,7 +122,7 @@ function ShrineRoof() {
   );
 }
 
-export function TeamGrid({ teamMembers }: TeamGridProps) {
+export function TeamGrid({ teamMembers, heading = aboutDefaults.teamHeading, profileLabel }: TeamGridProps) {
   const items = mapTeamProfiles(teamMembers);
 
   if (!items.length) return null;
@@ -145,12 +137,12 @@ export function TeamGrid({ teamMembers }: TeamGridProps) {
         <WordPullUp
           as="h2"
           id="team-heading"
-          words="Meet the team"
-          className="whitespace-nowrap"
+          words={heading}
+          className={heading.length <= 13 ? "whitespace-nowrap" : "wrap-anywhere"}
         />
       </Container>
 
-      <TeamMarquee items={items}>
+      <TeamMarquee items={items} profileLabel={profileLabel}>
         <ShrineRoof />
       </TeamMarquee>
     </section>

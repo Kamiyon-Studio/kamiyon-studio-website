@@ -1,13 +1,6 @@
 import { defineField, defineType } from "sanity";
 
 /** Recognition tiers shown as the laurel eyebrow on the home badges. */
-const AWARD_LABELS = [
-  "Winner",
-  "Finalist",
-  "Nominee",
-  "Official Selection",
-  "Honorable Mention",
-] as const;
 
 export const award = defineType({
   name: "award",
@@ -29,7 +22,6 @@ export const award = defineType({
       title: "Recognition tier",
       type: "string",
       description: "Small caps eyebrow above the award title.",
-      options: { list: AWARD_LABELS.map((value) => ({ title: value, value })) },
       initialValue: "Winner",
     }),
     defineField({
@@ -43,8 +35,8 @@ export const award = defineType({
       name: "year",
       title: "Year",
       type: "string",
-      description: "Four-digit year the award was received.",
-      validation: (r) => r.regex(/^\d{4}$/, { name: "four-digit year" }),
+      description: "Year or season, for example 2026 or 2025/26.",
+      validation: (r) => r.regex(/^\d{4}(?:\/\d{2,4})?$/, { name: "year or season" }),
     }),
     defineField({
       name: "order",

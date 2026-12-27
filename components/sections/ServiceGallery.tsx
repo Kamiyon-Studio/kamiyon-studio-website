@@ -3,11 +3,12 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { serviceGameSamples } from "./service-game-samples";
+import { getCmsImageUrl } from "@/lib/cms/image";
+import type { ServiceSample } from "@/lib/cms/types";
 
 type Selection = { index: number; trigger: "hover" | "focus" | "click" };
 
-export function ServiceGallery() {
+export function ServiceGallery({ samples }: { samples: ServiceSample[] }) {
   const gallery = useRef<HTMLDivElement>(null);
   const details = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -46,11 +47,12 @@ export function ServiceGallery() {
         if (active?.trigger === "hover") setActive(null);
       }}
     >
-      {serviceGameSamples.map((game, index) => {
+      {samples.map((game, index) => {
+        const image = getCmsImageUrl(game.image);
         const selected = active?.index === index;
         const detailsId = `${id}-game-${index}`;
         return (
-          <div key={game.title} className="service-game">
+          <div key={game._key ?? index} className="service-game">
             <button
               type="button"
               aria-label={game.title}
@@ -67,13 +69,15 @@ export function ServiceGallery() {
               }}
             >
               <span>{game.title}</span>
-              <Image
-                src={game.image}
-                alt=""
-                fill
-                unoptimized
-                onError={(event) => { event.currentTarget.hidden = true; }}
-              />
+              {image && (
+                <Image
+                  src={image}
+                  alt={game.image?.alt ?? ""}
+                  fill
+                  unoptimized
+                  onError={(event) => { event.currentTarget.hidden = true; }}
+                />
+              )}
             </button>
             <div
               ref={selected ? details : undefined}

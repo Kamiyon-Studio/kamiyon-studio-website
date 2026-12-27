@@ -18,6 +18,19 @@ const baseService: Service = {
 };
 
 describe("ServiceCard", () => {
+  it("uses the edited card destination, sticker and first three capabilities", () => {
+    const { container } = render(<ServiceCard service={{
+      ...baseService,
+      cardAction: { label: "See examples", href: "/portfolio" },
+      capabilities: ["One", "Two", "Three", "Four"],
+      sticker: { url: "/logo.svg" },
+    }} />);
+    expect(screen.getByRole("link", { name: /See examples/ })).toHaveAttribute("href", "/portfolio");
+    expect(container.querySelector("img")).not.toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.queryByText("Four")).toBeNull();
+  });
+
   it("links to the service detail route", () => {
     render(<ServiceCard service={baseService} />);
 

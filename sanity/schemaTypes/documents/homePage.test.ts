@@ -5,6 +5,7 @@
 import { describe, expect, it } from "vitest";
 
 import { homePage } from "./homePage";
+import { pageCards, validateCardProjects } from "./websitePages";
 
 function fieldNames(type: typeof homePage): string[] {
   return (type.fields ?? []).map((field) => field.name);
@@ -15,10 +16,29 @@ function fieldByName(type: typeof homePage, name: string) {
 }
 
 describe("homePage schema (RFC §1.1 named fields)", () => {
+  it("offers games on Home and Games, and all project types on Portfolio", () => {
+    const reference = (portfolio: boolean) => {
+      const [card] = pageCards(portfolio).of as { fields: { name: string; options?: { filter: string } }[] }[];
+      return card.fields.find(field => field.name === "project")?.options?.filter;
+    };
+    expect(reference(false)).toContain("serviceType == 'game-development'");
+    expect(reference(true)).not.toContain("serviceType");
+    for (const portfolio of [false, true]) expect(reference(portfolio)).toContain("isPlaceholder");
+  });
+
+  it("rejects repeat project references only within a single page", () => {
+    const item = { project: { _ref: "game-one" } };
+    expect(validateCardProjects([item, { ...item, title: "Another title" }])).toMatch(/only once/);
+    expect(validateCardProjects([item, { title: "Chainy" }, { title: "Another game" }])).toBe(true);
+    expect(validateCardProjects([])).toBe(true);
+  });
+
   it("exposes named fields in Studio order (no blocks array)", () => {
     expect(fieldNames(homePage)).toEqual([
       "title",
+      "presentation",
       "partners",
+      "cards",
       "portfolioItems",
       "awards",
       "testimonials",

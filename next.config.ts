@@ -11,7 +11,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const hostedStudioUrl = (
   process.env.NEXT_PUBLIC_SANITY_STUDIO_URL?.trim() ||
-  "https://kamiyon.sanity.studio"
+  "https://kamiyon-web-staging.sanity.studio"
 ).replace(/\/$/, "");
 
 const nextConfig: NextConfig = {

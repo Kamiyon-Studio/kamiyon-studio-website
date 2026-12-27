@@ -60,7 +60,7 @@ describe("ProjectCard", () => {
     expect(screen.getByRole("img")).toHaveAttribute("alt", baseCaseStudy.title);
   });
 
-  it("uses the Eclipse concept art for its missing cover", async () => {
+  it("uses the published Eclipse title screen for its missing cover", async () => {
     const { getCmsImageUrl } = await import("@/lib/cms/image");
     vi.mocked(getCmsImageUrl).mockReturnValue(null);
     render(
@@ -69,7 +69,7 @@ describe("ProjectCard", () => {
       />
     );
 
-    expect(screen.getByRole("img", { name: "Eclipse concept illustration" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Eclipse title screen" })).toBeInTheDocument();
   });
 
   it("shows a Placeholder badge when isPlaceholder is true", async () => {

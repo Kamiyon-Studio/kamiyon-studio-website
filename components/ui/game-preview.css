@@ -1,0 +1,35 @@
+.game-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Keep the cover underneath while the two gameplay frames fade over it. */
+.game-preview > img + img { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-preview > img + img {
+    animation: preview-middle 15s ease-in-out infinite;
+  }
+  .game-preview > img:nth-child(2):last-child { animation: preview-pair 10s ease-in-out infinite; }
+  .game-preview > img:nth-child(3) { animation-name: preview-last; }
+  a:is(:hover, :focus-visible) .game-preview > img { animation-play-state: paused; }
+}
+
+@keyframes preview-middle {
+  0%, 31.33%, 75%, 100% { opacity: 0; }
+  35.33%, 69% { opacity: 1; }
+}
+
+@keyframes preview-last {
+  0%, 64.67%, 100% { opacity: 0; }
+  68.67%, 96% { opacity: 1; }
+}
+
+@keyframes preview-pair {
+  0%, 47%, 100% { opacity: 0; }
+  53%, 94% { opacity: 1; }
+}

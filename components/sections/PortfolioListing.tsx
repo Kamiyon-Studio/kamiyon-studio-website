@@ -1,5 +1,11 @@
 "use client";
 
+import {resolveCards, type PageCard} from "@/lib/cms/page-cards";
+import {listingDefaults} from "@/lib/cms/page-copy";
+import {externalTarget} from "@/lib/cms/editor-link";
+import type { CmsImage } from "@/lib/cms/types";
+import {OpeningImage} from "./OpeningImage";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Gamepad2 } from "lucide-react";
@@ -16,10 +22,13 @@ import { EmptyState } from "./EmptyState";
 import { PageOpeningHero } from "./PageOpeningHero";
 
 type PortfolioListingProps = {
+  page?: typeof listingDefaults.portfolioPage & {illustration?:CmsImage; cards?: PageCard[];};
   caseStudies: CaseStudy[];
 };
 
-export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
+export function PortfolioListing({ page = listingDefaults.portfolioPage, caseStudies: allProjects }: PortfolioListingProps) {
+  const cards = useMemo(() => page.cards ? resolveCards(page.cards, allProjects) : undefined, [page.cards, allProjects]);
+  const caseStudies = useMemo(() => cards?.flatMap(({project}) => project ? [project] : []) ?? allProjects, [cards, allProjects]);
   const availableServices = useMemo(
     () => getAvailableServices(caseStudies),
     [caseStudies]
@@ -35,13 +44,13 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
     <>
       <PageOpeningHero
         id="portfolio-hero"
-        title={<>Our <span className="hand">portfolio.</span></>}
+        title={<>{page.title} <span className="hand">{page.accent}</span></>}
         ariaLabel="Portfolio"
-        illustration="album"
-        description="Explore original games and client projects, from educational word puzzles to branded arcade games."
+        illustration={page.illustration ? <OpeningImage image={page.illustration}/> : "album"}
+        description={page.description}
       >
-        <Link href="/games" className="studio-link mt-4">
-          <Gamepad2 aria-hidden size={19} /> Find a game to play
+        <Link href={page.action.href} {...externalTarget(page.action.href)} className="studio-link mt-4">
+          <Gamepad2 aria-hidden size={19} /> {page.action.label}
         </Link>
       </PageOpeningHero>
       <section className="studio-shelf pb-16 md:pb-24" aria-label="Case studies">
@@ -57,18 +66,18 @@ export function PortfolioListing({ caseStudies }: PortfolioListingProps) {
           {filteredCaseStudies.length > 0 ? (
             <div className="grid gap-x-9 gap-y-12 sm:grid-cols-2">
               {filteredCaseStudies.map((caseStudy) => (
-                <ProjectCard key={caseStudy.slug.current} caseStudy={caseStudy} />
+                <ProjectCard key={caseStudy.slug.current} caseStudy={caseStudy} card={cards?.find(item=>item.project === caseStudy)?.card} viewLabel={page.viewProject} />
               ))}
             </div>
           ) : (
             <EmptyState
               message={
                 caseStudies.length > 0
-                  ? "No projects match this filter yet."
-                  : "Projects coming soon."
+                  ? page.noMatches
+                  : page.empty
               }
-              backHref="/"
-              backLabel="Back to home"
+              backHref={page.back.href}
+              backLabel={page.back.label}
             />
           )}
         </Container>

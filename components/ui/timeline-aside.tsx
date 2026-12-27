@@ -6,11 +6,13 @@ import type { JSX } from "react";
 import type { RosterMember, YearRailItem } from "@/lib/timeline";
 import { getInitials } from "@/lib/team/initials";
 import { cn } from "@/lib/utils";
+import { timelineDefaults } from "@/lib/cms/people-pages";
 
 export type TimelineAsideProps = {
   rail: YearRailItem[];
   activeYear: string | null;
   roster: RosterMember[];
+  labels?: typeof timelineDefaults;
   onYearSelect: (item: YearRailItem) => void;
   className?: string;
 };
@@ -19,6 +21,7 @@ export function TimelineAside({
   rail,
   activeYear,
   roster,
+  labels = timelineDefaults,
   onYearSelect,
   className,
 }: TimelineAsideProps): JSX.Element {
@@ -47,12 +50,12 @@ export function TimelineAside({
 
         <div data-testid="timeline-roster" className="border-t-2 border-dashed border-[#ec91aa] pt-5">
           <p className="hand text-2xl">
-            Roster
+            {labels.rosterHeading}
           </p>
 
           {roster.length === 0 ? (
             <p className="mt-3 text-sm text-[var(--text-muted)]">
-              The team grows as the story unfolds.
+              {labels.rosterEmpty}
             </p>
           ) : (
             <ul className="mt-4 grid list-none grid-cols-3 gap-2 p-0">

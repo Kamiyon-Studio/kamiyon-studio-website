@@ -1,12 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import type { Service } from "@/lib/cms/types";
+import { servicesPageDefaults } from "@/lib/cms/service-defaults";
 
 type ServicesListingProps = {
   services: Service[];
+  emptyMessage?: string;
 };
 
-export function ServicesListing({ services }: ServicesListingProps) {
+export function ServicesListing({ services, emptyMessage = servicesPageDefaults.emptyMessage }: ServicesListingProps) {
   const ordered = [...services].sort((a, b) => a.order - b.order);
 
   return (
@@ -19,7 +21,7 @@ export function ServicesListing({ services }: ServicesListingProps) {
           <ServiceCard key={service.slug.current} service={service} />
         )) : (
           <p className="py-10 text-[var(--text-secondary)]">
-            The service list is unavailable right now. Send us a brief and we’ll help you find the right fit.
+            {emptyMessage}
           </p>
         )}
       </Container>
