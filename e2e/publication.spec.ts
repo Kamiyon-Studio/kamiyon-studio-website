@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import { INTERIM_CONTACT_FORM_URL } from "../lib/contact/channels";
 
 test("every published story is readable and links back to news and work", async ({ page }) => {

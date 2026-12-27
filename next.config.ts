@@ -34,7 +34,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy-Report-Only",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https://media.kamiyonstudio.com https://media-staging.kamiyonstudio.com; font-src 'self'; connect-src 'self' https://*.sanity.io https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+              "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://kamiyon-studio.kit.com https://f.convertkit.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https://media.kamiyonstudio.com https://media-staging.kamiyonstudio.com; font-src 'self'; connect-src 'self' https://*.sanity.io https://cloudflareinsights.com https://app.convertkit.com https://app.kit.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
           },
           ...(process.env.APP_ENV === "production"
             ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]
