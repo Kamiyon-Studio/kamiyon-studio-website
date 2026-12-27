@@ -35,6 +35,9 @@ export async function PageShell({ children }: PageShellProps) {
         Skip to content
       </a>
       <SiteHeader
+        logoSrc={shellProps.headerLogo}
+        headerLinks={shellProps.headerLinks}
+        headerCta={shellProps.headerCta}
         navItems={navItems}
         contactCta={shellProps.contactCta}
         siteName={shellProps.siteName}
@@ -49,11 +52,13 @@ export async function PageShell({ children }: PageShellProps) {
         {children}
       </main>
       <CinematicFooter
-        navItems={shellProps.navItems}
+        logoSrc={shellProps.footerLogo}
+        navItems={shellProps.footerLinks}
+        legalLinks={shellProps.footerLegalLinks}
         socialLinks={shellProps.socialLinks}
         siteName={shellProps.siteName}
         footerMotto={shellProps.footerMotto}
-        contactCta={shellProps.contactCta}
+        contactCta={shellProps.footerCta}
         footerCtaHeading={shellProps.footerCtaHeading}
         footerSecondaryCtaLabel={shellProps.footerSecondaryCtaLabel}
         footerSecondaryCtaHref={shellProps.footerSecondaryCtaHref}

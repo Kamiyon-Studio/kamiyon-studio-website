@@ -1,4 +1,6 @@
 import type { Cta, SiteSettings, SocialLink } from "@/lib/cms/types";
+import { editorLink } from "@/lib/cms/editor-link";
+import { getCmsImageUrl } from "@/lib/cms/image";
 import {
   DEFAULT_FOOTER_COPYRIGHT_SUFFIX,
   DEFAULT_FOOTER_CTA_HEADING,
@@ -7,11 +9,13 @@ import {
   DEFAULT_FOOTER_MARQUEE_KEYWORDS,
   DEFAULT_FOOTER_SECONDARY_CTA_HREF,
   DEFAULT_FOOTER_SECONDARY_CTA_LABEL,
-  type FooterSettingsFields,
 } from "@/lib/cms/fallbacks/site-settings";
 import { INTERIM_CONTACT_FORM_URL, PUBLIC_EMAIL } from "@/lib/contact/channels";
 import {
   CONTACT_CTA,
+  FOOTER_LEGAL_LINKS,
+  HEADER_CTA,
+  HEADER_LINKS,
   PRIMARY_NAV_ITEMS,
   type NavItem,
   type NavSocialLink,
@@ -28,8 +32,15 @@ function isContactCtaHref(href: string): boolean {
 }
 
 export type ShellNavProps = {
+  headerLogo: string;
+  footerLogo: string;
+  headerLinks: readonly NavItem[];
+  headerCta: NavItem;
   navItems: readonly NavItem[];
   contactCta: NavItem;
+  footerLinks: readonly NavItem[];
+  footerCta: NavItem;
+  footerLegalLinks: readonly NavItem[];
   siteName: string;
   footerMotto: string;
   socialLinks: readonly NavSocialLink[];
@@ -56,34 +67,44 @@ const PLATFORM_LABELS: Record<SocialLink["platform"], string> = {
 
 export function getContactCtaFromSettings(globalCtas: Cta[]): NavItem {
   const contactCta = globalCtas.find((cta) => isContactCtaHref(cta.href));
-
-  if (contactCta) {
-    return {
-      label: contactCta.label,
-      href: contactCta.href,
-    };
-  }
-
-  return CONTACT_CTA;
+  return siteLink(contactCta) ?? CONTACT_CTA;
 }
 
-export function mapSocialLinksForShell(socialLinks: SocialLink[]): NavSocialLink[] {
-  return socialLinks.map((link) => ({
-    label: PLATFORM_LABELS[link.platform] ?? link.label,
-    href: link.platform === "email" && link.url === "mailto:kamiyonstudio@gmail.com"
-      ? `mailto:${PUBLIC_EMAIL}` : link.url,
-    comingSoon: Boolean(link.isPlaceholder),
-    platform: link.platform,
-  }));
+function siteLink(link?: Cta): NavItem | undefined {
+  const label = link?.label.trim();
+  const href = editorLink(link?.href);
+  if (label && href) return { label, href };
+}
+
+function siteLinks(links: Cta[] | undefined, fallback: readonly NavItem[]): readonly NavItem[] {
+  const items = (links ?? []).map(siteLink).filter((item) => item !== undefined);
+  return items.length ? items : fallback;
+}
+
+export function mapSocialLinksForShell(socialLinks: SocialLink[], publicEmail?: string): NavSocialLink[] {
+  return socialLinks.flatMap((link) => {
+    if (!Object.hasOwn(PLATFORM_LABELS, link.platform)) return [];
+    let url = link.url.trim();
+    if (link.platform === "email") {
+      url = url.replace(/^mailto:/i, "");
+      if (url === "kamiyonstudio@gmail.com" || url === PUBLIC_EMAIL) {
+        url = publicEmail?.trim() || PUBLIC_EMAIL;
+      }
+      url = `mailto:${url}`;
+    }
+    const href = editorLink(url);
+    if (!href && !link.isPlaceholder) return [];
+    return [{
+      label: link.label.trim() || PLATFORM_LABELS[link.platform],
+      href,
+      comingSoon: Boolean(link.isPlaceholder),
+      platform: link.platform,
+    }];
+  });
 }
 
 export function getFooterMotto(settings: SiteSettings): string {
   return settings.footerText?.trim() || settings.tagline?.trim() || SITE_MOTTO;
-}
-
-function readFooterSettings(settings: SiteSettings): FooterSettingsFields {
-  // Cast until Hub Layer 2 adds footer* to SiteSettings + groq/mappers.
-  return settings as SiteSettings & FooterSettingsFields;
 }
 
 function resolveString(
@@ -107,37 +128,46 @@ function resolveMarqueeKeywords(
 }
 
 export function buildShellNavProps(settings: SiteSettings): ShellNavProps {
-  const footer = readFooterSettings(settings);
+  const legacyContact = getContactCtaFromSettings(settings.globalCtas);
+  const headerLogo = editorLink(getCmsImageUrl(settings.headerLogo), "/logo.svg");
+  const navItems = siteLinks(settings.menuLinks, PRIMARY_NAV_ITEMS);
 
   return {
-    navItems: PRIMARY_NAV_ITEMS,
-    contactCta: getContactCtaFromSettings(settings.globalCtas),
+    headerLogo,
+    footerLogo: editorLink(getCmsImageUrl(settings.footerLogo), headerLogo),
+    headerLinks: siteLinks(settings.headerLinks, HEADER_LINKS),
+    headerCta: siteLink(settings.headerCta) ?? HEADER_CTA,
+    navItems,
+    contactCta: siteLink(settings.menuCta) ?? legacyContact,
+    footerLinks: siteLinks(settings.footerLinks, navItems),
+    footerCta: siteLink(settings.footerCta) ?? legacyContact,
+    footerLegalLinks: siteLinks(settings.footerLegalLinks, FOOTER_LEGAL_LINKS),
     siteName: settings.siteName.trim() || SITE_NAME,
     footerMotto: getFooterMotto(settings),
-    socialLinks: mapSocialLinksForShell(settings.socialLinks),
-    footerMarqueeKeywords: resolveMarqueeKeywords(footer.footerMarqueeKeywords),
+    socialLinks: mapSocialLinksForShell(settings.socialLinks, settings.publicEmail),
+    footerMarqueeKeywords: resolveMarqueeKeywords(settings.footerMarqueeKeywords),
     footerCtaHeading: resolveString(
-      footer.footerCtaHeading,
+      settings.footerCtaHeading,
       DEFAULT_FOOTER_CTA_HEADING,
     ),
     footerSecondaryCtaLabel: resolveString(
-      footer.footerSecondaryCtaLabel,
+      settings.footerSecondaryCtaLabel,
       DEFAULT_FOOTER_SECONDARY_CTA_LABEL,
     ),
-    footerSecondaryCtaHref: resolveString(
-      footer.footerSecondaryCtaHref,
+    footerSecondaryCtaHref: editorLink(
+      settings.footerSecondaryCtaHref,
       DEFAULT_FOOTER_SECONDARY_CTA_HREF,
     ),
     footerCopyrightSuffix: resolveString(
-      footer.footerCopyrightSuffix,
+      settings.footerCopyrightSuffix,
       DEFAULT_FOOTER_COPYRIGHT_SUFFIX,
     ),
     footerLocationPrefix: resolveString(
-      footer.footerLocationPrefix,
+      settings.footerLocationPrefix,
       DEFAULT_FOOTER_LOCATION_PREFIX,
     ),
     footerLocation: resolveString(
-      footer.footerLocation,
+      settings.footerLocation,
       DEFAULT_FOOTER_LOCATION,
     ),
   };

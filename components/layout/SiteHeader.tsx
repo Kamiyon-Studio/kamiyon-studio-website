@@ -4,6 +4,9 @@ import { SterlingGateKineticNavigation } from "@/components/ui/sterling-gate-kin
 import type { NavItem, NavSocialLink } from "@/lib/config/navigation";
 
 type SiteHeaderProps = {
+  logoSrc?: string;
+  headerLinks?: readonly NavItem[];
+  headerCta?: NavItem;
   navItems: readonly {
     label: string;
     href: string;
@@ -19,6 +22,9 @@ type SiteHeaderProps = {
  * Site chrome header — Kamiyon kinetic overlay nav over shell nav props.
  */
 export function SiteHeader({
+  logoSrc,
+  headerLinks,
+  headerCta,
   navItems,
   contactCta,
   siteName,
@@ -29,7 +35,9 @@ export function SiteHeader({
         navItems={navItems}
         contactCta={contactCta}
         siteName={siteName}
-        logoSrc="/logo.svg"
+        logoSrc={logoSrc}
+        headerLinks={headerLinks}
+        headerCta={headerCta}
       />
     </div>
   );

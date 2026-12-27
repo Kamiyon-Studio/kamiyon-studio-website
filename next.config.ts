@@ -11,7 +11,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const hostedStudioUrl = (
   process.env.NEXT_PUBLIC_SANITY_STUDIO_URL?.trim() ||
-  "https://kamiyon.sanity.studio"
+  "https://kamiyon-web-staging.sanity.studio"
 ).replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
@@ -104,12 +104,6 @@ const nextConfig: NextConfig = {
       ".js": [".ts", ".tsx", ".js", ".jsx"],
       ".mjs": [".mts", ".mjs"],
     };
-
-    // next/og ships Geist as `*.ttf.bin`; default webpack has no loader for `.bin`.
-    webpackConfig.module.rules.push({
-      test: /\.ttf\.bin$/,
-      type: "asset/resource",
-    });
 
     return webpackConfig;
   },

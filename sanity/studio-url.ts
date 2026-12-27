@@ -3,7 +3,7 @@
  * Studio is deployed via `pnpm sanity:deploy` (*.sanity.studio), not embedded in the Worker.
  */
 
-const DEFAULT_STUDIO_HOSTNAME = "kamiyon";
+const DEFAULT_STUDIO_HOSTNAME = "kamiyon-web-staging";
 
 /**
  * Resolve the canonical hosted Studio URL (no trailing slash).

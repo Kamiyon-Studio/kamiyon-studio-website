@@ -1,4 +1,6 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { opening, pageCards } from "./websitePages";
+import { editorLink } from "@/lib/cms/editor-link";
 
 /**
  * RFC — Sanity ↔ Frontend Align §1.1
@@ -11,18 +13,21 @@ export const homePage = defineType({
   fields: [
     defineField({
       name: "title",
-      title: "Title",
+      title: "Internal page title",
       type: "string",
       validation: (r) => r.required(),
     }),
+    opening,
     defineField({
       name: "partners",
       title: "Partners",
       type: "array",
       of: [defineArrayMember({ type: "reference", to: [{ type: "partner" }] })],
     }),
+    pageCards(),
     defineField({
       name: "portfolioItems",
+      hidden: true,
       title: "Portfolio items",
       type: "array",
       of: [defineArrayMember({ type: "reference", to: [{ type: "portfolio" }] })],
@@ -35,6 +40,7 @@ export const homePage = defineType({
     }),
     defineField({
       name: "testimonials",
+      hidden: true,
       title: "Testimonials",
       type: "array",
       description:
@@ -49,7 +55,7 @@ export const homePage = defineType({
     }),
     defineField({
       name: "contactCta",
-      title: "Contact CTA",
+      title: "Closing invitation",
       type: "object",
       fields: [
         defineField({
@@ -66,15 +72,15 @@ export const homePage = defineType({
         }),
         defineField({
           name: "ctaLabel",
-          title: "CTA label",
+          title: "Button text",
           type: "string",
           validation: (r) => r.required(),
         }),
         defineField({
           name: "ctaHref",
-          title: "CTA href",
+          title: "Button destination",
           type: "string",
-          validation: (r) => r.required(),
+          validation: (r) => r.required().custom(value => !!editorLink(value) || "Enter a page path or secure website link."),
         }),
       ],
     }),

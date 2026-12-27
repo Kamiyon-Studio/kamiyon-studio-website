@@ -9,9 +9,10 @@ import {
   demoPortfolio,
 } from "@/lib/cms/fallbacks";
 import { getPortfolioItemBySlug, getPortfolioItems } from "@/lib/cms/queries";
+import { projectDetailDefaults } from "@/lib/portfolio/detail-labels";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
 import { getContentJsonLd } from "@/lib/seo/content-jsonld";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSitePageMetadata as buildPageMetadata } from "@/lib/site-settings/metadata";
 
 type PortfolioItemPageProps = {
   params: Promise<{ slug: string }>;
@@ -67,9 +68,10 @@ export default async function PortfolioItemPage({
     notFound();
   }
 
+  const labels = item.detailLabels ?? projectDetailDefaults;
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: "Home", href: "/" },
-    { name: "Portfolio", href: "/portfolio" },
+    { name: labels.homeBreadcrumb, href: "/" },
+    { name: labels.portfolioBreadcrumb, href: "/portfolio" },
     { name: item.title, href: `/portfolio/${item.slug.current}` },
   ]);
 

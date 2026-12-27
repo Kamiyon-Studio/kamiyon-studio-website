@@ -12,11 +12,12 @@ import {
   resolveWithFallback,
 } from "@/lib/cms/fallbacks";
 import { getPostBySlug, getPosts } from "@/lib/cms/queries";
-import { formatPublishedAt } from "@/lib/cms/publication";
+import { editorLink } from "@/lib/cms/editor-link";
+import { formatPublishedAt, postNavigationDefaults } from "@/lib/cms/publication";
 import type { Post } from "@/lib/cms/types";
 import { getBlogPostingJsonLd } from "@/lib/seo/blog-posting-jsonld";
 import { getBreadcrumbJsonLd } from "@/lib/seo/breadcrumb-jsonld";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSitePageMetadata as buildPageMetadata } from "@/lib/site-settings/metadata";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -70,6 +71,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   const dateLabel = formatPublishedAt(post.publishedAt);
+  const navigation = { ...postNavigationDefaults, ...post };
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: "Home", href: "/" },
     { name: "Blog", href: "/blog" },
@@ -104,12 +106,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </header>
           <div className="mx-auto max-w-2xl wrap-anywhere">
             <PortableText blocks={post.body} />
-            <nav aria-label="More from the studio" className="mt-12 flex flex-wrap justify-between gap-x-8 border-t-2 border-dashed border-[var(--border-default)] pt-4">
-              <Link className="studio-link" href="/blog">
-                <ArrowLeft aria-hidden size={18} /> All studio news
+            <nav aria-label={navigation.navigationLabel} className="mt-12 flex flex-wrap justify-between gap-x-8 border-t-2 border-dashed border-[var(--border-default)] pt-4">
+              <Link className="studio-link" href={editorLink(navigation.backHref, postNavigationDefaults.backHref)}>
+                <ArrowLeft aria-hidden size={18} /> {navigation.backLabel}
               </Link>
-              <Link className="studio-link" href="/portfolio">
-                Explore our projects <ArrowUpRight aria-hidden size={18} />
+              <Link className="studio-link" href={editorLink(navigation.projectsHref, postNavigationDefaults.projectsHref)}>
+                {navigation.projectsLabel} <ArrowUpRight aria-hidden size={18} />
               </Link>
             </nav>
           </div>

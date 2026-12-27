@@ -1,4 +1,5 @@
 import { defineQuery } from "next-sanity";
+import { cardProjection } from "./page-cards";
 
 import { SERVICE_CATEGORIES } from "./taxonomies";
 
@@ -34,6 +35,15 @@ export const siteSettingsQuery = defineQuery(/* groq */ `
     siteName,
     tagline,
     publicEmail,
+    headerLogo ${r2AssetProjection},
+    footerLogo ${r2AssetProjection},
+    headerLinks[]{ label, href },
+    headerCta{ label, href },
+    menuLinks[]{ label, href },
+    menuCta{ label, href },
+    footerLinks[]{ label, href },
+    footerCta{ label, href },
+    footerLegalLinks[]{ label, href },
     socialLinks[]{ platform, url, label, isPlaceholder },
     defaultSeo ${seoProjection},
     globalCtas[]{ label, href, variant },
@@ -59,6 +69,7 @@ const partnerProjection = /* groq */ `{
 }`;
 
 const portfolioProjection = /* groq */ `{
+  detailLabels,
   _id,
   _type,
   title,
@@ -142,6 +153,17 @@ const serviceProjection = /* groq */ `{
   summary,
   body,
   capabilities,
+  sticker ${r2AssetProjection},
+  cardAction{ label, href },
+  primaryAction{ label, href },
+  secondaryAction{ label, href },
+  workHeading,
+  showBody,
+  capabilitiesHeading,
+  galleryHeading,
+  galleryIntro,
+  showGallery,
+  gallery[]{ _key, title, type, description, image ${r2AssetProjection} },
   order,
   isPlaceholder,
   seo ${seoProjection}
@@ -151,6 +173,9 @@ export const homePageQuery = defineQuery(/* groq */ `
   *[_type == "homePage" && _id == "homePage"][0]{
     _type,
     title,
+    presentation,
+    ${cardProjection},
+    "linkedProjects": cards[defined(project._ref) && (!defined(project->publishedAt) || dateTime(project->publishedAt) <= dateTime(now()))].project-> ${portfolioProjection},
     partners[]-> ${partnerProjection},
     portfolioItems[!defined(@->publishedAt) || dateTime(@->publishedAt) <= dateTime(now())]-> ${portfolioProjection},
     awards[]-> ${awardProjection},
@@ -165,9 +190,14 @@ export const aboutPageQuery = defineQuery(/* groq */ `
   *[_type == "aboutPage" && _id == "aboutPage"][0]{
     _type,
     title,
+    titleAccent,
+    heroImage ${r2AssetProjection},
+    storyLabel, storyHref, timelineLabel, timelineHref, teamLabel, teamHref,
+    storyHeading, teamHeading, profileLabel,
     storySections[]{ title, body },
     timelineHeading,
     timelineSummary,
+    timelineLabels{ emptyMessage, rosterHeading, rosterEmpty, plannedLabel, expandLabel, collapseLabel },
     timelineEntries[]{
       _key,
       entryType,
@@ -194,7 +224,11 @@ export const contactPageQuery = defineQuery(/* groq */ `
   *[_type == "contactPage" && _id == "contactPage"][0]{
     _type,
     headline,
+    headlineAccent,
     intro,
+    formLabel, formHref, formNote,
+    privacyLabel, privacyHref,
+    faqLabel, faqHref, faqHeading, faqAccent, unavailableLabel,
     channels[]{ type, label, value, isPlaceholder },
     ctaNote,
     faq[]{ question, answer },
@@ -210,6 +244,8 @@ export const teamMembersQuery = defineQuery(/* groq */ `
     role,
     bio,
     photo ${r2AssetProjection},
+    inkPortrait ${r2AssetProjection},
+    usePhoto,
     socialLinks[]{ platform, url, label, isPlaceholder },
     order,
     isPlaceholder
@@ -332,6 +368,7 @@ const postProjection = /* groq */ `{
     slug,
     authors[]-> ${teamMemberProjection},
     featuredImage ${r2AssetProjection},
+    navigationLabel, backLabel, backHref, projectsLabel, projectsHref,
     body,
     seo ${seoProjection},
     publishedAt,

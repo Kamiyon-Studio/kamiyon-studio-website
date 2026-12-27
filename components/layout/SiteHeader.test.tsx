@@ -10,6 +10,25 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("SiteHeader", () => {
+  it("shows edited desktop links, button and logo without changing the expanded menu", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <SiteHeader
+        {...testShellProps}
+        headerLinks={[{ label: "Play online", href: "https://example.com/games" }]}
+        headerCta={{ label: "Hire us", href: "/contact" }}
+        logoSrc="/assets/new.png"
+      />,
+    );
+    expect(container.querySelector(".nav-logo-row img")).toHaveAttribute("src", "/assets/new.png");
+    const external = screen.getByRole("link", { name: "Play online" });
+    expect(external).toHaveAttribute("target", "_blank");
+    expect(external).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByRole("link", { name: "Hire us" })).not.toHaveAttribute("target");
+    await user.click(screen.getByRole("button", { name: "Open menu" }));
+    expect(screen.getByRole("link", { name: "Games" })).toHaveAttribute("href", "/games");
+  });
+
   it("renders the logo and a primary nav landmark", () => {
     render(
       <SiteHeader

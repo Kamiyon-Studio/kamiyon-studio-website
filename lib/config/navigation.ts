@@ -14,6 +14,20 @@ export type NavItem = {
   href: string;
 };
 
+export const HEADER_LINKS: readonly NavItem[] = [
+  { label: "Explore games", href: "/games" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/portfolio" },
+  { label: "About", href: "/about" },
+];
+
+export const HEADER_CTA: NavItem = { label: "Start a project", href: "/contact" };
+
+export const FOOTER_LEGAL_LINKS: readonly NavItem[] = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Website terms", href: "/terms" },
+];
+
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Games", href: "/games" },

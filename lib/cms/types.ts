@@ -1,3 +1,6 @@
+import type { aboutDefaults, contactDefaults, timelineDefaults } from "./people-pages";
+import type { postNavigationDefaults } from "./publication";
+
 /** Shared primitives */
 
 export type CtaVariant = "primary" | "secondary" | "ghost";
@@ -79,6 +82,15 @@ export type SiteSettings = {
   siteName: string;
   tagline: string;
   publicEmail?: string;
+  headerLogo?: CmsImage;
+  footerLogo?: CmsImage;
+  headerLinks?: Cta[];
+  headerCta?: Cta;
+  menuLinks?: Cta[];
+  menuCta?: Cta;
+  footerLinks?: Cta[];
+  footerCta?: Cta;
+  footerLegalLinks?: Cta[];
   socialLinks: SocialLink[];
   defaultSeo: SeoMetadata;
   globalCtas: Cta[];
@@ -163,6 +175,8 @@ export type HomeContactCta = {
 
 /** Spec 03 — homePage named fields (not a block renderer) */
 export type HomePage = {
+  presentation?: Partial<typeof import("./page-copy").homeCopy>;
+  cards?: import("./page-cards").PageCard[];
   _type: "homePage";
   title: string;
   partners: Partner[];
@@ -212,9 +226,11 @@ export type StoryTimelineEntry = {
   teamMember?: CmsTimelineRosterMember;
 };
 
-export type AboutPage = {
+export type AboutPage = Partial<typeof aboutDefaults> & {
   _type: "aboutPage";
   title: string;
+  heroImage?: CmsImage;
+  timelineLabels?: typeof timelineDefaults;
   storySections: StorySection[];
   timelineHeading: string;
   timelineSummary: string;
@@ -242,7 +258,7 @@ export type FaqItem = {
   answer: string;
 };
 
-export type ContactPage = {
+export type ContactPage = Partial<typeof contactDefaults> & {
   _type: "contactPage";
   headline: string;
   intro: string;
@@ -262,6 +278,8 @@ export type TeamMember = {
   role: string;
   bio: string;
   photo?: CmsImage;
+  inkPortrait?: CmsImage;
+  usePhoto?: boolean;
   socialLinks: SocialLink[];
   order: number;
   isPlaceholder: boolean;
@@ -278,10 +296,14 @@ export type ServiceCategory = {
   order: number;
 };
 
-/**
- * Flat service document (ADR-016 / Gate 0).
- * `tagline` + `capabilities` replace category grouping and `outcomes`.
- */
+export type ServiceSample = {
+  _key?: string;
+  title: string;
+  type: string;
+  description: string;
+  image?: CmsImage;
+};
+
 export type Service = {
   _type: "service";
   title: string;
@@ -290,6 +312,17 @@ export type Service = {
   summary: string;
   body: PortableTextBlock[];
   capabilities: string[];
+  sticker?: CmsImage;
+  cardAction?: Cta;
+  primaryAction?: Cta;
+  secondaryAction?: Cta;
+  workHeading?: string;
+  showBody?: boolean;
+  capabilitiesHeading?: string;
+  galleryHeading?: string;
+  galleryIntro?: string;
+  showGallery?: boolean;
+  gallery?: ServiceSample[];
   order: number;
   isPlaceholder: boolean;
   seo: SeoMetadata;
@@ -421,6 +454,7 @@ type Publication = {
 
 export type Portfolio = Publication & {
   _type: "portfolio";
+  detailLabels?: import("../portfolio/detail-labels").ProjectDetailLabels;
   title: string;
   slug: Slug;
   /** Required. Mapper defaults missing docs to `client-work`. */
@@ -553,7 +587,7 @@ export type BlogTag = {
   slug: Slug;
 };
 
-export type Post = Publication & {
+export type Post = Publication & Partial<typeof postNavigationDefaults> & {
   _type: "post";
   title: string;
   slug: Slug;

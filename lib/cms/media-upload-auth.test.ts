@@ -35,3 +35,11 @@ it("handles unknown provider rejection values", async () => {
   getById.mockRejectedValue(null);
   expect(await authorizeMediaUpload("session")).toBe("unavailable");
 });
+
+it("uses the current Sanity roles list and rejects a viewer even if a stale role remains", async () => {
+  const member = { isCurrentUser:true, isRobot:false };
+  getById.mockResolvedValueOnce({ members:[{ ...member, roles:[{name:"editor"}] }] });
+  expect(await authorizeMediaUpload("session")).toBe("allowed");
+  getById.mockResolvedValueOnce({ members:[{ ...member, roles:[{name:"viewer"}], role:"administrator" }] });
+  expect(await authorizeMediaUpload("session")).toBe("denied");
+});

@@ -28,6 +28,7 @@ describe("LogoMarquee", () => {
     render(<LogoMarquee logos={logos} />);
 
     expect(screen.getByTestId("logo-marquee")).toBeInTheDocument();
+    expect(screen.getAllByRole("list", { hidden: true })).toHaveLength(1);
     const image = screen.getByRole("img", { name: "Acme logo" });
     expect(image.getAttribute("src")).toContain(
       encodeURIComponent("https://media.kamiyonstudio.com/partners/acme.png"),
@@ -46,20 +47,20 @@ describe("LogoMarquee", () => {
     expect(image?.className).not.toMatch(/\bgroup-hover:grayscale-0\b/);
   });
 
-  it("passes a single set of indexed logos and the loop duration to CSS", () => {
+  it("loops with a duplicate list that is hidden from assistive technology", () => {
     const partners = Array.from({ length: 5 }, (_, index) => ({
       ...logos[0], id: String(index), alt: `Partner ${index}`,
     }));
     render(<LogoMarquee logos={partners} speed={35} />);
 
-    const list = screen.getByRole("list");
-    expect(list.style.getPropertyValue("--duration")).toBe("35s");
-    expect(list.style.getPropertyValue("--items")).toBe("5");
-    expect(list.children).toHaveLength(partners.length);
-    expect(list.querySelector("button, [tabindex], [aria-hidden]")).toBeNull();
-    screen.getAllByRole("listitem").forEach((item, index) => {
-      expect(item.style.getPropertyValue("--index")).toBe(String(index));
-    });
+    const marquee = screen.getByTestId("logo-marquee");
+    expect(marquee.style.getPropertyValue("--duration")).toBe("35s");
+    const [list, copy] = screen.getAllByRole("list", { hidden: true });
+    expect(screen.getByRole("list")).toBe(list);
+    expect(screen.getAllByRole("listitem")).toHaveLength(partners.length);
+    expect(copy).toHaveAttribute("aria-hidden", "true");
+    expect(copy.innerHTML).toBe(list.innerHTML);
+    expect(marquee.querySelector("button, [tabindex]")).toBeNull();
   });
 
   it("accepts custom logo image size classes", () => {

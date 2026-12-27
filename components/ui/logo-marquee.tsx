@@ -24,20 +24,15 @@ export type LogoMarqueeProps = {
 function LogoCell({
   logo,
   logoImageClassName,
-  index,
 }: {
   logo: LogoMarqueeItem;
   logoImageClassName?: string;
-  index: number;
 }) {
   const rawSrc = logo.src?.trim() || "";
   const logoUrl = rawSrc && isAllowedNextImageSrc(rawSrc) ? rawSrc : null;
 
   return (
-    <li
-      className="group/logo py-2"
-      style={{ "--index": index } as CSSProperties}
-    >
+    <li className="group/logo py-2">
       {logoUrl ? (
         <Image
           src={logoUrl}
@@ -69,15 +64,19 @@ export function LogoMarquee({
     return null;
   }
 
+  const canLoop = logos.length >= 4;
+  const cells = logos.map((logo) => (
+    <LogoCell key={logo.id} logo={logo} logoImageClassName={logoImageClassName} />
+  ));
+
   return (
-    <ul
+    <div
       data-testid="logo-marquee"
-      className={cn("studio-marquee", className)}
-      style={{ "--duration": `${speed}s`, "--items": logos.length } as CSSProperties}
+      className={cn("logo-marquee", canLoop && "logo-marquee--loop", className)}
+      style={{ "--duration": `${speed}s` } as CSSProperties}
     >
-      {logos.map((logo, index) => (
-        <LogoCell key={logo.id} logo={logo} index={index} logoImageClassName={logoImageClassName} />
-      ))}
-    </ul>
+      <ul>{cells}</ul>
+      {canLoop && <ul aria-hidden="true">{cells}</ul>}
+    </div>
   );
 }

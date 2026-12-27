@@ -3,20 +3,20 @@ import type { Metadata } from "next";
 import { PortfolioListing } from "@/components/sections/PortfolioListing";
 import { demoPortfolio, resolveWithFallback } from "@/lib/cms/fallbacks";
 import { getPortfolioItems } from "@/lib/cms/queries";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildSitePageMetadata } from "@/lib/site-settings/metadata";
+import { getListingPage } from "@/lib/cms/listing-page";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Portfolio",
-  description:
-    "Explore Kamiyon Studio’s original games and client projects, with gameplay, design decisions, credits and playable builds.",
-  path: "/portfolio",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const {seo} = await getListingPage("portfolioPage");
+  return buildSitePageMetadata({...seo, path: "/portfolio"});
+}
 
 export default async function PortfolioPage() {
+  const page = await getListingPage("portfolioPage");
   const portfolioItems = resolveWithFallback(
     await getPortfolioItems(),
     demoPortfolio
   );
 
-  return <PortfolioListing caseStudies={portfolioItems} />;
+  return <PortfolioListing page={page} caseStudies={portfolioItems} />;
 }

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
+import { aboutDefaults, contactDefaults } from "@/lib/cms/people-pages";
 import { aboutPage } from "./aboutPage";
+import { contactPage } from "./contactPage";
+import { teamMember } from "./teamMember";
 
 const WHO_WE_ARE_FIELDS = [
   "mission",
@@ -19,7 +22,7 @@ function fieldByName(name: string) {
   return (aboutPage.fields ?? []).find((field) => field.name === name);
 }
 
-describe("aboutPage schema (Who we are band)", () => {
+describe("About and Contact editing", () => {
   it("keeps Who we are fields including cultureSummary (not culture)", () => {
     const names = fieldNames();
 
@@ -40,14 +43,18 @@ describe("aboutPage schema (Who we are band)", () => {
     expect(names).toContain("seo");
   });
 
-  it("documents that Who we are fields appear in the /about Who we are band", () => {
+  it("keeps the introduction editable and preserves unused fields outside the editor", () => {
     for (const name of WHO_WE_ARE_FIELDS) {
       const field = fieldByName(name);
       expect(field, `missing field ${name}`).toBeDefined();
-      expect(field?.description, `${name} needs a Studio description`).toEqual(
-        expect.stringMatching(/who we are/i),
-      );
+      expect(Boolean(field?.hidden)).toBe(name !== "mission");
     }
+  });
+
+  it("exposes all seeded headings, labels, links and portraits", () => {
+    expect(fieldNames()).toEqual(expect.arrayContaining([...Object.keys(aboutDefaults), "heroImage", "timelineLabels"]));
+    expect(contactPage.fields.map((field) => field.name)).toEqual(expect.arrayContaining(Object.keys(contactDefaults)));
+    expect(teamMember.fields.map((field) => field.name)).toEqual(expect.arrayContaining(["inkPortrait", "photo", "usePhoto", "role"]));
   });
 
   it("types cultureSummary as text and values as coreValue array", () => {

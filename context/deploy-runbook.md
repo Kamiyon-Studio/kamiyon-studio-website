@@ -1,5 +1,16 @@
 > Upload authorization update (2026-11-11): historical shared-upload-secret instructions below are superseded. The API now verifies the signed-in human Sanity editor on every upload. Deploy the updated Studio and Worker together; remove legacy upload-secret variables from build settings and revoke/remove previously deployed shared credentials. Supported built-in roles are administrator, editor, and developer. Viewer, robot, nonmember, and expired sessions are denied. Provider failures return 503. No upload credential is baked into the Studio bundle.
 
+## Current Sanity connection
+
+Both website deployments use project `6kfi9wl4`.
+Staging uses dataset `staging` and https://kamiyon-web-staging.sanity.studio/ with the staging Worker as its API origin.
+Production uses dataset `production` and https://kamiyon-web.sanity.studio/ with https://kamiyonstudio.com as its API origin.
+Use the matching dataset for both `NEXT_PUBLIC_SANITY_DATASET` and `SANITY_STUDIO_DATASET`.
+Deploy the Studio with the matching `SANITY_STUDIO_HOSTNAME` and `SANITY_STUDIO_API_ORIGIN`.
+The deployment workflow sets the public project, dataset and editor URL directly.
+The old shared dataset, old seed scripts and old Studio URLs below are historical and must never be used to populate these environments.
+See [the publishing guide](publishing.md) for editor steps.
+
 # Deploy runbook (Phase E / OpenNext)
 
 > The apex is live on [kamiyonstudio.com](https://kamiyonstudio.com).

@@ -6,7 +6,7 @@ import {
 } from "@/lib/home/partner-placeholders";
 import { cn } from "@/lib/utils";
 
-type PartnersMarqueeEyebrow = "Trusted by" | "Clients" | "Studio partners";
+type PartnersMarqueeEyebrow = string;
 
 type PartnersMarqueeProps = {
   eyebrow?: PartnersMarqueeEyebrow;
@@ -56,7 +56,7 @@ export function PartnersMarquee({
         "scroll-mt-4",
         isBand
           ? "bg-transparent py-4 md:py-6"
-          : "bg-[var(--bg-secondary)] py-16 md:py-24",
+          : "bg-[var(--bg-secondary)] py-[clamp(2rem,4vw,4rem)]",
       )}
       aria-label={sectionLabel}
       tabIndex={logos.length >= 4 ? 0 : undefined}
@@ -73,7 +73,7 @@ export function PartnersMarquee({
           </Heading>
         </Container>
       )}
-      <div data-testid="partners-marquee-track">
+      <div data-testid="partners-marquee-track" className={showEyebrow ? "mt-4 md:mt-6" : undefined}>
         <LogoMarquee logos={logos} speed={30} logoImageClassName={PARTNER_LOGO_IMAGE_CLASS} />
       </div>
     </section>

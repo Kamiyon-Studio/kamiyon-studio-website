@@ -1,5 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { publicationSlug, socialFields } from "../objects/publication";
+import { postNavigationDefaults } from "@/lib/cms/publication";
+import { pageLinkField, pageTextField } from "./pageFields";
 
 export const author = defineType({
   name: "author",
@@ -88,6 +90,11 @@ export const post = defineType({
       type: "blogBody",
       validation: (r) => r.required().min(1),
     }),
+    pageTextField("navigationLabel", "Article links accessibility label", postNavigationDefaults.navigationLabel),
+    pageTextField("backLabel", "Back link label", postNavigationDefaults.backLabel),
+    pageLinkField("backHref", "Back link destination", postNavigationDefaults.backHref),
+    pageTextField("projectsLabel", "Projects link label", postNavigationDefaults.projectsLabel),
+    pageLinkField("projectsHref", "Projects destination", postNavigationDefaults.projectsHref),
     defineField({
       name: "seo",
       title: "SEO",

@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { contactChannelHref } from "@/lib/cms/people-pages";
 
 export const storySection = defineType({
   name: "storySection",
@@ -164,13 +165,23 @@ export const contactChannel = defineType({
           { title: "itch.io", value: "itch" },
           { title: "YouTube", value: "youtube" },
           { title: "X", value: "x" },
+          { title: "Instagram", value: "instagram" },
+          { title: "TikTok", value: "tiktok" },
+          { title: "GitHub", value: "github" },
           { title: "Email", value: "email" },
         ],
       },
       validation: (r) => r.required(),
     }),
     defineField({ name: "label", title: "Label", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "value", title: "Value", type: "string", validation: (r) => r.required() }),
+    defineField({
+      name: "value", title: "Email address or HTTPS link", type: "string",
+      validation: (r) => r.custom((value, context) => {
+        const parent = context.parent as { type?: string; isPlaceholder?: boolean } | undefined;
+        if (parent?.isPlaceholder || contactChannelHref(parent?.type, value)) return true;
+        return parent?.type === "email" ? "Enter an email address." : "Enter an HTTPS link.";
+      }),
+    }),
     defineField({
       name: "isPlaceholder",
       title: "Placeholder",

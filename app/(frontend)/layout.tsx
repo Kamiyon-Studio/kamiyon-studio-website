@@ -4,10 +4,13 @@ import localFont from "next/font/local";
 import { CloudflareWebAnalytics } from "@/components/analytics/CloudflareWebAnalytics";
 import { PageShell } from "@/components/layout/PageShell";
 import { AnimationProviders } from "@/components/providers/AnimationProviders";
-import { DEFAULT_DESCRIPTION, SITE_NAME } from "@/lib/seo/constants";
+import { getSiteSettingsContent } from "@/lib/cms/site-settings-content";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { getOrganizationJsonLd } from "@/lib/seo/organization-jsonld";
 import { SITE_URL } from "@/lib/seo/site-url";
 import { getWebsiteJsonLd } from "@/lib/seo/website-jsonld";
+import { siteSeoDefaults } from "@/lib/site-settings/metadata";
+import { buildShellNavProps } from "@/lib/site-settings/shell-props";
 import "@/lib/fontawesome";
 import "../globals.css";
 import "./studio.css";
@@ -21,34 +24,35 @@ const handwriting = localFont({
   adjustFontFallback: false,
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: DEFAULT_DESCRIPTION,
-  alternates: { types: { "application/rss+xml": "/feed.xml" } },
-  openGraph: {
-    title: SITE_NAME,
-    description: DEFAULT_DESCRIPTION,
-    siteName: SITE_NAME,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_NAME,
-    description: DEFAULT_DESCRIPTION,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const defaults = siteSeoDefaults(await getSiteSettingsContent());
+  return {
+    ...buildPageMetadata({ ...defaults, path: "/" }),
+    metadataBase: new URL(SITE_URL),
+    title: { default: defaults.title, template: `%s | ${defaults.siteName}` },
+    alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  };
+}
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationJsonLd = getOrganizationJsonLd();
-  const websiteJsonLd = getWebsiteJsonLd();
+  const settings = await getSiteSettingsContent();
+  const { siteName: name, description } = siteSeoDefaults(settings);
+  const { headerLogo, socialLinks } = buildShellNavProps(settings);
+  const organization = getOrganizationJsonLd();
+  const organizationJsonLd = {
+    ...organization,
+    name,
+    description,
+    email: settings.publicEmail?.trim() || organization.email,
+    logo: new URL(headerLogo, organization.url).href,
+    sameAs: socialLinks.filter((link) => !link.comingSoon && link.href.startsWith("https://"))
+      .map((link) => link.href),
+  };
+  const websiteJsonLd = { ...getWebsiteJsonLd(), name, description };
 
   return (
     <html
