@@ -1,7 +1,12 @@
+import { mapCards } from "./page-cards";
 import { canUseDemoContent } from "./fallbacks/resolve";
 import { isSamplePost } from "./fallbacks/posts";
 import { originalStoreLinks } from "./fallbacks/project-links";
+import { serviceAction } from "./service-defaults";
+import { mapProjectDetailLabels } from "../portfolio/detail-labels";
 import { PUBLIC_EMAIL } from "@/lib/contact/channels";
+import { aboutDefaults, contactDefaults, timelineDefaults } from "./people-pages";
+import { postNavigationDefaults } from "./publication";
 import { getCmsImageUrl } from "./image";
 import { isPublicSlug } from "./public-slug";
 import { mapR2AssetToCmsImage, type R2AssetRef } from "./media";
@@ -80,7 +85,7 @@ function mapSlug(value: unknown): Slug {
   return { current: "" };
 }
 
-function mapSeo(value: unknown): SeoMetadata {
+export function mapSeo(value: unknown): SeoMetadata {
   const source = asRecord(value) ?? {};
   return {
     title: asString(source.title),
@@ -106,19 +111,18 @@ function mapSocialLinks(value: unknown): SocialLink[] {
   });
 }
 
-function mapCtas(value: unknown): Cta[] {
-  if (!Array.isArray(value)) {
-    return [];
-  }
+function mapSiteLink(value: unknown): Cta | undefined {
+  const row = asRecord(value);
+  if (!row) return undefined;
+  return {
+    label: asString(row.label),
+    href: asString(row.href),
+    variant: row.variant as Cta["variant"],
+  };
+}
 
-  return value.map((item) => {
-    const row = asRecord(item) ?? {};
-    return {
-      label: asString(row.label),
-      href: asString(row.href),
-      variant: (row.variant as Cta["variant"] | undefined) ?? undefined,
-    };
-  });
+function mapCtas(value: unknown): Cta[] {
+  return Array.isArray(value) ? value.map(mapSiteLink).filter((link) => link !== undefined) : [];
 }
 
 function isTextBlock(value: unknown): value is PortableTextBlock {
@@ -137,7 +141,7 @@ function mapPortableBody(value: unknown): PortableTextBlock[] {
   return value.filter(isTextBlock);
 }
 
-function mapBlogBody(value: unknown): BlogBodyBlock[] {
+export function mapBlogBody(value: unknown): BlogBodyBlock[] {
   if (!Array.isArray(value)) {
     return [];
   }
@@ -442,6 +446,15 @@ export function mapSiteSettings(doc: unknown): SiteSettings | null {
     siteName: row.siteName,
     tagline: asString(row.tagline),
     publicEmail: typeof row.publicEmail === "string" ? row.publicEmail : undefined,
+    headerLogo: mapR2AssetToCmsImage(asRecord(row.headerLogo)),
+    footerLogo: mapR2AssetToCmsImage(asRecord(row.footerLogo)),
+    headerLinks: mapCtas(row.headerLinks),
+    headerCta: mapSiteLink(row.headerCta),
+    menuLinks: mapCtas(row.menuLinks),
+    menuCta: mapSiteLink(row.menuCta),
+    footerLinks: mapCtas(row.footerLinks),
+    footerCta: mapSiteLink(row.footerCta),
+    footerLegalLinks: mapCtas(row.footerLegalLinks),
     socialLinks: mapSocialLinks(row.socialLinks),
     defaultSeo: mapSeo(row.defaultSeo),
     globalCtas: mapCtas(row.globalCtas),
@@ -471,13 +484,15 @@ export function mapHomePage(doc: unknown): HomePage | null {
     return null;
   }
 
+  const selected = row.presentation ? row.linkedProjects : row.portfolioItems;
   return {
     _type: "homePage",
+    ...(row.presentation ? { presentation: row.presentation as HomePage["presentation"], cards: mapCards(row.cards) ?? [] } : {}),
     title: row.title,
     partners: (Array.isArray(row.partners) ? row.partners : [])
       .map(mapPartner)
       .filter((item): item is Partner => item !== null),
-    portfolioItems: (Array.isArray(row.portfolioItems) ? row.portfolioItems : [])
+    portfolioItems: (Array.isArray(selected) ? selected : [])
       .map(mapPortfolio)
       .filter((item): item is Portfolio => item !== null),
     awards: (Array.isArray(row.awards) ? row.awards : [])
@@ -598,6 +613,12 @@ function mapStoryTimelineEntry(
   };
 }
 
+function pageStrings<T extends Record<string, string>>(row: Record<string, unknown>, fields: T) {
+  return Object.fromEntries(Object.keys(fields).flatMap((key) =>
+    typeof row[key] === "string" ? [[key, row[key].trim()]] : [],
+  )) as Partial<T>;
+}
+
 export function mapAboutPage(doc: unknown): AboutPage | null {
   const row = asRecord(doc);
   if (!row || typeof row.title !== "string" || typeof row.mission !== "string") {
@@ -607,6 +628,9 @@ export function mapAboutPage(doc: unknown): AboutPage | null {
   return {
     _type: "aboutPage",
     title: row.title,
+    ...pageStrings(row, aboutDefaults),
+    heroImage: mapR2AssetToCmsImage(row.heroImage as R2AssetRef | undefined),
+    timelineLabels: { ...timelineDefaults, ...pageStrings(asRecord(row.timelineLabels) ?? {}, timelineDefaults) },
     storySections: (Array.isArray(row.storySections) ? row.storySections : []).map((section) => {
       const item = asRecord(section) ?? {};
       return {
@@ -645,12 +669,13 @@ export function mapContactPage(doc: unknown): ContactPage | null {
     _type: "contactPage",
     headline: row.headline,
     intro: asString(row.intro),
+    ...pageStrings(row, contactDefaults),
     channels: (Array.isArray(row.channels) ? row.channels : []).map((channel) => {
       const item = asRecord(channel) ?? {};
       return {
         type: item.type as ContactPage["channels"][number]["type"],
         label: asString(item.label),
-        value: item.type === "email" && item.value === "kamiyonstudio@gmail.com"
+        value: !row.formHref && item.type === "email" && item.value === "kamiyonstudio@gmail.com"
           ? PUBLIC_EMAIL : asString(item.value),
         isPlaceholder: asBoolean(item.isPlaceholder),
       };
@@ -680,6 +705,8 @@ export function mapTeamMember(doc: unknown): TeamMember | null {
     role: asString(row.role),
     bio: asString(row.bio),
     photo: mapR2AssetToCmsImage(row.photo as R2AssetRef | null | undefined),
+    inkPortrait: mapR2AssetToCmsImage(row.inkPortrait as R2AssetRef | undefined),
+    usePhoto: typeof row.usePhoto === "boolean" ? row.usePhoto : undefined,
     socialLinks: mapSocialLinks(row.socialLinks),
     order: asNumber(row.order),
     isPlaceholder: asBoolean(row.isPlaceholder),
@@ -709,6 +736,27 @@ export function mapService(doc: unknown): Service | null {
     summary: asString(row.summary),
     body: mapPortableBody(row.body),
     capabilities: asStringArray(row.capabilities),
+    sticker: mapR2AssetToCmsImage(row.sticker as R2AssetRef | undefined),
+    cardAction: serviceAction(row.cardAction),
+    primaryAction: serviceAction(row.primaryAction),
+    secondaryAction: serviceAction(row.secondaryAction),
+    workHeading: mapOptionalString(row.workHeading),
+    showBody: typeof row.showBody === "boolean" ? row.showBody : undefined,
+    capabilitiesHeading: mapOptionalString(row.capabilitiesHeading),
+    galleryHeading: mapOptionalString(row.galleryHeading),
+    galleryIntro: mapOptionalString(row.galleryIntro),
+    showGallery: typeof row.showGallery === "boolean" ? row.showGallery : undefined,
+    gallery: Array.isArray(row.gallery) ? row.gallery.slice(0, 6).flatMap((value) => {
+      const sample = asRecord(value);
+      if (!sample || !asString(sample.title).trim()) return [];
+      return [{
+        _key: mapOptionalString(sample._key),
+        title: asString(sample.title),
+        type: asString(sample.type),
+        description: asString(sample.description),
+        image: mapR2AssetToCmsImage(sample.image as R2AssetRef | undefined),
+      }];
+    }) : undefined,
     order: asNumber(row.order),
     isPlaceholder: asBoolean(row.isPlaceholder),
     seo: mapSeo(row.seo),
@@ -788,6 +836,7 @@ export function mapPortfolio(doc: unknown): Portfolio | null {
   return {
     _type: "portfolio",
     ...publicationFields(row),
+    detailLabels: mapProjectDetailLabels(row.detailLabels),
     title: row.title,
     slug: mapSlug(row.slug),
     projectType: mapPortfolioProjectType(row.projectType),
@@ -1008,6 +1057,7 @@ export function mapPost(doc: unknown): Post | null {
   return {
     _type: "post",
     ...publicationFields(row),
+    ...pageStrings(row, postNavigationDefaults),
     title: row.title,
     slug: mapSlug(row.slug),
     authors: (Array.isArray(row.authors) ? row.authors : [])

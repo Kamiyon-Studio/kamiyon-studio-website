@@ -25,7 +25,9 @@ import {
   getServices,
 } from "@/lib/cms/queries";
 import { PARTNER_PLACEHOLDERS } from "@/lib/home/partner-placeholders";
-import { buildPageMetadata } from "@/lib/seo/metadata";
+import {buildSitePageMetadata as buildPageMetadata} from "@/lib/site-settings/metadata";
+import { homeContent, inviteCopy } from "@/lib/cms/page-copy";
+import { externalTarget, editorLink } from "@/lib/cms/editor-link";
 import type { Award, HomePage } from "@/lib/cms/types";
 
 // Owner-confirmed exceptions while the published homepage still has the old selection.
@@ -73,9 +75,10 @@ async function getHomePageContent() {
 
   // An empty selection stays empty.
   return {
+    home: homeCms,
     portfolioItems: homeCms.portfolioItems,
     services: homeCms.services,
-    awards: await selectedAwards(homeCms.awards),
+    awards: homeCms.presentation ? homeCms.awards.filter(a => !a.isPlaceholder) : await selectedAwards(homeCms.awards),
     partners: homeCms.partners.filter((partner) => !partner.isPlaceholder).map(mapPartnerToMarqueeItem),
   };
 }
@@ -107,10 +110,15 @@ function Gamepad() {
 }
 
 export default async function Home() {
-  const { portfolioItems, services, partners, awards } = await getHomePageContent();
+  const content = await getHomePageContent();
+  const { portfolioItems, services, partners, awards } = content;
+  const home = "home" in content ? content.home : undefined;
+  const copy = homeContent(home?.presentation);
+  const invite = home?.presentation ? home.contactCta : inviteCopy;
+  const destination = editorLink(invite.ctaHref, "/contact");
   // The national win and continental semifinal are separate milestones.
   const legacy = awards.filter(item => item.organization === "GameJam Plus 2025/2026" && item.year === "2026");
-  const win = legacy.find(item => item.title === "Best Game - Philippines" && item.label === "Honorable Mention");
+  const win = !home?.presentation && legacy.find(item => item.title === "Best Game - Philippines" && item.label === "Honorable Mention");
   const verifiedAwards = awards.filter(item => item !== win);
   const hasPublishedWin = verifiedAwards.some(item =>
     item.year === "2026" && /^game\s*jam\s*plus(?: 2025\/2026)?$/i.test(item.organization ?? "") &&
@@ -121,30 +129,28 @@ export default async function Home() {
   }
   return (
     <>
-      <HeroBrand />
-      {partners.length > 0 && <PartnersMarquee eyebrow="Studio partners" partners={partners} />}
+      <HeroBrand copy={copy} />
+      {partners.length > 0 && <PartnersMarquee eyebrow={copy.partnersHeading} partners={partners} />}
       <div id="home-projects" className="book-paper">
-        <GameChapters projects={portfolioItems} home />
+        <GameChapters projects={portfolioItems} home cards={home?.cards} heading={copy.gamesHeading} action={copy.moreGames} />
       </div>
       {services.length > 0 && (
         <section id="home-services" aria-labelledby="services-title">
           <div className="studio-wrap studio-services">
             <div>
               <Gamepad />
-              <h2 className="studio-heading" id="services-title">Our <span className="hand">services.</span></h2>
-              <p className="studio-intro mt-5">
-                Bring us a game idea, a design brief or a working prototype. We can build your first playable version, design the interface or create a visual identity.
-              </p>
+              <h2 className="studio-heading" id="services-title">{copy.servicesHeading === "Our services." ? <>Our <span className="hand">services.</span></> : copy.servicesHeading}</h2>
+              <p className="studio-intro mt-5">{copy.servicesIntro}</p>
               <div className="studio-actions">
-                <Link className="studio-button studio-button--primary" href="/services">All services <ArrowRight aria-hidden /></Link>
-                <Link className="studio-link" href="/contact">Discuss a project <ArrowUpRight aria-hidden size={18} /></Link>
+                <Link className="studio-button studio-button--primary" href={copy.allServices.href} {...externalTarget(copy.allServices.href)}>{copy.allServices.label} <ArrowRight aria-hidden /></Link>
+                <Link className="studio-link" href={copy.discuss.href} {...externalTarget(copy.discuss.href)}>{copy.discuss.label} <ArrowUpRight aria-hidden size={18} /></Link>
               </div>
             </div>
             <ul>
-              {[...services].sort((a,b) => a.order - b.order).map(service => (
+              {services.map(service => (
                 <li key={service.slug.current}>
-                  <Link href={`/services/${service.slug.current}`}>
-                    <ServiceIcon slug={service.slug.current} />
+                  <Link href={service.cardAction?.href || `/services/${service.slug.current}`} {...externalTarget(service.cardAction?.href || "")}>
+                    <ServiceIcon slug={service.slug.current} image={service.sticker} />
                     {service.title}
                     <ArrowUpRight aria-hidden />
                   </Link>
@@ -155,20 +161,18 @@ export default async function Home() {
         </section>
       )}
       {verifiedAwards.length > 0 && (
-        <RecognitionAwards awards={verifiedAwards} heading="Awards & recognition" eyebrow="" />
+        <RecognitionAwards awards={verifiedAwards} heading={copy.awardsHeading} eyebrow="" />
       )}
       <section className="studio-invite" aria-labelledby="invite-heading">
         <Blossoms branches />
         <div className="studio-wrap">
-          <Image src="/assets/characters/kami-sketch.webp" alt="" width={800} height={800} unoptimized />
+          <Image src={copy.inviteImage.url} alt={copy.inviteImage.alt} width={800} height={800} unoptimized />
           <div>
-            <h2 id="invite-heading" className="studio-heading">Have a game<br/>in <span className="hand">mind?</span></h2>
-            <p className="studio-intro mt-5">
-              Bring a lesson, a story or a mascot. We’ll sketch the characters, design the interface and build a prototype you can play.
-            </p>
+            <h2 id="invite-heading" className="studio-heading">{invite.title === inviteCopy.title ? <>Have a game<br/>in <span className="hand">mind?</span></> : invite.title}</h2>
+            <p className="studio-intro mt-5">{invite.body}</p>
             <div className="studio-actions">
-              <Link className="studio-button studio-button--primary" href="/contact">Start a project <ArrowUpRight aria-hidden /></Link>
-              <Link className="studio-link" href="/portfolio">View our work <ArrowRight aria-hidden size={18} /></Link>
+              <Link className="studio-button studio-button--primary" href={destination} {...externalTarget(destination)}>{invite.ctaLabel} <ArrowUpRight aria-hidden /></Link>
+              <Link className="studio-link" href={copy.work.href} {...externalTarget(copy.work.href)}>{copy.work.label} <ArrowRight aria-hidden size={18} /></Link>
             </div>
           </div>
         </div>

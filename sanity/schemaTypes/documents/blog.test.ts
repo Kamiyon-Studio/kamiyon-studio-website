@@ -15,6 +15,7 @@ describe("post schema (RFC §1.5 unused field removal)", () => {
     expect(names).toContain("authors");
     expect(names).toContain("featuredImage");
     expect(names).toContain("body");
+    expect(names).toEqual(expect.arrayContaining(["navigationLabel", "backLabel", "backHref", "projectsLabel", "projectsHref"]));
     expect(names).toContain("seo");
     expect(names).toContain("publishedAt");
     expect(names).toContain("updatedAt");

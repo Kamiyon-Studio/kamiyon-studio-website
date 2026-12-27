@@ -13,6 +13,12 @@ describe("sanity schema constants", () => {
     expect(SANITY_DOCUMENT_TYPES).toEqual([
       "siteSettings",
       "homePage",
+      "gamesPage",
+      "portfolioPage",
+      "servicesPage",
+      "blogPage",
+      "privacyPage",
+      "termsPage",
       "aboutPage",
       "contactPage",
       "teamMember",

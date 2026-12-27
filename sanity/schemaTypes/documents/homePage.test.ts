@@ -18,7 +18,9 @@ describe("homePage schema (RFC §1.1 named fields)", () => {
   it("exposes named fields in Studio order (no blocks array)", () => {
     expect(fieldNames(homePage)).toEqual([
       "title",
+      "presentation",
       "partners",
+      "cards",
       "portfolioItems",
       "awards",
       "testimonials",

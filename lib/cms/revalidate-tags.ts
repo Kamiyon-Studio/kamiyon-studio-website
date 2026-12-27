@@ -14,6 +14,12 @@ const SLUG_SCOPED_TYPES = new Set(["service", "product", "portfolio", "post"]);
 const TYPE_TAGS: Record<string, readonly string[]> = {
   siteSettings: ["siteSettings"],
   homePage: ["homePage"],
+  gamesPage: ["gamesPage"],
+  servicesPage: ["servicesPage"],
+  portfolioPage: ["portfolioPage"],
+  blogPage: ["blogPage"],
+  termsPage: ["termsPage"],
+  privacyPage: ["privacyPage"],
   aboutPage: ["aboutPage"],
   contactPage: ["contactPage"],
   teamMember: ["teamMember", "post"],

@@ -1,11 +1,32 @@
 import { defineField, defineType } from "sanity";
+import { aboutDefaults, timelineDefaults } from "@/lib/cms/people-pages";
+import { pageLinkField, pageTextField } from "./pageFields";
 
 export const aboutPage = defineType({
   name: "aboutPage",
   title: "About Page",
   type: "document",
   fields: [
-    defineField({ name: "title", title: "Title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "title", title: "Heading", type: "string", validation: (r) => r.required() }),
+    pageTextField("titleAccent", "Heading in handwriting", aboutDefaults.titleAccent),
+    defineField({
+      name: "mission",
+      title: "Introduction",
+      type: "text",
+      description: "Who we are. This appears under the About heading.",
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "heroImage", title: "Hero illustration", type: "r2Asset",
+      description: "Use the image caption for the line below the illustration.",
+    }),
+    pageTextField("storyLabel", "Story link label", aboutDefaults.storyLabel),
+    pageLinkField("storyHref", "Story destination", aboutDefaults.storyHref),
+    pageTextField("timelineLabel", "Timeline link label", aboutDefaults.timelineLabel),
+    pageLinkField("timelineHref", "Timeline destination", aboutDefaults.timelineHref),
+    pageTextField("teamLabel", "Team link label", aboutDefaults.teamLabel),
+    pageLinkField("teamHref", "Team destination", aboutDefaults.teamHref),
+    pageTextField("storyHeading", "Story heading", aboutDefaults.storyHeading),
     defineField({
       name: "storySections",
       title: "Story sections",
@@ -17,6 +38,7 @@ export const aboutPage = defineType({
       title: "Timeline heading",
       type: "string",
       initialValue: "Our journey",
+      validation: (r) => r.required(),
     }),
     defineField({
       name: "timelineSummary",
@@ -31,50 +53,56 @@ export const aboutPage = defineType({
       description: "Leave empty until real milestones are ready to publish.",
     }),
     defineField({
-      name: "mission",
-      title: "Mission",
-      type: "text",
-      description: "Shown in the Who we are band on /about. Skip empty cells.",
-      validation: (r) => r.required(),
+      name: "timelineLabels",
+      title: "Timeline labels",
+      type: "object",
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        pageTextField("rosterHeading", "Roster heading", timelineDefaults.rosterHeading),
+        pageTextField("rosterEmpty", "Before the first team member joins", timelineDefaults.rosterEmpty),
+        pageTextField("emptyMessage", "Empty timeline", timelineDefaults.emptyMessage),
+        pageTextField("plannedLabel", "Future milestone", timelineDefaults.plannedLabel),
+        pageTextField("expandLabel", "Expand entry", timelineDefaults.expandLabel),
+        pageTextField("collapseLabel", "Collapse entry", timelineDefaults.collapseLabel),
+      ],
     }),
+    pageTextField("teamHeading", "Team heading", aboutDefaults.teamHeading),
+    pageTextField("profileLabel", "Profile link label", aboutDefaults.profileLabel),
     defineField({
       name: "vision",
       title: "Vision",
       type: "text",
-      description:
-        "Shown in the Who we are band on /about as Vision (aspirational — never as current fact). Skip empty cells.",
-      validation: (r) => r.required(),
+      description: "Archived Who we are field.",
+      hidden: true,
     }),
     defineField({
       name: "motto",
       title: "Motto",
       type: "string",
-      description: "Shown in the Who we are band on /about. Skip empty cells.",
-      validation: (r) => r.required(),
-      initialValue: "Create. Play. Inspire.",
+      description: "Archived Who we are field.",
+      hidden: true,
     }),
     defineField({
       name: "values",
       title: "Values",
       type: "array",
       of: [{ type: "coreValue" }],
-      description:
-        "Each value name + description appears as a cell in the Who we are band on /about. Skip empty cells.",
+      description: "Archived Who we are field.",
+      hidden: true,
     }),
     defineField({
       name: "cultureSummary",
       title: "Culture summary",
       type: "text",
-      description:
-        "Shown as Culture in the Who we are band on /about. Skip empty cells.",
-      validation: (r) => r.required(),
+      description: "Archived Who we are field.",
+      hidden: true,
     }),
     defineField({
       name: "teamIntro",
       title: "Team intro",
       type: "text",
-      description:
-        "Optional intro cell in the Who we are band on /about. Skip when empty.",
+      description: "Archived Who we are field.",
+      hidden: true,
     }),
     defineField({
       name: "seo",

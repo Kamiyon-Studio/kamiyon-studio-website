@@ -1,12 +1,14 @@
 import { Container } from "@/components/ui/Container";
 import { WordPullUp } from "@/components/ui/WordPullUp";
 import type { StorySection } from "@/lib/cms/types";
+import { aboutDefaults } from "@/lib/cms/people-pages";
 
 type OurStoryProps = {
   storySections: StorySection[];
+  heading?: string;
 };
 
-export function OurStory({ storySections }: OurStoryProps) {
+export function OurStory({ storySections, heading = aboutDefaults.storyHeading }: OurStoryProps) {
   if (storySections.length === 0) {
     return null;
   }
@@ -21,7 +23,7 @@ export function OurStory({ storySections }: OurStoryProps) {
         <WordPullUp
           as="h2"
           id="our-story-heading"
-          words="OUR STORY"
+          words={heading}
         />
 
         <div className="mt-10 grid grid-cols-1 gap-10 md:mt-14 md:grid-cols-2 md:gap-16">

@@ -60,7 +60,7 @@ export async function getSiteSettings(): Promise<SiteSettings | null> {
 }
 
 export async function getHomePage(): Promise<HomePage | null> {
-  return mapHomePage(await safeSanityFetch(homePageQuery, {}, { tags: ["sanity", "homePage"] }));
+  return mapHomePage(await safeSanityFetch(homePageQuery, {}, { tags: ["sanity", "homePage", "portfolio", "service", "partner", "award"] }));
 }
 
 export async function getAboutPage(): Promise<AboutPage | null> {

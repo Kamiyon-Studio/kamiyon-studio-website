@@ -5,6 +5,9 @@ import { PortableText } from "@/components/ui/PortableText";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { GamePreview } from "@/components/ui/GamePreview";
+import { externalTarget } from "@/lib/cms/editor-link";
+import { projectDetailDefaults, type ProjectDetailLabels } from "@/lib/portfolio/detail-labels";
 import { getCmsImageUrl } from "@/lib/cms/image";
 import type {
   CaseStudy as CaseStudyType,
@@ -16,7 +19,7 @@ import {
   hasPortableText,
   hasTechnicalDevelopment,
 } from "@/lib/portfolio/case-study";
-import { EclipseCover } from "./GameChapters";
+import { gamePreview } from "@/lib/portfolio/game-preview";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectSidebar } from "./ProjectSidebar";
 
@@ -31,13 +34,13 @@ function ProseSection({ heading, body }: { heading: string; body: string }) {
   );
 }
 
-function GameplaySection({ gameplay }: { gameplay: PortfolioGameplay }) {
+function GameplaySection({ gameplay, labels }: { gameplay: PortfolioGameplay; labels: ProjectDetailLabels }) {
   const table = gameplay.dualStateTable;
 
   return (
     <div>
       <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-        Gameplay
+        {labels.gameplay}
       </h2>
       {hasPortableText(gameplay.mechanics) ? (
         <div className="mt-3">
@@ -47,10 +50,10 @@ function GameplaySection({ gameplay }: { gameplay: PortfolioGameplay }) {
       {table && table.rows.length > 0 ? (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full table-fixed border-collapse text-left text-sm wrap-anywhere text-[var(--text-secondary)]">
-            <caption className="sr-only">Gameplay comparison</caption>
+            <caption className="sr-only">{labels.comparison}</caption>
             <thead>
               <tr className="border-b border-[var(--border-default)]">
-                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]">Aspect</th>
+                <th className="py-2 pr-4 font-medium text-[var(--text-muted)]">{labels.aspect}</th>
                 <th className="py-2 pr-4 font-medium text-[var(--text-primary)]">
                   {table.leftLabel}
                 </th>
@@ -92,20 +95,22 @@ function GameplaySection({ gameplay }: { gameplay: PortfolioGameplay }) {
 
 function TechnicalSection({
   technical,
+  labels,
 }: {
   technical: PortfolioTechnicalDevelopment;
+  labels: ProjectDetailLabels;
 }) {
   const facts = [
-    technical.platforms ? { label: "Platforms", value: technical.platforms } : null,
-    technical.input ? { label: "Input", value: technical.input } : null,
-    technical.origin ? { label: "Origin", value: technical.origin } : null,
-    technical.engine ? { label: "Engine", value: technical.engine } : null,
+    technical.platforms ? { label: labels.platforms, value: technical.platforms } : null,
+    technical.input ? { label: labels.input, value: technical.input } : null,
+    technical.origin ? { label: labels.origin, value: technical.origin } : null,
+    technical.engine ? { label: labels.engine, value: technical.engine } : null,
   ].filter((fact): fact is { label: string; value: string } => fact !== null);
 
   return (
     <div>
       <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-        Technical
+        {labels.technical}
       </h2>
       {facts.length > 0 ? (
         <dl className="mt-3 space-y-2 text-sm">
@@ -138,8 +143,10 @@ type CaseStudyProps = {
 };
 
 export function CaseStudy({ caseStudy }: CaseStudyProps) {
+  const labels = caseStudy.detailLabels ?? projectDetailDefaults;
+  const frames = gamePreview(caseStudy);
   const coverImageUrl = getCmsImageUrl(caseStudy.coverImage);
-  const hasCover = Boolean(coverImageUrl) || caseStudy.slug.current === "eclipse";
+  const hasCover = Boolean(coverImageUrl || frames);
   const description = caseStudy.shortDescription.trim();
   const showGameplay = hasGameplay(caseStudy.gameplay);
   const showTechnical = hasTechnicalDevelopment(caseStudy.technicalDevelopment);
@@ -172,7 +179,9 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
           </div>
           {hasCover ? (
             <div className="studio-photo relative mx-auto mb-4 aspect-video w-full max-w-xl overflow-hidden rounded-2xl lg:rotate-2">
-              {coverImageUrl ? (
+              {frames ? (
+                <GamePreview frames={frames} title={caseStudy.title} still />
+              ) : coverImageUrl ? (
                 <Image
                   src={coverImageUrl}
                   alt={caseStudy.coverImage?.alt ?? caseStudy.title}
@@ -181,9 +190,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                   sizes="(max-width: 640px) 90vw, 576px"
                   className="bg-white object-contain"
                 />
-              ) : (
-                <EclipseCover />
-              )}
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -196,12 +203,12 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
                 {description}
               </p>
             ) : null}
-            <ProseSection heading="Challenge" body={caseStudy.challenge} />
-            <ProseSection heading="Solution" body={caseStudy.solution} />
+            <ProseSection heading={labels.challenge} body={caseStudy.challenge} />
+            <ProseSection heading={labels.solution} body={caseStudy.solution} />
             {showCreative ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Creative direction
+                  {labels.creativeDirection}
                 </h2>
                 <div className="mt-3">
                   <PortableText blocks={caseStudy.creativeDirection!} />
@@ -209,12 +216,12 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               </div>
             ) : null}
             {showGameplay && caseStudy.gameplay ? (
-              <GameplaySection gameplay={caseStudy.gameplay} />
+              <GameplaySection gameplay={caseStudy.gameplay} labels={labels} />
             ) : null}
             {showNarrative ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Narrative
+                  {labels.narrative}
                 </h2>
                 <div className="mt-3">
                   <PortableText blocks={caseStudy.narrative!} />
@@ -224,7 +231,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
             {showProcess ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Process
+                  {labels.process}
                 </h2>
                 <div className="mt-3">
                   <PortableText blocks={caseStudy.process!} />
@@ -232,16 +239,16 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
               </div>
             ) : null}
             {showTechnical && caseStudy.technicalDevelopment ? (
-              <TechnicalSection technical={caseStudy.technicalDevelopment} />
+              <TechnicalSection technical={caseStudy.technicalDevelopment} labels={labels} />
             ) : null}
-            <ProseSection heading="Impact" body={caseStudy.impact} />
+            <ProseSection heading={labels.impact} body={caseStudy.impact} />
             {caseStudy.lessonsLearned ? (
-              <ProseSection heading="Lessons learned" body={caseStudy.lessonsLearned} />
+              <ProseSection heading={labels.lessonsLearned} body={caseStudy.lessonsLearned} />
             ) : null}
             {showCredits ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Credits
+                  {labels.credits}
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm text-[var(--text-secondary)]">
                   {caseStudy.credits.map((credit, index) => (
@@ -258,7 +265,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
             {showRecognition ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Recognition
+                  {labels.recognition}
                 </h2>
                 <ul className="mt-3 space-y-3 text-sm text-[var(--text-secondary)]">
                   {caseStudy.recognition.map((entry, index) => (
@@ -286,7 +293,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
             {showVideos ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Videos
+                  {labels.videos}
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   {caseStudy.videos.map((video, index) => (
@@ -307,7 +314,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
             {otherLinks.length > 0 ? (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Links
+                  {labels.links}
                 </h2>
                 <ul className="mt-3 space-y-2 text-sm">
                   {otherLinks.map((link, index) => (
@@ -329,7 +336,7 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
             {(caseStudy.isPlaceholder || caseStudy.gallery.some((item) => getCmsImageUrl(item))) && (
               <div>
                 <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
-                  Gallery
+                  {labels.gallery}
                 </h2>
                 <div className="mt-3">
                   <ProjectGallery gallery={caseStudy.gallery} />
@@ -339,8 +346,8 @@ export function CaseStudy({ caseStudy }: CaseStudyProps) {
           </div>
 
           <ProjectSidebar caseStudy={caseStudy} />
-          <Link href="/portfolio" className="studio-link lg:col-span-2">
-            <ArrowLeft aria-hidden size={18} /> All projects
+          <Link href={labels.backHref} {...externalTarget(labels.backHref)} className="studio-link lg:col-span-2">
+            <ArrowLeft aria-hidden size={18} /> {labels.back}
           </Link>
         </Container>
       </div>

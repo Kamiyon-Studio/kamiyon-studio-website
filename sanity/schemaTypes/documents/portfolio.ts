@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType, type SanityDocument } from "sanity";
 import { publicationSlug, socialFields } from "../objects/publication";
+import { editorLink } from "../../../lib/cms/editor-link";
+import { projectDetailDefaults } from "../../../lib/portfolio/detail-labels";
 
 import {
   PORTFOLIO_LINK_KINDS,
@@ -20,6 +22,23 @@ function isGameRelated(document: PortfolioDocument | undefined) {
   );
 }
 
+type DetailLabel = keyof typeof projectDetailDefaults;
+
+function labelFields(fieldset: string, names: DetailLabel[]) {
+  return names.map(name => defineField({
+    name, fieldset, type: "string",
+    title: projectDetailDefaults[name],
+    validation: r => r.max(80),
+  }));
+}
+
+function detailLink(name: DetailLabel, title: string) {
+  return defineField({
+    name, title, fieldset: "links", type: "string",
+    validation: r => r.custom(value => !value || !!editorLink(value) || "Enter a full https:// address or a page path starting with /."),
+  });
+}
+
 export const portfolio = defineType({
   name: "portfolio",
   title: "Portfolio",
@@ -32,6 +51,7 @@ export const portfolio = defineType({
     { name: "development", title: "Development" },
     { name: "credits", title: "Credits & recognition" },
     { name: "media", title: "Media" },
+    { name: "labels", title: "Page labels" },
     { name: "seo", title: "SEO & sharing" },
   ],
   fields: [
@@ -43,6 +63,41 @@ export const portfolio = defineType({
       validation: (r) => r.required(),
     }),
     publicationSlug("information"),
+    defineField({
+      name: "detailLabels", title: "Project page headings and links", type: "object", group: "labels",
+      description: "Optional wording for this project only. Clear a field to restore its default. Sections only appear when they have content.",
+      initialValue: projectDetailDefaults,
+      fieldsets: [
+        { name: "sections", title: "Section headings", options: { collapsible: true, columns: 2 } },
+        { name: "technical", title: "Gameplay table and technical details", options: { collapsible: true, collapsed: true, columns: 2 } },
+        { name: "sidebar", title: "Project information", options: { collapsible: true, collapsed: true, columns: 2 } },
+        { name: "links", title: "Buttons and destinations", options: { collapsible: true } },
+        { name: "breadcrumbs", title: "Search result navigation", options: { collapsible: true, collapsed: true } },
+      ],
+      fields: [
+        ...labelFields("sections", ["challenge", "solution", "creativeDirection", "gameplay", "narrative", "process", "technical", "impact", "lessonsLearned", "credits", "recognition", "videos", "links", "gallery"]),
+        ...labelFields("technical", ["comparison", "aspect", "platforms", "input", "origin", "engine"]),
+        ...labelFields("sidebar", ["studio", "client", "type", "status", "period", "service", "industry", "published"]),
+        defineField({
+          name: "contactStudio", title: "Contact button for an original project", type: "string", fieldset: "links",
+          hidden: ({ document }) => document?.projectType !== "original-ip",
+        }),
+        defineField({
+          name: "contactClient", title: "Contact button for client work", type: "string", fieldset: "links",
+          hidden: ({ document }) => document?.projectType === "original-ip",
+        }),
+        detailLink("contactHref", "Contact button link"),
+        defineField({ name: "back", title: "Return link text", type: "string", fieldset: "links" }),
+        detailLink("backHref", "Return destination"),
+        detailLink("industryHref", "Industry link"),
+        defineField({
+          name: "serviceName", title: "Custom service link text", type: "string", fieldset: "links",
+          description: "Leave the text and destination blank to use the service selected in Information.",
+        }),
+        detailLink("serviceHref", "Custom service destination"),
+        ...labelFields("breadcrumbs", ["homeBreadcrumb", "portfolioBreadcrumb"]),
+      ],
+    }),
     defineField({
       name: "projectType",
       title: "Project type",

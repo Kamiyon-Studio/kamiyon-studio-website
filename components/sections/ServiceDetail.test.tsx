@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { servicesFallback } from "@/lib/cms/fallbacks/services";
+import { mapService } from "@/lib/cms/mappers";
 import type { Service } from "@/lib/cms/types";
 import { ServiceDetail } from "./ServiceDetail";
 
@@ -31,6 +32,31 @@ const baseService: Service = {
 };
 
 describe("ServiceDetail", () => {
+  it("renders edited links, extra detail, capabilities and gallery tiles from Sanity", async () => {
+    const service = mapService({
+      ...baseService,
+      primaryAction: { label: "Send an idea", href: "/contact#project" },
+      secondaryAction: { label: "Unsafe", href: "//example.com" },
+      showBody: true, workHeading: "Working together", capabilitiesHeading: "What we offer",
+      galleryHeading: "Latest concepts", galleryIntro: "Pick a title.",
+      gallery: [{
+        title: "Garden", type: "Puzzle", description: "Plant your seeds.",
+        image: { url: "/assets/service-samples/cloudpost.svg", alt: "A floating island" },
+      }],
+    })!;
+    const { rerender } = render(<ServiceDetail service={service} />);
+    expect(screen.getByText("Body copy.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Send an idea" })).toHaveAttribute("href", "/contact#project");
+    expect(screen.getByRole("link", { name: "All services" })).toHaveAttribute("href", "/services");
+    expect(screen.getByRole("list", { name: "What we offer" })).toHaveTextContent("Educational games");
+    expect(screen.getByRole("region", { name: "Latest concepts" })).toHaveTextContent("Pick a title.");
+    expect(screen.getByAltText("A floating island")).toHaveAttribute("src", expect.stringContaining("/assets/service-samples/cloudpost.svg"));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Garden" }));
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Plant your seeds.");
+    rerender(<ServiceDetail service={{ ...service, showGallery: false }} />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
   it.each(servicesFallback)("shows all $title capabilities before the six sample games", (service) => {
     render(<ServiceDetail service={service} />);
     const list = screen.getByRole("list", { name: "Capabilities" });

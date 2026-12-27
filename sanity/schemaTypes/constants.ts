@@ -2,6 +2,12 @@
 export const SANITY_DOCUMENT_TYPES = [
   "siteSettings",
   "homePage",
+  "gamesPage",
+  "portfolioPage",
+  "servicesPage",
+  "blogPage",
+  "privacyPage",
+  "termsPage",
   "aboutPage",
   "contactPage",
   "teamMember",
@@ -102,6 +108,12 @@ type SanityObjectType = (typeof SANITY_OBJECT_TYPES)[number];
 export const SANITY_SINGLETON_TYPES = [
   "siteSettings",
   "homePage",
+  "gamesPage",
+  "portfolioPage",
+  "servicesPage",
   "aboutPage",
   "contactPage",
+  "blogPage",
+  "privacyPage",
+  "termsPage",
 ] as const satisfies readonly SanityDocumentType[];

@@ -2,7 +2,7 @@ import { servicesFallback } from "@/lib/cms/fallbacks/services";
 import { isServiceCategoryValue, type ServiceCategoryValue } from "@/lib/cms/taxonomies";
 import type { Service } from "@/lib/cms/types";
 
-const serviceCopy: Record<ServiceCategoryValue, Pick<Service, "tagline" | "summary">> = {
+export const serviceCopy: Record<ServiceCategoryValue, Pick<Service, "tagline" | "summary">> = {
   "game-development": {
     tagline: "Make a lesson playable or turn your mascot into the star of an arcade game.",
     summary: "We prototype the main action first, from sorting wildlife cards to steering a character through obstacles. Once players can try it, we refine the controls, build levels and prepare the game for your platform.",

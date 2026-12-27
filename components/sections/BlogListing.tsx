@@ -1,3 +1,7 @@
+import {listingDefaults} from "@/lib/cms/page-copy";
+import {externalTarget} from "@/lib/cms/editor-link";
+import type { CmsImage } from "@/lib/cms/types";
+import {OpeningImage} from "./OpeningImage";
 import Link from "next/link";
 import { ArrowUpRight, Rss } from "lucide-react";
 
@@ -7,10 +11,11 @@ import type { Post } from "@/lib/cms/types";
 import { PageOpeningHero } from "./PageOpeningHero";
 
 type BlogListingProps = {
+  page?: typeof listingDefaults.blogPage & {illustration?:CmsImage;};
   posts: Post[];
 };
 
-export function BlogListing({ posts }: BlogListingProps) {
+export function BlogListing({ page = listingDefaults.blogPage, posts }: BlogListingProps) {
   const ordered = [...posts].sort(
     (a, b) =>
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
@@ -20,13 +25,13 @@ export function BlogListing({ posts }: BlogListingProps) {
     <>
       <PageOpeningHero
         id="blog-hero"
-        title={<>Studio <span className="hand">blog.</span></>}
+        title={<>{page.title} <span className="hand">{page.accent}</span></>}
         ariaLabel="Blog"
-        illustration="journal"
-        description="Studio news, game development stories, and notes from our team."
+        illustration={page.illustration ? <OpeningImage image={page.illustration}/> : "journal"}
+        description={page.description}
       >
-        <a href="/feed.xml" className="studio-link mt-3">
-          <Rss aria-hidden size={18} /> Subscribe via RSS
+        <a href={page.action.href} {...externalTarget(page.action.href)} className="studio-link mt-3">
+          <Rss aria-hidden size={18} /> {page.action.label}
         </a>
       </PageOpeningHero>
       <section className="studio-news studio-shelf pb-16 md:pb-24">
@@ -69,7 +74,7 @@ export function BlogListing({ posts }: BlogListingProps) {
             </ol>
           ) : (
             <p className="mt-10 text-base text-[var(--text-secondary)]">
-              Posts coming soon.
+              {page.empty}
             </p>
           )}
         </Container>

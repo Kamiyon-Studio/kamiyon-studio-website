@@ -9,11 +9,14 @@ import { structureTool } from "sanity/structure";
 
 import { apiVersion, dataset, projectId } from "./sanity/env";
 import { schema } from "./sanity/schemaTypes";
+import { SANITY_SINGLETON_TYPES } from "./sanity/schemaTypes/constants";
 import { structure } from "./sanity/structure";
+
+const fixedDocuments = new Set<string>([...SANITY_SINGLETON_TYPES, "service"]);
 
 export default defineConfig({
   name: "kamiyon-studio",
-  title: "Kamiyon Studio",
+  title: dataset === "production" ? "Kamiyon Studio · Live" : "Kamiyon Studio · Staging",
   // Hosted Studio is served at the root of *.sanity.studio
   basePath: "/",
   // projectId/dataset come from sanity/env.ts (static process.env + repo defaults).
@@ -21,7 +24,15 @@ export default defineConfig({
   projectId,
   dataset,
   auth: { loginMethod: "token" },
-  schema,
+  schema: {
+    ...schema,
+    templates: templates => templates.filter(template => !fixedDocuments.has(template.schemaType)),
+  },
+  document: {
+    actions: (actions, context) => fixedDocuments.has(context.schemaType)
+      ? actions.filter(item => !["delete","duplicate","unpublish"].includes(item.action ?? ""))
+      : actions,
+  },
   plugins: [
     structureTool({ structure }),
     visionTool({ defaultApiVersion: apiVersion }),

@@ -4,7 +4,8 @@ import { getCmsImageUrl } from "@/lib/cms/image";
 import type { CmsImage } from "@/lib/cms/types";
 import { SITE_NAME } from "./constants";
 
-type BuildPageMetadataOptions = {
+export type BuildPageMetadataOptions = {
+  siteName?: string;
   title: string;
   description: string;
   /** Route path, e.g. "/services/game-development" — resolved against metadataBase. */
@@ -16,6 +17,7 @@ type BuildPageMetadataOptions = {
 
 /** Shared canonical, title, and sharing metadata for public pages. */
 export function buildPageMetadata({
+  siteName = SITE_NAME,
   title,
   description,
   path,
@@ -24,10 +26,10 @@ export function buildPageMetadata({
   type = "website",
 }: BuildPageMetadataOptions): Metadata {
   const cmsOgImageUrl = getCmsImageUrl(ogImage) ?? "/social-image";
-  const cleanTitle = title.trim() || SITE_NAME;
-  const pageTitle = cleanTitle.toLowerCase().includes(SITE_NAME.toLowerCase())
+  const cleanTitle = title.trim() || siteName;
+  const pageTitle = cleanTitle.toLowerCase().includes(siteName.toLowerCase())
     ? cleanTitle
-    : `${cleanTitle} | ${SITE_NAME}`;
+    : `${cleanTitle} | ${siteName}`;
 
   return {
     title: { absolute: pageTitle },
@@ -38,7 +40,7 @@ export function buildPageMetadata({
       title: pageTitle,
       description,
       url: path,
-      siteName: SITE_NAME,
+      siteName,
       type,
       images: [{ url: cmsOgImageUrl }],
     },

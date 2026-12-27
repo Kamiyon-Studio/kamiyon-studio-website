@@ -58,6 +58,9 @@ const errorStyle: CSSProperties = {
  */
 export function R2AssetInput(props: ObjectInputProps<R2AssetValue>) {
   const { value, onChange, readOnly, renderDefault } = props;
+  const preview = value?.url?.startsWith("/")
+    ? new URL(value.url, new URL(getMediaUploadUrl(), "http://127.0.0.1:3000")).href
+    : value?.url;
   const client = useClient({ apiVersion: "2026-07-21" });
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -94,6 +97,7 @@ export function R2AssetInput(props: ObjectInputProps<R2AssetValue>) {
         const { key, url, mimeType, width, height } = json.data;
         onChange(
           PatchEvent.from([
+            set({ _type: "r2Asset", ...value }),
             set(key, ["key"]),
             set(url, ["url"]),
             set(mimeType, ["mimeType"]),
@@ -121,7 +125,7 @@ export function R2AssetInput(props: ObjectInputProps<R2AssetValue>) {
     <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
       <div style={panelStyle}>
         <p style={{ ...mutedStyle, margin: 0 }}>
-          Upload PNG, JPEG, WebP, GIF, or AVIF images up to 10 MiB to Cloudflare R2.
+          Choose a PNG, JPEG, WebP, GIF or AVIF file up to 10 MB.
         </p>
         <div style={rowStyle}>
           <input
@@ -143,9 +147,16 @@ export function R2AssetInput(props: ObjectInputProps<R2AssetValue>) {
             disabled={readOnly || uploading}
             onClick={() => inputRef.current?.click()}
           >
-            {uploading ? "Uploading…" : "Upload to R2"}
+            {uploading ? "Uploading…" : preview ? "Replace image" : "Choose image"}
           </button>
-          {value?.url ? <span style={mutedStyle}>{value.url}</span> : null}
+          {preview && (
+            <>
+              {/* Studio runs outside Next.js. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={preview} alt={value?.alt || "Selected image"} style={{ maxWidth:"100%",maxHeight:140,objectFit:"contain" }} />
+              <button type="button" disabled={readOnly || uploading} onClick={() => onChange(unset())}>Remove image</button>
+            </>
+          )}
         </div>
         {error ? <p style={{ ...errorStyle, margin: 0 }}>{error}</p> : null}
       </div>

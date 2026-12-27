@@ -53,7 +53,7 @@ for (const link of feed.querySelectorAll("item > link")) {
   if (live) assert(locations.includes(link.textContent), "RSS item missing from sitemap");
 }
 const studio = await request("/studio", 307);
-assert.equal(new URL(studio.headers.get("location")).origin, "https://kamiyon.sanity.studio");
+assert.equal(new URL(studio.headers.get("location")).origin, live ? "https://kamiyon-web.sanity.studio" : "https://kamiyon-web-staging.sanity.studio");
 const image = await request("/social-image");
 assert.match(image.headers.get("content-type") || "", /^image\/png/);
 assert((await image.arrayBuffer()).byteLength > 0);

@@ -8,6 +8,8 @@ import { caseStudy } from "./documents/caseStudy";
 import { communityItem } from "./documents/communityItem";
 import { contactPage } from "./documents/contactPage";
 import { homePage } from "./documents/homePage";
+import { websitePages } from "./documents/websitePages";
+import { servicesPage } from "./documents/servicesPage";
 import { mediaAsset } from "./documents/mediaAsset";
 import { partner } from "./documents/partner";
 import { portfolio } from "./documents/portfolio";
@@ -48,6 +50,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     // Singleton pages
     siteSettings,
     homePage,
+    ...websitePages,
+    servicesPage,
     aboutPage,
     contactPage,
     // Active collections

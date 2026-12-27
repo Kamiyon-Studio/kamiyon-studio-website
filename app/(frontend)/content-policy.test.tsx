@@ -1,3 +1,4 @@
+vi.mock("@/lib/cms/fetch",()=>({safeSanityFetch:vi.fn(async()=>null)}));
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { homePageFallback, portfolioItemsFallback } from "@/lib/cms/fallbacks";

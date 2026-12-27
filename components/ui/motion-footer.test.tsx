@@ -45,6 +45,26 @@ beforeEach(() => {
 });
 
 describe("CinematicFooter", () => {
+  it("uses an edited logo, legal links and social labels with the correct tab behavior", () => {
+    const { container } = render(
+      <CinematicFooter
+        {...testShellProps}
+        logoSrc="/assets/brand.png"
+        legalLinks={[{ label: "Our policies", href: "/privacy" }]}
+        socialLinks={[
+          { label: "Talk to us", href: "mailto:studio@example.com", platform: "email" },
+          { label: "Video channel", href: "https://example.com/watch", platform: "youtube" },
+        ]}
+      />,
+    );
+    expect(container.querySelector(".footer-signature img")).toHaveAttribute("src", "/assets/brand.png");
+    expect(screen.getByRole("link", { name: "Our policies" })).not.toHaveAttribute("target");
+    expect(screen.getByRole("link", { name: "Talk to us" })).not.toHaveAttribute("target");
+    const video = screen.getByRole("link", { name: "Video channel" });
+    expect(video).toHaveAttribute("target", "_blank");
+    expect(video).toHaveAttribute("rel", "noopener noreferrer");
+  });
+
   it("keeps the homepage invitation in the main content and provides the CMS actions in the footer", () => {
     vi.mocked(usePathname).mockReturnValue("/");
     render(<CinematicFooter {...testShellProps} />);
